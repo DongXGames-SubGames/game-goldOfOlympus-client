@@ -1,0 +1,17 @@
+info face="numBet" size=56 bold=0 italic=0 charset="" unicode=1 stretchH=100 smooth=1 aa=1 padding=0,0,0,0 spacing=1,1 outline=0
+common lineHeight=56 base=45 scaleW=665 scaleH=57 pages=1 packed=0 alphaChnl=1 redChnl=0 greenChnl=0 blueChnl=0
+page id=0 file="numBet.png"
+chars count=13
+char id=44   x=627   y=0     width=18    height=56    xoffset=0     yoffset=0     xadvance=18    page=0  chnl=15
+char id=46   x=646   y=0     width=18    height=56    xoffset=0     yoffset=0     xadvance=18    page=0  chnl=15
+char id=48   x=0     y=0     width=56    height=56    xoffset=0     yoffset=0     xadvance=56    page=0  chnl=15
+char id=49   x=57    y=0     width=56    height=56    xoffset=0     yoffset=0     xadvance=56    page=0  chnl=15
+char id=50   x=114   y=0     width=56    height=56    xoffset=0     yoffset=0     xadvance=56    page=0  chnl=15
+char id=51   x=171   y=0     width=56    height=56    xoffset=0     yoffset=0     xadvance=56    page=0  chnl=15
+char id=52   x=228   y=0     width=56    height=56    xoffset=0     yoffset=0     xadvance=56    page=0  chnl=15
+char id=53   x=285   y=0     width=56    height=56    xoffset=0     yoffset=0     xadvance=56    page=0  chnl=15
+char id=54   x=342   y=0     width=56    height=56    xoffset=0     yoffset=0     xadvance=56    page=0  chnl=15
+char id=55   x=399   y=0     width=56    height=56    xoffset=0     yoffset=0     xadvance=56    page=0  chnl=15
+char id=56   x=456   y=0     width=56    height=56    xoffset=0     yoffset=0     xadvance=56    page=0  chnl=15
+char id=57   x=513   y=0     width=56    height=56    xoffset=0     yoffset=0     xadvance=56    page=0  chnl=15
+char id=120  x=570   y=0     width=56    height=56    xoffset=0     yoffset=0     xadvance=56    page=0  chnl=15

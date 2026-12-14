@@ -1,0 +1,4674 @@
+{
+  "source": "D:\\Game\\136_Gold_Of_Olympus_资源包.zip",
+  "spines": {
+    "zs_game1_jieshao": {
+      "archive_json": "spine/goldOfOlympus/game/mobile/zs_game1_jieshao/zs_game1_jieshao.json",
+      "skeleton": {
+        "hash": "YwBvnbMws79UnsCjGSKYy/JkgEo",
+        "spine": "3.8.99",
+        "x": -1124.37,
+        "y": -1299.43,
+        "width": 2339.37,
+        "height": 1826.43,
+        "images": "./zs_game1_jieshao/",
+        "audio": ""
+      },
+      "skins": [
+        "default"
+      ],
+      "animation_max_key_times": {
+        "game1_jiemian_in": 3,
+        "game1_jiemian_in_kuang": 3,
+        "game1_jiemian_in_sandian": 3.7667,
+        "game1_jiemian_in_yuan": 3.7667,
+        "game1_jiemian_loop": 4.0333,
+        "game1_jiemian_loop_kuang": 4.0333,
+        "game1_jiemian_loop_sandian": 4.0333,
+        "game1_jiemian_loop_yuan": 4.0333,
+        "game1_jiemian_out": 1.5,
+        "game1_yun_loop": 4
+      }
+    },
+    "zs_win": {
+      "archive_json": "spine/goldOfOlympus/game/mobile/zs_win/zs_win.json",
+      "skeleton": {
+        "hash": "IVsELyq7k//jdzwsmcGgthhg1GU",
+        "spine": "3.8.99",
+        "x": -484,
+        "y": -307.36,
+        "width": 968,
+        "height": 695.48,
+        "images": "./zs_win/",
+        "audio": ""
+      },
+      "skins": [
+        "default"
+      ],
+      "animation_max_key_times": {
+        "dingping1": 0.8667,
+        "dingping2": 0.8667,
+        "dingping3": 0.8667,
+        "dingping4": 0.8667,
+        "in": 3.9,
+        "in1": 3,
+        "in2": 3,
+        "in3": 3,
+        "in4": 3,
+        "loop": 3,
+        "loop1": 3,
+        "loop2": 3,
+        "loop3": 3,
+        "loop4": 3,
+        "out": 0.5,
+        "out1": 0.5,
+        "out2": 0.5,
+        "out3": 0.5,
+        "out4": 0.5
+      }
+    },
+    "zs_eff_duobei": {
+      "archive_json": "spine/goldOfOlympus/game/mobile/zs_eff_duobei/zs_eff_duobei.json",
+      "skeleton": {
+        "hash": "quWcrYKgWSUtGsRRjgQqLJKTuZk",
+        "spine": "3.8.99",
+        "x": -125.68,
+        "y": -57.7,
+        "width": 245.93,
+        "height": 113.12,
+        "images": "D:/桌面/spine源文件/资源优化新/spine/136/zs_eff_duobei",
+        "audio": ""
+      },
+      "skins": [
+        "default"
+      ],
+      "animation_max_key_times": {
+        "hong": 1,
+        "hong_qiehuan": 0.9333,
+        "lan": 1.1333,
+        "lan_qiehuan": 0.9333,
+        "lv": 1.1333,
+        "lv_qiehuan6": 0.9333,
+        "zi": 1,
+        "zi_qiehuan6": 0.9333
+      }
+    },
+    "zs_anniu": {
+      "archive_json": "spine/goldOfOlympus/game/mobile/zs_anniu/zs_anniu.json",
+      "skeleton": {
+        "hash": "bMtlxqwRfdVhnqTC28hFNXNTnWE",
+        "spine": "3.8.99",
+        "images": "D:/桌面/spine源文件/资源优化新/spine/136/zs_anniu",
+        "audio": "C:/Users/Admin/Desktop/工作文件/龙/紫龙+zi"
+      },
+      "skins": [
+        "default"
+      ],
+      "animation_max_key_times": {
+        "hszz_anniu": 1.3667
+      }
+    },
+    "hw_eff_anniu": {
+      "archive_json": "spine/goldOfOlympus/game/mobile/hw_eff_anniu/hw_eff_anniu.json",
+      "skeleton": {
+        "hash": "074ZgsLIml5PfjbO6VYoZtDgOm4",
+        "spine": "3.8.99",
+        "images": "D:/桌面/spine源文件/资源优化新/spine/136/hw_eff_anniu",
+        "audio": "C:/Users/Admin/Desktop/工作文件/龙/紫龙+zi"
+      },
+      "skins": [
+        "default"
+      ],
+      "animation_max_key_times": {
+        "spin": 1.3667
+      }
+    },
+    "zs_eff_buy": {
+      "archive_json": "spine/goldOfOlympus/game/mobile/zs_eff_buy/zs_eff_buy.json",
+      "skeleton": {
+        "hash": "4XL5HfYsiXV0sUWF+5Kmp6ReMXE",
+        "spine": "3.8.99",
+        "images": "D:/桌面/spine源文件/资源优化新/spine/136/zs_eff_buy",
+        "audio": "C:/Users/Admin/Desktop/工作文件/龙/紫龙+zi"
+      },
+      "skins": [
+        "default"
+      ],
+      "animation_max_key_times": {
+        "goumai": 2
+      }
+    },
+    "zs_total": {
+      "archive_json": "spine/goldOfOlympus/game/mobile/zs_total/zs_total.json",
+      "skeleton": {
+        "hash": "fNoeN2O1AmPppWwQOul103V7ua8",
+        "spine": "3.8.99",
+        "x": -2764.16,
+        "y": -2712.28,
+        "width": 5578.18,
+        "height": 5614.96,
+        "images": "D:/桌面/spine源文件/资源优化新/spine/136/zs_total",
+        "audio": ""
+      },
+      "skins": [
+        "default"
+      ],
+      "animation_max_key_times": {
+        "total_changjing_hou": 4,
+        "total_changjing_qian": 4,
+        "xyx_changjing_shandian": 15.1,
+        "xyx_changjing_yun": 4
+      }
+    },
+    "hw_totalwin": {
+      "archive_json": "spine/goldOfOlympus/game/mobile/hw_totalwin/hw_totalwin.json",
+      "skeleton": {
+        "hash": "BUF8gYQcqLzbpxWFWIdYd8EZKCk",
+        "spine": "3.8.99",
+        "images": "D:/桌面/spine源文件/资源优化新/spine/136/hw_totalwin",
+        "audio": ""
+      },
+      "skins": [
+        "default"
+      ],
+      "animation_max_key_times": {
+        "huoju": 4.1333
+      }
+    },
+    "zs_eff_totalbj": {
+      "archive_json": "spine/goldOfOlympus/game/mobile/zs_eff_totalbj/zs_eff_totalbj.json",
+      "skeleton": {
+        "hash": "rmxnQYCH3mvuKJCSqGFUkeIFCX0",
+        "spine": "3.8.99",
+        "images": "D:/桌面/spine源文件/资源优化新/spine/136/zs_eff_totalbj",
+        "audio": "D:/【【【工作台】】】/【制作】/龙/公主飞升"
+      },
+      "skins": [
+        "default"
+      ],
+      "animation_max_key_times": {
+        "epicwin": 3.3333,
+        "loop": 4
+      }
+    },
+    "zs_freespine": {
+      "archive_json": "spine/goldOfOlympus/game/mobile/zs_freespine/zs_freespine.json",
+      "skeleton": {
+        "hash": "+o1e0dzBQTvG9HEXWoFoY0Cmzv0",
+        "spine": "3.8.99",
+        "x": -421.99,
+        "y": -95.35,
+        "width": 842.99,
+        "height": 245.01,
+        "images": "D:/桌面/spine源文件/资源优化新/spine/136/zs_freespine",
+        "audio": "D:/【【【工作台】】】/【制作】/17宙斯/free"
+      },
+      "skins": [
+        "default"
+      ],
+      "animation_max_key_times": {
+        "idle": 3,
+        "in": 3.6667,
+        "png": 0
+      }
+    },
+    "zs_eff_sandianzhuanchang": {
+      "archive_json": "spine/goldOfOlympus/game/mobile/zs_eff_sandianzhuanchang/zs_eff_sandianzhuanchang.json",
+      "skeleton": {
+        "hash": "+y74iDx8NQYWJPJm6MhFgzMwF7Y",
+        "spine": "3.8.99",
+        "x": -548.79,
+        "y": -108.58,
+        "width": 940.5,
+        "height": 357.81,
+        "images": "D:/桌面/spine源文件/资源优化新/spine/136/zs_eff_sandianzhuanchang",
+        "audio": ""
+      },
+      "skins": [
+        "default"
+      ],
+      "animation_max_key_times": {
+        "show4": 3.3,
+        "yinhuazhuanchang": 3.3
+      }
+    },
+    "jieshao_b": {
+      "archive_json": "spine/goldOfOlympus/game/mobile/jieshao_b/jieshao_b.json",
+      "skeleton": {
+        "hash": "rhD21yQOvgl3Rsgsd7XZ7skoPgI",
+        "spine": "3.8.99",
+        "x": -1219,
+        "y": -1558,
+        "width": 2438.01,
+        "height": 2099,
+        "images": "D:/桌面/spine源文件/资源优化新/spine/136/jieshao_b",
+        "audio": ""
+      },
+      "skins": [
+        "default"
+      ],
+      "animation_max_key_times": {
+        "jieshao_in": 3,
+        "jieshao_loop": 4,
+        "jieshao_out": 1.5,
+        "yun_loop_back": 4,
+        "yun_loop_front": 4,
+        "yun_loop_zhong": 4
+      }
+    }
+  },
+  "layouts": {
+    "ChangeView": {
+      "/ChangeView": [
+        {
+          "type": "RectTransform",
+          "offsetMax": {
+            "x": 960,
+            "y": 540
+          },
+          "offsetMin": {
+            "x": -960,
+            "y": -540
+          },
+          "sizeDelta": {
+            "x": 1920,
+            "y": 1080
+          }
+        }
+      ],
+      "/ChangeView/Panel": [
+        {
+          "type": "RectTransform",
+          "offsetMax": {
+            "x": 960,
+            "y": 540
+          },
+          "offsetMin": {
+            "x": -960,
+            "y": -540
+          },
+          "sizeDelta": {
+            "x": 1920,
+            "y": 1080
+          }
+        }
+      ],
+      "/ChangeView/Panel/Scene_0": [
+        {
+          "type": "RectTransform",
+          "offsetMax": {
+            "x": 960,
+            "y": 540
+          },
+          "offsetMin": {
+            "x": -960,
+            "y": -540
+          },
+          "sizeDelta": {
+            "x": 1920,
+            "y": 1080
+          }
+        }
+      ],
+      "/ChangeView/Panel/Scene_0/Mask": [
+        {
+          "type": "RectTransform",
+          "offsetMax": {
+            "x": 1218,
+            "y": 1218
+          },
+          "offsetMin": {
+            "x": -1218,
+            "y": -1218
+          },
+          "sizeDelta": {
+            "x": 2436,
+            "y": 2436
+          }
+        },
+        {
+          "type": "Image",
+          "color": {
+            "r": 0,
+            "g": 0,
+            "b": 0,
+            "a": 1
+          },
+          "raycastTarget": true,
+          "spriteName": "assets/common/images/new_bg_nofc.png",
+          "preferredHeight": 10,
+          "preferredWidth": 10,
+          "preserveAspect": false,
+          "fillType": 1,
+          "border": {
+            "x": 5,
+            "y": 5,
+            "z": 5,
+            "w": 5
+          }
+        },
+        {
+          "type": "Button",
+          "interactable": true,
+          "colorMultiplier": 0
+        }
+      ],
+      "/ChangeView/Panel/Scene_0/EffB": [
+        {
+          "type": "RectTransform",
+          "offsetMax": {
+            "x": 50,
+            "y": 50
+          },
+          "offsetMin": {
+            "x": -50,
+            "y": -50
+          },
+          "sizeDelta": {
+            "x": 100,
+            "y": 100
+          }
+        }
+      ],
+      "/ChangeView/Panel/Scene_0/VariableBox": [
+        {
+          "type": "RectTransform",
+          "offsetMax": {
+            "x": 960,
+            "y": 540
+          },
+          "offsetMin": {
+            "x": -960,
+            "y": -540
+          },
+          "sizeDelta": {
+            "x": 1920,
+            "y": 1080
+          }
+        }
+      ],
+      "/ChangeView/Panel/Scene_0/VariableBox/TextMaxWin": [
+        {
+          "type": "RectTransform",
+          "offsetMax": {
+            "x": 50,
+            "y": 50
+          },
+          "offsetMin": {
+            "x": -50,
+            "y": -50
+          },
+          "sizeDelta": {
+            "x": 100,
+            "y": 100
+          }
+        }
+      ],
+      "/ChangeView/Panel/Scene_0/VariableBox/TextMaxWin/MaxWinTitleB": [
+        {
+          "type": "RectTransform",
+          "localPosition": {
+            "x": -239.16,
+            "y": 257.19,
+            "z": 0
+          },
+          "anchoredPosition": {
+            "x": -239.16,
+            "y": 257.19
+          },
+          "offsetMax": {
+            "x": -129.4521,
+            "y": 290.89
+          },
+          "offsetMin": {
+            "x": -348.86792,
+            "y": 223.49
+          },
+          "sizeDelta": {
+            "x": 219.4158,
+            "y": 67.4
+          }
+        },
+        {
+          "type": "Text",
+          "color": {
+            "r": 0.36,
+            "g": 0.223,
+            "b": 0.058,
+            "a": 1
+          },
+          "raycastTarget": true,
+          "text": "MAX WIN",
+          "fontName": "vestovia",
+          "fontSize": 45,
+          "alignment": 4,
+          "hOverflow": 1,
+          "resizeTextForBestFit": true,
+          "resizeTextMaxSize": 45,
+          "resizeTextMinSize": 1,
+          "lineSpacing": 1,
+          "ignoreBitmapFont": true
+        }
+      ],
+      "/ChangeView/Panel/Scene_0/VariableBox/TextMaxWin/MaxWinB": [
+        {
+          "type": "RectTransform",
+          "localPosition": {
+            "x": -252.47,
+            "y": 200.29,
+            "z": 0
+          },
+          "anchoredPosition": {
+            "x": -252.47,
+            "y": 200.29
+          },
+          "offsetMax": {
+            "x": -156.392654,
+            "y": 240.69
+          },
+          "offsetMin": {
+            "x": -348.547363,
+            "y": 159.889984
+          },
+          "sizeDelta": {
+            "x": 192.1547,
+            "y": 80.8
+          }
+        },
+        {
+          "type": "Text",
+          "color": {
+            "r": 0.36,
+            "g": 0.223,
+            "b": 0.058,
+            "a": 1
+          },
+          "raycastTarget": true,
+          "text": "10000x",
+          "fontName": "vestovia",
+          "fontSize": 52,
+          "alignment": 4,
+          "hOverflow": 1,
+          "resizeTextForBestFit": true,
+          "resizeTextMaxSize": 52,
+          "resizeTextMinSize": 1,
+          "lineSpacing": 1,
+          "ignoreBitmapFont": true
+        }
+      ],
+      "/ChangeView/Panel/Scene_0/VariableBox/TextMaxWin/MaxWinTitle": [
+        {
+          "type": "RectTransform",
+          "localPosition": {
+            "x": -240.662827,
+            "y": 262.4,
+            "z": 0
+          },
+          "anchoredPosition": {
+            "x": -240.662827,
+            "y": 262.4
+          },
+          "offsetMax": {
+            "x": -130.954926,
+            "y": 296.1
+          },
+          "offsetMin": {
+            "x": -350.370728,
+            "y": 228.7
+          },
+          "sizeDelta": {
+            "x": 219.4158,
+            "y": 67.4
+          }
+        },
+        {
+          "type": "Text",
+          "raycastTarget": true,
+          "text": "MAX WIN",
+          "fontName": "vestovia",
+          "fontSize": 45,
+          "alignment": 4,
+          "hOverflow": 1,
+          "resizeTextForBestFit": true,
+          "resizeTextMaxSize": 45,
+          "resizeTextMinSize": 1,
+          "lineSpacing": 1,
+          "ignoreBitmapFont": true
+        }
+      ],
+      "/ChangeView/Panel/Scene_0/VariableBox/TextMaxWin/MaxWin": [
+        {
+          "type": "RectTransform",
+          "localPosition": {
+            "x": -254.4741,
+            "y": 205.5,
+            "z": 0
+          },
+          "anchoredPosition": {
+            "x": -254.4741,
+            "y": 205.5
+          },
+          "offsetMax": {
+            "x": -158.396759,
+            "y": 245.9
+          },
+          "offsetMin": {
+            "x": -350.551453,
+            "y": 165.1
+          },
+          "sizeDelta": {
+            "x": 192.1547,
+            "y": 80.8
+          }
+        },
+        {
+          "type": "Text",
+          "raycastTarget": true,
+          "text": "10000x",
+          "fontName": "vestovia",
+          "fontSize": 52,
+          "alignment": 4,
+          "hOverflow": 1,
+          "resizeTextForBestFit": true,
+          "resizeTextMaxSize": 52,
+          "resizeTextMinSize": 1,
+          "lineSpacing": 1,
+          "ignoreBitmapFont": true
+        }
+      ],
+      "/ChangeView/Panel/Scene_0/VariableBox/TextVolatility": [
+        {
+          "type": "RectTransform",
+          "offsetMax": {
+            "x": 50,
+            "y": 50
+          },
+          "offsetMin": {
+            "x": -50,
+            "y": -50
+          },
+          "sizeDelta": {
+            "x": 100,
+            "y": 100
+          }
+        }
+      ],
+      "/ChangeView/Panel/Scene_0/VariableBox/TextVolatility/VolatilityTitleB": [
+        {
+          "type": "RectTransform",
+          "localPosition": {
+            "x": 220.9,
+            "y": 268.5,
+            "z": 0
+          },
+          "anchoredPosition": {
+            "x": 220.9,
+            "y": 268.5
+          },
+          "offsetMax": {
+            "x": 362.010864,
+            "y": 302.7
+          },
+          "offsetMin": {
+            "x": 79.78914,
+            "y": 234.3
+          },
+          "sizeDelta": {
+            "x": 282.2217,
+            "y": 68.4
+          }
+        },
+        {
+          "type": "Text",
+          "color": {
+            "r": 0.36,
+            "g": 0.223,
+            "b": 0.058,
+            "a": 1
+          },
+          "raycastTarget": true,
+          "text": "VOLATILITY",
+          "fontName": "vestovia",
+          "fontSize": 45,
+          "alignment": 4,
+          "hOverflow": 1,
+          "resizeTextForBestFit": true,
+          "resizeTextMaxSize": 45,
+          "resizeTextMinSize": 1,
+          "lineSpacing": 1,
+          "ignoreBitmapFont": true
+        }
+      ],
+      "/ChangeView/Panel/Scene_0/VariableBox/TextVolatility/VolatilityB": [
+        {
+          "type": "RectTransform",
+          "localPosition": {
+            "x": 261.298,
+            "y": 204,
+            "z": 0
+          },
+          "anchoredPosition": {
+            "x": 261.298,
+            "y": 204
+          },
+          "offsetMax": {
+            "x": 357.078156,
+            "y": 238.85
+          },
+          "offsetMin": {
+            "x": 165.517853,
+            "y": 169.15
+          },
+          "sizeDelta": {
+            "x": 191.5603,
+            "y": 69.7
+          }
+        },
+        {
+          "type": "Text",
+          "color": {
+            "r": 0.36,
+            "g": 0.223,
+            "b": 0.058,
+            "a": 1
+          },
+          "raycastTarget": true,
+          "text": "MEDIUM",
+          "fontName": "vestovia",
+          "fontSize": 46,
+          "alignment": 4,
+          "hOverflow": 1,
+          "resizeTextForBestFit": true,
+          "resizeTextMaxSize": 46,
+          "resizeTextMinSize": 1,
+          "lineSpacing": 1,
+          "ignoreBitmapFont": true
+        }
+      ],
+      "/ChangeView/Panel/Scene_0/VariableBox/TextVolatility/VolatilityTitle": [
+        {
+          "type": "RectTransform",
+          "localPosition": {
+            "x": 219.4,
+            "y": 273.4,
+            "z": 0
+          },
+          "anchoredPosition": {
+            "x": 219.4,
+            "y": 273.4
+          },
+          "offsetMax": {
+            "x": 360.510864,
+            "y": 307.6
+          },
+          "offsetMin": {
+            "x": 78.28914,
+            "y": 239.2
+          },
+          "sizeDelta": {
+            "x": 282.2217,
+            "y": 68.4
+          }
+        },
+        {
+          "type": "Text",
+          "raycastTarget": true,
+          "text": "VOLATILITY",
+          "fontName": "vestovia",
+          "fontSize": 45,
+          "alignment": 4,
+          "hOverflow": 1,
+          "resizeTextForBestFit": true,
+          "resizeTextMaxSize": 45,
+          "resizeTextMinSize": 1,
+          "lineSpacing": 1,
+          "ignoreBitmapFont": true
+        }
+      ],
+      "/ChangeView/Panel/Scene_0/VariableBox/TextVolatility/Volatility": [
+        {
+          "type": "RectTransform",
+          "localPosition": {
+            "x": 259.298279,
+            "y": 208.7,
+            "z": 0
+          },
+          "anchoredPosition": {
+            "x": 259.298279,
+            "y": 208.7
+          },
+          "offsetMax": {
+            "x": 355.07843,
+            "y": 243.549988
+          },
+          "offsetMin": {
+            "x": 163.518127,
+            "y": 173.85
+          },
+          "sizeDelta": {
+            "x": 191.5603,
+            "y": 69.7
+          }
+        },
+        {
+          "type": "Text",
+          "raycastTarget": true,
+          "text": "MEDIUM",
+          "fontName": "vestovia",
+          "fontSize": 46,
+          "alignment": 4,
+          "hOverflow": 1,
+          "resizeTextForBestFit": true,
+          "resizeTextMaxSize": 46,
+          "resizeTextMinSize": 1,
+          "lineSpacing": 1,
+          "ignoreBitmapFont": true
+        }
+      ],
+      "/ChangeView/Panel/Scene_0/VariableBox/ContentList": [
+        {
+          "type": "RectTransform",
+          "offsetMax": {
+            "x": 50,
+            "y": 50
+          },
+          "offsetMin": {
+            "x": -50,
+            "y": -50
+          },
+          "sizeDelta": {
+            "x": 100,
+            "y": 100
+          }
+        }
+      ],
+      "/ChangeView/Panel/Scene_0/VariableBox/ContentList/FrameL": [
+        {
+          "type": "RectTransform",
+          "localPosition": {
+            "x": -253.5,
+            "y": -42.3999634,
+            "z": 0
+          },
+          "anchoredPosition": {
+            "x": -253.5,
+            "y": -42.3999634
+          },
+          "offsetMax": {
+            "x": -204.5,
+            "y": 13.6000366
+          },
+          "offsetMin": {
+            "x": -302.5,
+            "y": -98.39996
+          },
+          "sizeDelta": {
+            "x": 98,
+            "y": 112
+          }
+        },
+        {
+          "type": "Image",
+          "raycastTarget": true,
+          "spriteName": "assets/goldOfOlympus/main/images/title_frame.png",
+          "preferredHeight": 112,
+          "preferredWidth": 98,
+          "preserveAspect": false
+        }
+      ],
+      "/ChangeView/Panel/Scene_0/VariableBox/ContentList/FrameR": [
+        {
+          "type": "RectTransform",
+          "localPosition": {
+            "x": 273.799927,
+            "y": -42.7000122,
+            "z": 0
+          },
+          "localScale": {
+            "x": -1,
+            "y": 1,
+            "z": 1
+          },
+          "anchoredPosition": {
+            "x": 273.799927,
+            "y": -42.7000122
+          },
+          "offsetMax": {
+            "x": 322.799927,
+            "y": 13.2999878
+          },
+          "offsetMin": {
+            "x": 224.799927,
+            "y": -98.70001
+          },
+          "sizeDelta": {
+            "x": 98,
+            "y": 112
+          }
+        },
+        {
+          "type": "Image",
+          "raycastTarget": true,
+          "spriteName": "assets/goldOfOlympus/main/images/title_frame.png",
+          "preferredHeight": 112,
+          "preferredWidth": 98,
+          "preserveAspect": false
+        }
+      ],
+      "/ChangeView/Panel/Scene_0/VariableBox/ContentList/Icon1": [
+        {
+          "type": "RectTransform",
+          "localPosition": {
+            "x": 10.7999268,
+            "y": 72,
+            "z": 0
+          },
+          "anchoredPosition": {
+            "x": 10.7999268,
+            "y": 72
+          },
+          "offsetMax": {
+            "x": 179.299927,
+            "y": 158.5
+          },
+          "offsetMin": {
+            "x": -157.700073,
+            "y": -14.5
+          },
+          "sizeDelta": {
+            "x": 337,
+            "y": 173
+          }
+        },
+        {
+          "type": "Image",
+          "raycastTarget": true,
+          "spriteName": "assets/goldOfOlympus/main/images/icon_frame.png",
+          "preferredHeight": 173,
+          "preferredWidth": 337,
+          "preserveAspect": false
+        }
+      ],
+      "/ChangeView/Panel/Scene_0/VariableBox/ContentList/Icon2": [
+        {
+          "type": "RectTransform",
+          "localPosition": {
+            "x": 8.299927,
+            "y": 118.599976,
+            "z": 0
+          },
+          "anchoredPosition": {
+            "x": 8.299927,
+            "y": 118.599976
+          },
+          "offsetMax": {
+            "x": 105.799927,
+            "y": 217.099976
+          },
+          "offsetMin": {
+            "x": -89.20007,
+            "y": 20.0999756
+          },
+          "sizeDelta": {
+            "x": 195,
+            "y": 197
+          }
+        },
+        {
+          "type": "Image",
+          "raycastTarget": true,
+          "spriteName": "assets/goldOfOlympus/main/images/icon_bg.png",
+          "preferredHeight": 197,
+          "preferredWidth": 195,
+          "preserveAspect": false
+        }
+      ],
+      "/ChangeView/Panel/Scene_0/VariableBox/ContentList/Mask": [
+        {
+          "type": "RectTransform",
+          "localPosition": {
+            "x": 8.299927,
+            "y": 118.599976,
+            "z": 0
+          },
+          "anchoredPosition": {
+            "x": 8.299927,
+            "y": 118.599976
+          },
+          "offsetMax": {
+            "x": 90.79993,
+            "y": 201.099976
+          },
+          "offsetMin": {
+            "x": -74.20007,
+            "y": 36.0999756
+          },
+          "sizeDelta": {
+            "x": 165,
+            "y": 165
+          }
+        },
+        {
+          "type": "Image",
+          "raycastTarget": true,
+          "spriteName": "assets/goldOfOlympus/main/images/icon_mask.png",
+          "preferredHeight": 165,
+          "preferredWidth": 165,
+          "preserveAspect": false
+        }
+      ],
+      "/ChangeView/Panel/Scene_0/VariableBox/ContentList/Content1": [
+        {
+          "type": "RectTransform",
+          "offsetMax": {
+            "x": 50,
+            "y": 50
+          },
+          "offsetMin": {
+            "x": -50,
+            "y": -50
+          },
+          "sizeDelta": {
+            "x": 100,
+            "y": 100
+          }
+        }
+      ],
+      "/ChangeView/Panel/Scene_0/VariableBox/ContentList/Content1/Icon": [
+        {
+          "type": "RectTransform",
+          "offsetMax": {
+            "x": 50,
+            "y": 50
+          },
+          "offsetMin": {
+            "x": -50,
+            "y": -50
+          },
+          "sizeDelta": {
+            "x": 100,
+            "y": 100
+          }
+        }
+      ],
+      "/ChangeView/Panel/Scene_0/VariableBox/ContentList/Content1/Icon/Icon1": [
+        {
+          "type": "RectTransform",
+          "localPosition": {
+            "x": 10.9000244,
+            "y": 72,
+            "z": 0
+          },
+          "anchoredPosition": {
+            "x": 10.9000244,
+            "y": 72
+          },
+          "offsetMax": {
+            "x": 179.400024,
+            "y": 158.5
+          },
+          "offsetMin": {
+            "x": -157.599976,
+            "y": -14.5
+          },
+          "sizeDelta": {
+            "x": 337,
+            "y": 173
+          }
+        },
+        {
+          "type": "Image",
+          "raycastTarget": true,
+          "spriteName": "assets/goldOfOlympus/main/images/icon_frame.png",
+          "preferredHeight": 173,
+          "preferredWidth": 337,
+          "preserveAspect": false
+        }
+      ],
+      "/ChangeView/Panel/Scene_0/VariableBox/ContentList/Content1/Icon/Icon2": [
+        {
+          "type": "RectTransform",
+          "localPosition": {
+            "x": 8.4,
+            "y": 118.6,
+            "z": 0
+          },
+          "anchoredPosition": {
+            "x": 8.4,
+            "y": 118.6
+          },
+          "offsetMax": {
+            "x": 105.9,
+            "y": 217.1
+          },
+          "offsetMin": {
+            "x": -89.1,
+            "y": 20.0999985
+          },
+          "sizeDelta": {
+            "x": 195,
+            "y": 197
+          }
+        },
+        {
+          "type": "Image",
+          "raycastTarget": true,
+          "spriteName": "assets/goldOfOlympus/main/images/icon_bg.png",
+          "preferredHeight": 197,
+          "preferredWidth": 195,
+          "preserveAspect": false
+        }
+      ],
+      "/ChangeView/Panel/Scene_0/VariableBox/ContentList/Content1/Icon/Icon3": [
+        {
+          "type": "RectTransform",
+          "localPosition": {
+            "x": 8.400024,
+            "y": 117,
+            "z": 0
+          },
+          "anchoredPosition": {
+            "x": 8.400024,
+            "y": 117
+          },
+          "offsetMax": {
+            "x": 133.400024,
+            "y": 242
+          },
+          "offsetMin": {
+            "x": -116.599976,
+            "y": -8
+          },
+          "sizeDelta": {
+            "x": 250,
+            "y": 250
+          }
+        },
+        {
+          "type": "Image",
+          "raycastTarget": true,
+          "spriteName": "assets/goldOfOlympus/main/images/icon_500x.png",
+          "preferredHeight": 250,
+          "preferredWidth": 250,
+          "preserveAspect": false
+        }
+      ],
+      "/ChangeView/Panel/Scene_0/VariableBox/ContentList/Content1/Icon/Mask": [
+        {
+          "type": "RectTransform",
+          "localPosition": {
+            "x": 8.400024,
+            "y": 118.6,
+            "z": 0
+          },
+          "anchoredPosition": {
+            "x": 8.400024,
+            "y": 118.6
+          },
+          "offsetMax": {
+            "x": 90.9000244,
+            "y": 201.1
+          },
+          "offsetMin": {
+            "x": -74.0999756,
+            "y": 36.1
+          },
+          "sizeDelta": {
+            "x": 165,
+            "y": 165
+          }
+        },
+        {
+          "type": "Image",
+          "raycastTarget": true,
+          "spriteName": "assets/goldOfOlympus/main/images/icon_mask.png",
+          "preferredHeight": 165,
+          "preferredWidth": 165,
+          "preserveAspect": false
+        }
+      ],
+      "/ChangeView/Panel/Scene_0/VariableBox/ContentList/Content1/Content": [
+        {
+          "type": "RectTransform",
+          "localPosition": {
+            "x": -0.7,
+            "y": -174.7,
+            "z": 0
+          },
+          "anchoredPosition": {
+            "x": -0.7,
+            "y": -174.7
+          },
+          "offsetMax": {
+            "x": 329.3,
+            "y": -49.8473969
+          },
+          "offsetMin": {
+            "x": -330.7,
+            "y": -299.5526
+          },
+          "sizeDelta": {
+            "x": 660,
+            "y": 249.7052
+          }
+        },
+        {
+          "type": "Text",
+          "color": {
+            "r": 0.835,
+            "g": 0.709,
+            "b": 0.705,
+            "a": 1
+          },
+          "raycastTarget": true,
+          "text": "Tractor drives to the bottom of the reel,turning every symbol on its path into Wildsymbol. A Tractor going through a Wild symbolreceives a Multiplier!",
+          "fontName": "vestovia",
+          "fontSize": 27,
+          "alignment": 4,
+          "resizeTextForBestFit": true,
+          "resizeTextMaxSize": 27,
+          "resizeTextMinSize": 1,
+          "lineSpacing": 1.18,
+          "ignoreBitmapFont": true,
+          "leading": 5,
+          "dropShadow": true,
+          "dropShadowAngle": 89.5,
+          "dropShadowDistance": 1,
+          "dropShadowAlpha": 0.74,
+          "dropShadowColor": {
+            "r": 0.133,
+            "g": 0.454,
+            "b": 0.466,
+            "a": 1
+          }
+        }
+      ],
+      "/ChangeView/Panel/Scene_0/VariableBox/ContentList/Content1/Title": [
+        {
+          "type": "RectTransform",
+          "offsetMax": {
+            "x": 50,
+            "y": 50
+          },
+          "offsetMin": {
+            "x": -50,
+            "y": -50
+          },
+          "sizeDelta": {
+            "x": 100,
+            "y": 100
+          }
+        }
+      ],
+      "/ChangeView/Panel/Scene_0/VariableBox/ContentList/Content1/Title/SubTitle": [
+        {
+          "type": "RectTransform",
+          "localPosition": {
+            "x": 13.6,
+            "y": -36.7,
+            "z": 0
+          },
+          "anchoredPosition": {
+            "x": 13.6,
+            "y": -36.7
+          },
+          "offsetMax": {
+            "x": 232.94455,
+            "y": 8.928898
+          },
+          "offsetMin": {
+            "x": -205.744537,
+            "y": -82.3289
+          },
+          "sizeDelta": {
+            "x": 438.6891,
+            "y": 91.2578
+          }
+        },
+        {
+          "type": "Text",
+          "raycastTarget": true,
+          "text": "TIDAL BLESSING",
+          "fontName": "VESTOVIA",
+          "fontSize": 50,
+          "alignment": 4,
+          "hOverflow": 1,
+          "resizeTextForBestFit": true,
+          "resizeTextMaxSize": 50,
+          "resizeTextMinSize": 1,
+          "lineSpacing": 1,
+          "ignoreBitmapFont": true
+        }
+      ],
+      "/ChangeView/Panel/Scene_0/VariableBox/ContentList/Content1/Title/FrameL": [
+        {
+          "type": "RectTransform",
+          "localPosition": {
+            "x": -253.5,
+            "y": -49.0000076,
+            "z": 0
+          },
+          "anchoredPosition": {
+            "x": -253.5,
+            "y": -49.0000076
+          },
+          "offsetMax": {
+            "x": -204.5,
+            "y": 6.99999237
+          },
+          "offsetMin": {
+            "x": -302.5,
+            "y": -105.000008
+          },
+          "sizeDelta": {
+            "x": 98,
+            "y": 112
+          }
+        },
+        {
+          "type": "Image",
+          "raycastTarget": true,
+          "spriteName": "assets/goldOfOlympus/main/images/title_frame.png",
+          "preferredHeight": 112,
+          "preferredWidth": 98,
+          "preserveAspect": false
+        }
+      ],
+      "/ChangeView/Panel/Scene_0/VariableBox/ContentList/Content1/Title/FrameR": [
+        {
+          "type": "RectTransform",
+          "localPosition": {
+            "x": 273.8,
+            "y": -49.3000069,
+            "z": 0
+          },
+          "localScale": {
+            "x": -1,
+            "y": 1,
+            "z": 1
+          },
+          "anchoredPosition": {
+            "x": 273.8,
+            "y": -49.3000069
+          },
+          "offsetMax": {
+            "x": 322.8,
+            "y": 6.699993
+          },
+          "offsetMin": {
+            "x": 224.799988,
+            "y": -105.3
+          },
+          "sizeDelta": {
+            "x": 98,
+            "y": 112
+          }
+        },
+        {
+          "type": "Image",
+          "raycastTarget": true,
+          "spriteName": "assets/goldOfOlympus/main/images/title_frame.png",
+          "preferredHeight": 112,
+          "preferredWidth": 98,
+          "preserveAspect": false
+        }
+      ],
+      "/ChangeView/Panel/Scene_0/VariableBox/ContentList/Content2": [
+        {
+          "type": "RectTransform",
+          "offsetMax": {
+            "x": 50,
+            "y": 50
+          },
+          "offsetMin": {
+            "x": -50,
+            "y": -50
+          },
+          "sizeDelta": {
+            "x": 100,
+            "y": 100
+          }
+        }
+      ],
+      "/ChangeView/Panel/Scene_0/VariableBox/ContentList/Content2/Icon": [
+        {
+          "type": "RectTransform",
+          "offsetMax": {
+            "x": 50,
+            "y": 50
+          },
+          "offsetMin": {
+            "x": -50,
+            "y": -50
+          },
+          "sizeDelta": {
+            "x": 100,
+            "y": 100
+          }
+        }
+      ],
+      "/ChangeView/Panel/Scene_0/VariableBox/ContentList/Content2/Icon/Icon1": [
+        {
+          "type": "RectTransform",
+          "localPosition": {
+            "x": 10.7999878,
+            "y": 72,
+            "z": 0
+          },
+          "anchoredPosition": {
+            "x": 10.7999878,
+            "y": 72
+          },
+          "offsetMax": {
+            "x": 179.299988,
+            "y": 158.5
+          },
+          "offsetMin": {
+            "x": -157.700012,
+            "y": -14.5
+          },
+          "sizeDelta": {
+            "x": 337,
+            "y": 173
+          }
+        },
+        {
+          "type": "Image",
+          "raycastTarget": true,
+          "spriteName": "assets/goldOfOlympus/main/images/icon_frame.png",
+          "preferredHeight": 173,
+          "preferredWidth": 337,
+          "preserveAspect": false
+        }
+      ],
+      "/ChangeView/Panel/Scene_0/VariableBox/ContentList/Content2/Icon/Icon2": [
+        {
+          "type": "RectTransform",
+          "localPosition": {
+            "x": 8.299927,
+            "y": 118.599976,
+            "z": 0
+          },
+          "anchoredPosition": {
+            "x": 8.299927,
+            "y": 118.599976
+          },
+          "offsetMax": {
+            "x": 105.799927,
+            "y": 217.099976
+          },
+          "offsetMin": {
+            "x": -89.20007,
+            "y": 20.0999756
+          },
+          "sizeDelta": {
+            "x": 195,
+            "y": 197
+          }
+        },
+        {
+          "type": "Image",
+          "raycastTarget": true,
+          "spriteName": "assets/goldOfOlympus/main/images/icon_bg.png",
+          "preferredHeight": 197,
+          "preferredWidth": 195,
+          "preserveAspect": false
+        }
+      ],
+      "/ChangeView/Panel/Scene_0/VariableBox/ContentList/Content2/Icon/Icon3": [
+        {
+          "type": "RectTransform",
+          "localPosition": {
+            "x": 8.299927,
+            "y": 103.700012,
+            "z": 0
+          },
+          "anchoredPosition": {
+            "x": 8.299927,
+            "y": 103.700012
+          },
+          "offsetMax": {
+            "x": 111.299927,
+            "y": 197.200012
+          },
+          "offsetMin": {
+            "x": -94.70007,
+            "y": 10.2000122
+          },
+          "sizeDelta": {
+            "x": 206,
+            "y": 187
+          }
+        },
+        {
+          "type": "Image",
+          "raycastTarget": true,
+          "spriteName": "assets/goldOfOlympus/main/images/change_icon0.png",
+          "preferredHeight": 187,
+          "preferredWidth": 206,
+          "preserveAspect": false
+        }
+      ],
+      "/ChangeView/Panel/Scene_0/VariableBox/ContentList/Content2/Icon/Mask": [
+        {
+          "type": "RectTransform",
+          "localPosition": {
+            "x": 8.299927,
+            "y": 118.599976,
+            "z": 0
+          },
+          "anchoredPosition": {
+            "x": 8.299927,
+            "y": 118.599976
+          },
+          "offsetMax": {
+            "x": 90.79993,
+            "y": 201.099976
+          },
+          "offsetMin": {
+            "x": -74.20007,
+            "y": 36.0999756
+          },
+          "sizeDelta": {
+            "x": 165,
+            "y": 165
+          }
+        },
+        {
+          "type": "Image",
+          "raycastTarget": true,
+          "spriteName": "assets/goldOfOlympus/main/images/icon_mask.png",
+          "preferredHeight": 165,
+          "preferredWidth": 165,
+          "preserveAspect": false
+        }
+      ],
+      "/ChangeView/Panel/Scene_0/VariableBox/ContentList/Content2/Content": [
+        {
+          "type": "RectTransform",
+          "localPosition": {
+            "x": -0.7000122,
+            "y": -174.7,
+            "z": 0
+          },
+          "anchoredPosition": {
+            "x": -0.7000122,
+            "y": -174.7
+          },
+          "offsetMax": {
+            "x": 329.3,
+            "y": -49.8473969
+          },
+          "offsetMin": {
+            "x": -330.7,
+            "y": -299.5526
+          },
+          "sizeDelta": {
+            "x": 660,
+            "y": 249.7052
+          }
+        },
+        {
+          "type": "Text",
+          "color": {
+            "r": 0.835,
+            "g": 0.709,
+            "b": 0.705,
+            "a": 1
+          },
+          "raycastTarget": true,
+          "text": "Tractor drives to the bottom of the reel,turning every symbol on its path into Wildsymbol. A Tractor going through a Wild symbolreceives a Multiplier!",
+          "fontName": "vestovia",
+          "fontSize": 27,
+          "alignment": 4,
+          "resizeTextForBestFit": true,
+          "resizeTextMaxSize": 27,
+          "resizeTextMinSize": 1,
+          "lineSpacing": 1.18,
+          "ignoreBitmapFont": true,
+          "leading": 5,
+          "dropShadow": true,
+          "dropShadowAngle": 89.5,
+          "dropShadowDistance": 1,
+          "dropShadowAlpha": 0.74,
+          "dropShadowColor": {
+            "r": 0.133,
+            "g": 0.454,
+            "b": 0.466,
+            "a": 1
+          }
+        }
+      ],
+      "/ChangeView/Panel/Scene_0/VariableBox/ContentList/Content2/Title": [
+        {
+          "type": "RectTransform",
+          "offsetMax": {
+            "x": 50,
+            "y": 50
+          },
+          "offsetMin": {
+            "x": -50,
+            "y": -50
+          },
+          "sizeDelta": {
+            "x": 100,
+            "y": 100
+          }
+        }
+      ],
+      "/ChangeView/Panel/Scene_0/VariableBox/ContentList/Content2/Title/SubTitle": [
+        {
+          "type": "RectTransform",
+          "localPosition": {
+            "x": 13.6,
+            "y": -36.7,
+            "z": 0
+          },
+          "anchoredPosition": {
+            "x": 13.6,
+            "y": -36.7
+          },
+          "offsetMax": {
+            "x": 232.94455,
+            "y": 8.928898
+          },
+          "offsetMin": {
+            "x": -205.744537,
+            "y": -82.3289
+          },
+          "sizeDelta": {
+            "x": 438.6891,
+            "y": 91.2578
+          }
+        },
+        {
+          "type": "Text",
+          "raycastTarget": true,
+          "text": "TIDAL BLESSING",
+          "fontName": "VESTOVIA",
+          "fontSize": 50,
+          "alignment": 4,
+          "hOverflow": 1,
+          "resizeTextForBestFit": true,
+          "resizeTextMaxSize": 50,
+          "resizeTextMinSize": 1,
+          "lineSpacing": 1,
+          "ignoreBitmapFont": true
+        }
+      ],
+      "/ChangeView/Panel/Scene_0/VariableBox/ContentList/Content2/Title/FrameL": [
+        {
+          "type": "RectTransform",
+          "localPosition": {
+            "x": -253.5,
+            "y": -49,
+            "z": 0
+          },
+          "anchoredPosition": {
+            "x": -253.5,
+            "y": -49
+          },
+          "offsetMax": {
+            "x": -204.5,
+            "y": 7
+          },
+          "offsetMin": {
+            "x": -302.5,
+            "y": -105
+          },
+          "sizeDelta": {
+            "x": 98,
+            "y": 112
+          }
+        },
+        {
+          "type": "Image",
+          "raycastTarget": true,
+          "spriteName": "assets/goldOfOlympus/main/images/title_frame.png",
+          "preferredHeight": 112,
+          "preferredWidth": 98,
+          "preserveAspect": false
+        }
+      ],
+      "/ChangeView/Panel/Scene_0/VariableBox/ContentList/Content2/Title/FrameR": [
+        {
+          "type": "RectTransform",
+          "localPosition": {
+            "x": 273.8,
+            "y": -49.3000069,
+            "z": 0
+          },
+          "localScale": {
+            "x": -1,
+            "y": 1,
+            "z": 1
+          },
+          "anchoredPosition": {
+            "x": 273.8,
+            "y": -49.3000069
+          },
+          "offsetMax": {
+            "x": 322.8,
+            "y": 6.699993
+          },
+          "offsetMin": {
+            "x": 224.799988,
+            "y": -105.3
+          },
+          "sizeDelta": {
+            "x": 98,
+            "y": 112
+          }
+        },
+        {
+          "type": "Image",
+          "raycastTarget": true,
+          "spriteName": "assets/goldOfOlympus/main/images/title_frame.png",
+          "preferredHeight": 112,
+          "preferredWidth": 98,
+          "preserveAspect": false
+        }
+      ],
+      "/ChangeView/Panel/Scene_0/VariableBox/Tip": [
+        {
+          "type": "RectTransform",
+          "localPosition": {
+            "x": 15.4,
+            "y": -323.2,
+            "z": 0
+          },
+          "anchoredPosition": {
+            "x": 15.4,
+            "y": -323.2
+          },
+          "offsetMax": {
+            "x": 268,
+            "y": -296.5
+          },
+          "offsetMin": {
+            "x": -237.200012,
+            "y": -349.900024
+          },
+          "sizeDelta": {
+            "x": 505.2,
+            "y": 53.4
+          }
+        },
+        {
+          "type": "Text",
+          "color": {
+            "r": 0.631,
+            "g": 0.572,
+            "b": 0.572,
+            "a": 1
+          },
+          "raycastTarget": true,
+          "text": "PRESS ANYWHERE TO CONTINUE",
+          "fontName": "vestovia",
+          "fontSize": 28,
+          "alignment": 4,
+          "hOverflow": 1,
+          "vOverflow": 1,
+          "lineSpacing": 1,
+          "ignoreBitmapFont": true
+        }
+      ],
+      "/ChangeView/Panel/Scene_0/VariableBox/ArrowLeft": [
+        {
+          "type": "RectTransform",
+          "localPosition": {
+            "x": -447.6,
+            "y": -23.7,
+            "z": 0
+          },
+          "anchoredPosition": {
+            "x": -447.6,
+            "y": -23.7
+          },
+          "offsetMax": {
+            "x": -386.6,
+            "y": 37.3
+          },
+          "offsetMin": {
+            "x": -508.6,
+            "y": -84.7
+          },
+          "sizeDelta": {
+            "x": 122,
+            "y": 122
+          }
+        },
+        {
+          "type": "Image",
+          "raycastTarget": true,
+          "spriteName": "assets/goldOfOlympus/main/images/arrowOn.png",
+          "preferredHeight": 122,
+          "preferredWidth": 122,
+          "preserveAspect": false
+        },
+        {
+          "type": "Button",
+          "interactable": true,
+          "transition": 2,
+          "colorMultiplier": 0,
+          "disabledSprite": "assets/goldOfOlympus/main/images/arrowOff.png",
+          "pressedSprite": "assets/goldOfOlympus/main/images/arrowOff.png",
+          "highlightedSprite": "assets/goldOfOlympus/main/images/arrowOn.png"
+        }
+      ],
+      "/ChangeView/Panel/Scene_0/VariableBox/ArrowRight": [
+        {
+          "type": "RectTransform",
+          "localPosition": {
+            "x": 446,
+            "y": -24.2,
+            "z": 0
+          },
+          "localScale": {
+            "x": -1,
+            "y": 1,
+            "z": 1
+          },
+          "anchoredPosition": {
+            "x": 446,
+            "y": -24.2
+          },
+          "offsetMax": {
+            "x": 507,
+            "y": 36.8
+          },
+          "offsetMin": {
+            "x": 385,
+            "y": -85.2
+          },
+          "sizeDelta": {
+            "x": 122,
+            "y": 122
+          }
+        },
+        {
+          "type": "Image",
+          "raycastTarget": true,
+          "spriteName": "assets/goldOfOlympus/main/images/arrowOn.png",
+          "preferredHeight": 122,
+          "preferredWidth": 122,
+          "preserveAspect": false
+        },
+        {
+          "type": "Button",
+          "interactable": true,
+          "transition": 2,
+          "colorMultiplier": 0,
+          "disabledSprite": "assets/goldOfOlympus/main/images/arrowOff.png",
+          "pressedSprite": "assets/goldOfOlympus/main/images/arrowOff.png",
+          "highlightedSprite": "assets/goldOfOlympus/main/images/arrowOn.png"
+        }
+      ],
+      "/ChangeView/Panel/Scene_0/VariableBox/Point": [
+        {
+          "type": "RectTransform",
+          "offsetMax": {
+            "x": 50,
+            "y": 50
+          },
+          "offsetMin": {
+            "x": -50,
+            "y": -50
+          },
+          "sizeDelta": {
+            "x": 100,
+            "y": 100
+          }
+        }
+      ],
+      "/ChangeView/Panel/Scene_0/VariableBox/Point/Point1": [
+        {
+          "type": "RectTransform",
+          "offsetMax": {
+            "x": 50,
+            "y": 50
+          },
+          "offsetMin": {
+            "x": -50,
+            "y": -50
+          },
+          "sizeDelta": {
+            "x": 100,
+            "y": 100
+          }
+        }
+      ],
+      "/ChangeView/Panel/Scene_0/VariableBox/Point/Point1/off": [
+        {
+          "type": "RectTransform",
+          "localPosition": {
+            "x": -5,
+            "y": -288.99,
+            "z": 0
+          },
+          "anchoredPosition": {
+            "x": -5,
+            "y": -288.99
+          },
+          "offsetMax": {
+            "x": 3.5,
+            "y": -280.49
+          },
+          "offsetMin": {
+            "x": -13.5,
+            "y": -297.49
+          },
+          "sizeDelta": {
+            "x": 17,
+            "y": 17
+          }
+        },
+        {
+          "type": "Image",
+          "raycastTarget": true,
+          "spriteName": "assets/goldOfOlympus/main/images/pointOff.png",
+          "preferredHeight": 17,
+          "preferredWidth": 17,
+          "preserveAspect": false
+        }
+      ],
+      "/ChangeView/Panel/Scene_0/VariableBox/Point/Point1/on": [
+        {
+          "type": "RectTransform",
+          "localPosition": {
+            "x": -5.07,
+            "y": -290.61,
+            "z": 0
+          },
+          "anchoredPosition": {
+            "x": -5.07,
+            "y": -290.61
+          },
+          "offsetMax": {
+            "x": 4.43,
+            "y": -281.11
+          },
+          "offsetMin": {
+            "x": -14.57,
+            "y": -300.11
+          },
+          "sizeDelta": {
+            "x": 19,
+            "y": 19
+          }
+        },
+        {
+          "type": "Image",
+          "raycastTarget": true,
+          "spriteName": "assets/goldOfOlympus/main/images/pointOn.png",
+          "preferredHeight": 19,
+          "preferredWidth": 19,
+          "preserveAspect": false
+        }
+      ],
+      "/ChangeView/Panel/Scene_0/VariableBox/Point/Point2": [
+        {
+          "type": "RectTransform",
+          "offsetMax": {
+            "x": 50,
+            "y": 50
+          },
+          "offsetMin": {
+            "x": -50,
+            "y": -50
+          },
+          "sizeDelta": {
+            "x": 100,
+            "y": 100
+          }
+        }
+      ],
+      "/ChangeView/Panel/Scene_0/VariableBox/Point/Point2/off": [
+        {
+          "type": "RectTransform",
+          "localPosition": {
+            "x": 17.8,
+            "y": -288.99,
+            "z": 0
+          },
+          "anchoredPosition": {
+            "x": 17.8,
+            "y": -288.99
+          },
+          "offsetMax": {
+            "x": 26.3,
+            "y": -280.49
+          },
+          "offsetMin": {
+            "x": 9.299999,
+            "y": -297.49
+          },
+          "sizeDelta": {
+            "x": 17,
+            "y": 17
+          }
+        },
+        {
+          "type": "Image",
+          "raycastTarget": true,
+          "spriteName": "assets/goldOfOlympus/main/images/pointOff.png",
+          "preferredHeight": 17,
+          "preferredWidth": 17,
+          "preserveAspect": false
+        }
+      ],
+      "/ChangeView/Panel/Scene_0/VariableBox/Point/Point2/on": [
+        {
+          "type": "RectTransform",
+          "localPosition": {
+            "x": 17.7299881,
+            "y": -290.61,
+            "z": 0
+          },
+          "anchoredPosition": {
+            "x": 17.7299881,
+            "y": -290.61
+          },
+          "offsetMax": {
+            "x": 27.2299881,
+            "y": -281.11
+          },
+          "offsetMin": {
+            "x": 8.229988,
+            "y": -300.11
+          },
+          "sizeDelta": {
+            "x": 19,
+            "y": 19
+          }
+        },
+        {
+          "type": "Image",
+          "raycastTarget": true,
+          "spriteName": "assets/goldOfOlympus/main/images/pointOn.png",
+          "preferredHeight": 19,
+          "preferredWidth": 19,
+          "preserveAspect": false
+        }
+      ],
+      "/ChangeView/Panel/Scene_0/EffF": [
+        {
+          "type": "RectTransform",
+          "offsetMax": {
+            "x": 50,
+            "y": 50
+          },
+          "offsetMin": {
+            "x": -50,
+            "y": -50
+          },
+          "sizeDelta": {
+            "x": 100,
+            "y": 100
+          }
+        }
+      ],
+      "/ChangeView/Panel/Scene_1": [
+        {
+          "type": "RectTransform",
+          "offsetMax": {
+            "x": 960,
+            "y": 540
+          },
+          "offsetMin": {
+            "x": -960,
+            "y": -540
+          },
+          "sizeDelta": {
+            "x": 1920,
+            "y": 1080
+          }
+        }
+      ],
+      "/ChangeView/Panel/Scene_1/Mask": [
+        {
+          "type": "RectTransform",
+          "offsetMax": {
+            "x": 1218,
+            "y": 1218
+          },
+          "offsetMin": {
+            "x": -1218,
+            "y": -1218
+          },
+          "sizeDelta": {
+            "x": 2436,
+            "y": 2436
+          }
+        },
+        {
+          "type": "Image",
+          "color": {
+            "r": 0,
+            "g": 0,
+            "b": 0,
+            "a": 1
+          },
+          "raycastTarget": true,
+          "spriteName": "assets/common/images/new_bg_nofc.png",
+          "preferredHeight": 10,
+          "preferredWidth": 10,
+          "preserveAspect": false,
+          "fillType": 1,
+          "border": {
+            "x": 5,
+            "y": 5,
+            "z": 5,
+            "w": 5
+          }
+        },
+        {
+          "type": "Button",
+          "interactable": true,
+          "colorMultiplier": 0
+        }
+      ],
+      "/ChangeView/Panel/Scene_1/EffB": [
+        {
+          "type": "RectTransform",
+          "offsetMax": {
+            "x": 50,
+            "y": 50
+          },
+          "offsetMin": {
+            "x": -50,
+            "y": -50
+          },
+          "sizeDelta": {
+            "x": 100,
+            "y": 100
+          }
+        }
+      ],
+      "/ChangeView/Panel/Scene_1/Content": [
+        {
+          "type": "RectTransform",
+          "offsetMax": {
+            "x": 960,
+            "y": 540
+          },
+          "offsetMin": {
+            "x": -960,
+            "y": -540
+          },
+          "sizeDelta": {
+            "x": 1920,
+            "y": 1080
+          }
+        }
+      ],
+      "/ChangeView/Panel/Scene_1/Content/SubTitle": [
+        {
+          "type": "RectTransform",
+          "localPosition": {
+            "x": 8,
+            "y": 255,
+            "z": 0
+          },
+          "anchoredPosition": {
+            "x": 8,
+            "y": 255
+          },
+          "offsetMax": {
+            "x": 261.09552,
+            "y": 306.5016
+          },
+          "offsetMin": {
+            "x": -245.0955,
+            "y": 203.4984
+          },
+          "sizeDelta": {
+            "x": 506.191,
+            "y": 103.0032
+          }
+        },
+        {
+          "type": "Text",
+          "color": {
+            "r": 0.305,
+            "g": 0.219,
+            "b": 0.2,
+            "a": 1
+          },
+          "raycastTarget": true,
+          "text": "POSEIDON POWER",
+          "fontName": "vestovia",
+          "fontSize": 50,
+          "alignment": 4,
+          "hOverflow": 1,
+          "resizeTextForBestFit": true,
+          "resizeTextMaxSize": 50,
+          "resizeTextMinSize": 1,
+          "lineSpacing": 1,
+          "ignoreBitmapFont": true,
+          "strokeThickness": 4,
+          "stroke": {
+            "r": 0.545,
+            "g": 0.415,
+            "b": 0.337,
+            "a": 1
+          }
+        }
+      ],
+      "/ChangeView/Panel/Scene_1/Content/Title1_1B": [
+        {
+          "type": "RectTransform",
+          "localPosition": {
+            "x": -205.2,
+            "y": 95.2,
+            "z": 0
+          },
+          "anchoredPosition": {
+            "x": -205.2,
+            "y": 95.2
+          },
+          "offsetMax": {
+            "x": -92.88,
+            "y": 132.5
+          },
+          "offsetMin": {
+            "x": -317.52,
+            "y": 57.8999977
+          },
+          "sizeDelta": {
+            "x": 224.64,
+            "y": 74.6
+          }
+        },
+        {
+          "type": "Text",
+          "color": {
+            "r": 0.36,
+            "g": 0.223,
+            "b": 0.058,
+            "a": 1
+          },
+          "raycastTarget": true,
+          "text": "YOU WON",
+          "fontName": "vestovia",
+          "fontSize": 45,
+          "alignment": 4,
+          "hOverflow": 1,
+          "resizeTextForBestFit": true,
+          "resizeTextMaxSize": 45,
+          "resizeTextMinSize": 1,
+          "lineSpacing": 1,
+          "ignoreBitmapFont": true
+        }
+      ],
+      "/ChangeView/Panel/Scene_1/Content/Title1_2B": [
+        {
+          "type": "RectTransform",
+          "localPosition": {
+            "x": 200.2,
+            "y": 99.6,
+            "z": 0
+          },
+          "anchoredPosition": {
+            "x": 200.2,
+            "y": 99.6
+          },
+          "offsetMax": {
+            "x": 339.5686,
+            "y": 139.6
+          },
+          "offsetMin": {
+            "x": 60.83139,
+            "y": 59.6
+          },
+          "sizeDelta": {
+            "x": 278.7372,
+            "y": 80
+          }
+        },
+        {
+          "type": "Text",
+          "color": {
+            "r": 0.36,
+            "g": 0.223,
+            "b": 0.058,
+            "a": 1
+          },
+          "raycastTarget": true,
+          "text": "FREE SPINS",
+          "fontName": "vestovia",
+          "fontSize": 45,
+          "alignment": 4,
+          "hOverflow": 1,
+          "resizeTextForBestFit": true,
+          "resizeTextMaxSize": 45,
+          "resizeTextMinSize": 1,
+          "lineSpacing": 1,
+          "ignoreBitmapFont": true
+        }
+      ],
+      "/ChangeView/Panel/Scene_1/Content/Title2B": [
+        {
+          "type": "RectTransform",
+          "localPosition": {
+            "x": -17.6,
+            "y": 105.29,
+            "z": 0
+          },
+          "anchoredPosition": {
+            "x": -17.6,
+            "y": 105.29
+          },
+          "offsetMax": {
+            "x": 23.3000011,
+            "y": 162.290009
+          },
+          "offsetMin": {
+            "x": -58.5,
+            "y": 48.29
+          },
+          "sizeDelta": {
+            "x": 81.8,
+            "y": 114
+          }
+        },
+        {
+          "type": "Text",
+          "color": {
+            "r": 0.36,
+            "g": 0.223,
+            "b": 0.058,
+            "a": 1
+          },
+          "raycastTarget": true,
+          "text": "15",
+          "fontName": "vestovia",
+          "fontSize": 70,
+          "alignment": 4,
+          "hOverflow": 1,
+          "resizeTextForBestFit": true,
+          "resizeTextMaxSize": 70,
+          "resizeTextMinSize": 1,
+          "lineSpacing": 1,
+          "ignoreBitmapFont": true
+        }
+      ],
+      "/ChangeView/Panel/Scene_1/Content/Title1_1": [
+        {
+          "type": "RectTransform",
+          "localPosition": {
+            "x": -207.2,
+            "y": 100.4,
+            "z": 0
+          },
+          "anchoredPosition": {
+            "x": -207.2,
+            "y": 100.4
+          },
+          "offsetMax": {
+            "x": -94.88,
+            "y": 137.7
+          },
+          "offsetMin": {
+            "x": -319.52,
+            "y": 63.1000023
+          },
+          "sizeDelta": {
+            "x": 224.64,
+            "y": 74.6
+          }
+        },
+        {
+          "type": "Text",
+          "raycastTarget": true,
+          "text": "YOU WON",
+          "fontName": "vestovia",
+          "fontSize": 45,
+          "alignment": 4,
+          "hOverflow": 1,
+          "resizeTextForBestFit": true,
+          "resizeTextMaxSize": 45,
+          "resizeTextMinSize": 1,
+          "lineSpacing": 1,
+          "ignoreBitmapFont": true
+        }
+      ],
+      "/ChangeView/Panel/Scene_1/Content/Title1_2": [
+        {
+          "type": "RectTransform",
+          "localPosition": {
+            "x": 198.2,
+            "y": 104.8,
+            "z": 0
+          },
+          "anchoredPosition": {
+            "x": 198.2,
+            "y": 104.8
+          },
+          "offsetMax": {
+            "x": 337.5686,
+            "y": 144.8
+          },
+          "offsetMin": {
+            "x": 58.83139,
+            "y": 64.8
+          },
+          "sizeDelta": {
+            "x": 278.7372,
+            "y": 80
+          }
+        },
+        {
+          "type": "Text",
+          "raycastTarget": true,
+          "text": "FREE SPINS",
+          "fontName": "vestovia",
+          "fontSize": 45,
+          "alignment": 4,
+          "hOverflow": 1,
+          "resizeTextForBestFit": true,
+          "resizeTextMaxSize": 45,
+          "resizeTextMinSize": 1,
+          "lineSpacing": 1,
+          "ignoreBitmapFont": true
+        }
+      ],
+      "/ChangeView/Panel/Scene_1/Content/Halo": [
+        {
+          "type": "RectTransform",
+          "localPosition": {
+            "x": -18.9,
+            "y": 106.3,
+            "z": 0
+          },
+          "anchoredPosition": {
+            "x": -18.9,
+            "y": 106.3
+          },
+          "offsetMax": {
+            "x": 74.6,
+            "y": 200.3
+          },
+          "offsetMin": {
+            "x": -112.4,
+            "y": 12.3000031
+          },
+          "sizeDelta": {
+            "x": 187,
+            "y": 188
+          }
+        },
+        {
+          "type": "Image",
+          "raycastTarget": true,
+          "spriteName": "assets/goldOfOlympus/main/images/halo0.png",
+          "preferredHeight": 188,
+          "preferredWidth": 187,
+          "preserveAspect": false
+        }
+      ],
+      "/ChangeView/Panel/Scene_1/Content/Title2": [
+        {
+          "type": "RectTransform",
+          "localPosition": {
+            "x": -19.1,
+            "y": 110.5,
+            "z": 0
+          },
+          "anchoredPosition": {
+            "x": -19.1,
+            "y": 110.5
+          },
+          "offsetMax": {
+            "x": 21.8000011,
+            "y": 167.5
+          },
+          "offsetMin": {
+            "x": -60,
+            "y": 53.5
+          },
+          "sizeDelta": {
+            "x": 81.8,
+            "y": 114
+          }
+        },
+        {
+          "type": "Text",
+          "raycastTarget": true,
+          "text": "15",
+          "fontName": "vestovia",
+          "fontSize": 70,
+          "alignment": 4,
+          "hOverflow": 1,
+          "resizeTextForBestFit": true,
+          "resizeTextMaxSize": 70,
+          "resizeTextMinSize": 1,
+          "lineSpacing": 1,
+          "ignoreBitmapFont": true
+        }
+      ],
+      "/ChangeView/Panel/Scene_1/Content/Describe": [
+        {
+          "type": "RectTransform",
+          "localPosition": {
+            "x": 14.9,
+            "y": -112.1,
+            "z": 0
+          },
+          "anchoredPosition": {
+            "x": 14.9,
+            "y": -112.1
+          },
+          "offsetMax": {
+            "x": 306.752441,
+            "y": 43.4134445
+          },
+          "offsetMin": {
+            "x": -276.952454,
+            "y": -267.613434
+          },
+          "sizeDelta": {
+            "x": 583.7049,
+            "y": 311.0269
+          }
+        },
+        {
+          "type": "Text",
+          "color": {
+            "r": 0.592,
+            "g": 0.498,
+            "b": 0.498,
+            "a": 1
+          },
+          "raycastTarget": true,
+          "text": "USE THE POWER OF THE PHILOSOPHER STONE TO ACTIVATE THE REEL'S MULTIPLIER AND GET EXTRA SPINS. WATCH AS THE MULTIPLIERS GROW WITH EACH WIN, PREPARE FOR MAGNIFICENT WINS!",
+          "fontName": "vestovia",
+          "fontSize": 28,
+          "alignment": 4,
+          "vOverflow": 1,
+          "resizeTextForBestFit": true,
+          "resizeTextMaxSize": 28,
+          "resizeTextMinSize": 1,
+          "lineSpacing": 1,
+          "ignoreBitmapFont": true
+        }
+      ],
+      "/ChangeView/Panel/Scene_1/Content/Tip": [
+        {
+          "type": "RectTransform",
+          "localPosition": {
+            "x": 15.3,
+            "y": -320.5,
+            "z": 0
+          },
+          "anchoredPosition": {
+            "x": 15.3,
+            "y": -320.5
+          },
+          "offsetMax": {
+            "x": 221.150009,
+            "y": -301.55
+          },
+          "offsetMin": {
+            "x": -190.55,
+            "y": -339.45
+          },
+          "sizeDelta": {
+            "x": 411.7,
+            "y": 37.9
+          }
+        },
+        {
+          "type": "Text",
+          "color": {
+            "r": 0.4,
+            "g": 0.376,
+            "b": 0.447,
+            "a": 1
+          },
+          "raycastTarget": true,
+          "text": "PRESS ANYWHERE TO CONTINUE",
+          "fontName": "vestovia",
+          "fontSize": 24,
+          "alignment": 4,
+          "hOverflow": 1,
+          "resizeTextForBestFit": true,
+          "resizeTextMaxSize": 24,
+          "resizeTextMinSize": 1,
+          "lineSpacing": 1,
+          "ignoreBitmapFont": true
+        }
+      ],
+      "/ChangeView/Panel/Scene_1/EffF": [
+        {
+          "type": "RectTransform",
+          "offsetMax": {
+            "x": 50,
+            "y": 50
+          },
+          "offsetMin": {
+            "x": -50,
+            "y": -50
+          },
+          "sizeDelta": {
+            "x": 100,
+            "y": 100
+          }
+        }
+      ],
+      "/ChangeView/Trans": [
+        {
+          "type": "RectTransform",
+          "offsetMax": {
+            "x": 50,
+            "y": 50
+          },
+          "offsetMin": {
+            "x": -50,
+            "y": -50
+          },
+          "sizeDelta": {
+            "x": 100,
+            "y": 100
+          }
+        }
+      ],
+      "/ChangeView/Trans/Left": [
+        {
+          "type": "RectTransform",
+          "localPosition": {
+            "x": -1109.5,
+            "y": 0,
+            "z": 0
+          },
+          "anchoredPosition": {
+            "x": -1109.5,
+            "y": 0
+          },
+          "offsetMax": {
+            "x": -1000,
+            "y": 1218
+          },
+          "offsetMin": {
+            "x": -1219,
+            "y": -1218
+          },
+          "sizeDelta": {
+            "x": 219,
+            "y": 2436
+          }
+        },
+        {
+          "type": "Image",
+          "raycastTarget": true,
+          "spriteName": "assets/common/images/trans_.png",
+          "preferredHeight": 8,
+          "preferredWidth": 219,
+          "preserveAspect": false
+        }
+      ],
+      "/ChangeView/Trans/Right": [
+        {
+          "type": "RectTransform",
+          "localPosition": {
+            "x": 1109.5,
+            "y": 0,
+            "z": 0
+          },
+          "localScale": {
+            "x": -1,
+            "y": 1,
+            "z": 1
+          },
+          "anchoredPosition": {
+            "x": 1109.5,
+            "y": 0
+          },
+          "offsetMax": {
+            "x": 1219,
+            "y": 1218
+          },
+          "offsetMin": {
+            "x": 1000,
+            "y": -1218
+          },
+          "sizeDelta": {
+            "x": 219,
+            "y": 2436
+          }
+        },
+        {
+          "type": "Image",
+          "raycastTarget": true,
+          "spriteName": "assets/common/images/trans_.png",
+          "preferredHeight": 8,
+          "preferredWidth": 219,
+          "preserveAspect": false
+        }
+      ]
+    },
+    "BigWinView": {
+      "/BigWinView": [
+        {
+          "type": "RectTransform",
+          "offsetMax": {
+            "x": 50,
+            "y": 50
+          },
+          "offsetMin": {
+            "x": -50,
+            "y": -50
+          },
+          "sizeDelta": {
+            "x": 100,
+            "y": 100
+          }
+        }
+      ],
+      "/BigWinView/Panel": [
+        {
+          "type": "RectTransform",
+          "offsetMax": {
+            "x": 960,
+            "y": 540
+          },
+          "offsetMin": {
+            "x": -960,
+            "y": -540
+          },
+          "sizeDelta": {
+            "x": 1920,
+            "y": 1080
+          }
+        }
+      ],
+      "/BigWinView/Panel/Close": [
+        {
+          "type": "RectTransform",
+          "offsetMax": {
+            "x": 1218,
+            "y": 1218
+          },
+          "offsetMin": {
+            "x": -1218,
+            "y": -1218
+          },
+          "sizeDelta": {
+            "x": 2436,
+            "y": 2436
+          }
+        },
+        {
+          "type": "Image",
+          "color": {
+            "r": 0,
+            "g": 0,
+            "b": 0,
+            "a": 0.8
+          },
+          "raycastTarget": true,
+          "spriteName": "assets/common/images/new_bg_nofc.png",
+          "preferredHeight": 10,
+          "preferredWidth": 10,
+          "preserveAspect": false,
+          "fillType": 1,
+          "border": {
+            "x": 5,
+            "y": 5,
+            "z": 5,
+            "w": 5
+          }
+        },
+        {
+          "type": "Button",
+          "interactable": true,
+          "colorMultiplier": 0
+        }
+      ],
+      "/BigWinView/Panel/EffLayer": [
+        {
+          "type": "RectTransform",
+          "offsetMax": {
+            "x": 50,
+            "y": 50
+          },
+          "offsetMin": {
+            "x": -50,
+            "y": -50
+          },
+          "sizeDelta": {
+            "x": 100,
+            "y": 100
+          }
+        }
+      ],
+      "/BigWinView/Panel/BGComp": [
+        {
+          "type": "RectTransform",
+          "offsetMax": {
+            "x": 50,
+            "y": 50
+          },
+          "offsetMin": {
+            "x": -50,
+            "y": -50
+          },
+          "sizeDelta": {
+            "x": 100,
+            "y": 100
+          }
+        }
+      ],
+      "/BigWinView/Panel/Container": [
+        {
+          "type": "RectTransform",
+          "offsetMax": {
+            "x": 50,
+            "y": 50
+          },
+          "offsetMin": {
+            "x": -50,
+            "y": -50
+          },
+          "sizeDelta": {
+            "x": 100,
+            "y": 100
+          }
+        }
+      ],
+      "/BigWinView/Panel/Container/EffLayer": [
+        {
+          "type": "RectTransform",
+          "offsetMax": {
+            "x": 50,
+            "y": 50
+          },
+          "offsetMin": {
+            "x": -50,
+            "y": -50
+          },
+          "sizeDelta": {
+            "x": 100,
+            "y": 100
+          }
+        }
+      ],
+      "/BigWinView/Panel/Container/List": [
+        {
+          "type": "RectTransform",
+          "offsetMax": {
+            "x": 50,
+            "y": 50
+          },
+          "offsetMin": {
+            "x": -50,
+            "y": -50
+          },
+          "sizeDelta": {
+            "x": 100,
+            "y": 100
+          }
+        }
+      ],
+      "/BigWinView/Panel/Container/List/1": [
+        {
+          "type": "RectTransform",
+          "offsetMax": {
+            "x": 50,
+            "y": 50
+          },
+          "offsetMin": {
+            "x": -50,
+            "y": -50
+          },
+          "sizeDelta": {
+            "x": 100,
+            "y": 100
+          }
+        }
+      ],
+      "/BigWinView/Panel/Container/List/1/0": [
+        {
+          "type": "RectTransform",
+          "localPosition": {
+            "x": 533.8,
+            "y": -227.8,
+            "z": 0
+          },
+          "anchoredPosition": {
+            "x": 533.8,
+            "y": -227.8
+          },
+          "offsetMax": {
+            "x": 647.8,
+            "y": -138.8
+          },
+          "offsetMin": {
+            "x": 419.8,
+            "y": -316.8
+          },
+          "sizeDelta": {
+            "x": 228,
+            "y": 178
+          }
+        },
+        {
+          "type": "Image",
+          "raycastTarget": true,
+          "spriteName": "assets/goldOfOlympus/main/images/big0.png",
+          "preferredHeight": 178,
+          "preferredWidth": 228,
+          "preserveAspect": false
+        }
+      ],
+      "/BigWinView/Panel/Container/List/1/1": [
+        {
+          "type": "RectTransform",
+          "localPosition": {
+            "x": -495.9,
+            "y": -59.1,
+            "z": 0
+          },
+          "anchoredPosition": {
+            "x": -495.9,
+            "y": -59.1
+          },
+          "offsetMax": {
+            "x": -430.9,
+            "y": 7.40000153
+          },
+          "offsetMin": {
+            "x": -560.9,
+            "y": -125.6
+          },
+          "sizeDelta": {
+            "x": 130,
+            "y": 133
+          }
+        },
+        {
+          "type": "Image",
+          "raycastTarget": true,
+          "spriteName": "assets/goldOfOlympus/main/images/big1.png",
+          "preferredHeight": 133,
+          "preferredWidth": 130,
+          "preserveAspect": false
+        }
+      ],
+      "/BigWinView/Panel/Container/List/1/2": [
+        {
+          "type": "RectTransform",
+          "localPosition": {
+            "x": -141.8,
+            "y": 420.1,
+            "z": 0
+          },
+          "anchoredPosition": {
+            "x": -141.8,
+            "y": 420.1
+          },
+          "offsetMax": {
+            "x": -90.8,
+            "y": 460.6
+          },
+          "offsetMin": {
+            "x": -192.8,
+            "y": 379.6
+          },
+          "sizeDelta": {
+            "x": 102,
+            "y": 81
+          }
+        },
+        {
+          "type": "Image",
+          "raycastTarget": true,
+          "spriteName": "assets/goldOfOlympus/main/images/big2.png",
+          "preferredHeight": 81,
+          "preferredWidth": 102,
+          "preserveAspect": false
+        }
+      ],
+      "/BigWinView/Panel/Container/List/1/3": [
+        {
+          "type": "RectTransform",
+          "localPosition": {
+            "x": 340.8,
+            "y": -391,
+            "z": 0
+          },
+          "anchoredPosition": {
+            "x": 340.8,
+            "y": -391
+          },
+          "offsetMax": {
+            "x": 386.3,
+            "y": -346
+          },
+          "offsetMin": {
+            "x": 295.3,
+            "y": -436
+          },
+          "sizeDelta": {
+            "x": 91,
+            "y": 90
+          }
+        },
+        {
+          "type": "Image",
+          "raycastTarget": true,
+          "spriteName": "assets/goldOfOlympus/main/images/bigwin_gold0.png",
+          "preferredHeight": 90,
+          "preferredWidth": 91,
+          "preserveAspect": false
+        }
+      ],
+      "/BigWinView/Panel/Container/List/1/4": [
+        {
+          "type": "RectTransform",
+          "localPosition": {
+            "x": -411.4,
+            "y": -400.2,
+            "z": 0
+          },
+          "anchoredPosition": {
+            "x": -411.4,
+            "y": -400.2
+          },
+          "offsetMax": {
+            "x": -317.4,
+            "y": -316.7
+          },
+          "offsetMin": {
+            "x": -505.4,
+            "y": -483.7
+          },
+          "sizeDelta": {
+            "x": 188,
+            "y": 167
+          }
+        },
+        {
+          "type": "Image",
+          "raycastTarget": true,
+          "spriteName": "assets/goldOfOlympus/main/images/bigwin_gold1.png",
+          "preferredHeight": 167,
+          "preferredWidth": 188,
+          "preserveAspect": false
+        }
+      ],
+      "/BigWinView/Panel/Container/List/1/5": [
+        {
+          "type": "RectTransform",
+          "localPosition": {
+            "x": -403.8,
+            "y": 227.4,
+            "z": 0
+          },
+          "anchoredPosition": {
+            "x": -403.8,
+            "y": 227.4
+          },
+          "offsetMax": {
+            "x": -348.8,
+            "y": 277.4
+          },
+          "offsetMin": {
+            "x": -458.8,
+            "y": 177.4
+          },
+          "sizeDelta": {
+            "x": 110,
+            "y": 100
+          }
+        },
+        {
+          "type": "Image",
+          "raycastTarget": true,
+          "spriteName": "assets/goldOfOlympus/main/images/bigwin_gold2.png",
+          "preferredHeight": 100,
+          "preferredWidth": 110,
+          "preserveAspect": false
+        }
+      ],
+      "/BigWinView/Panel/Container/List/1/6": [
+        {
+          "type": "RectTransform",
+          "localPosition": {
+            "x": 256,
+            "y": 368.1,
+            "z": 0
+          },
+          "anchoredPosition": {
+            "x": 256,
+            "y": 368.1
+          },
+          "offsetMax": {
+            "x": 336,
+            "y": 427.1
+          },
+          "offsetMin": {
+            "x": 176,
+            "y": 309.1
+          },
+          "sizeDelta": {
+            "x": 160,
+            "y": 118
+          }
+        },
+        {
+          "type": "Image",
+          "raycastTarget": true,
+          "spriteName": "assets/goldOfOlympus/main/images/bigwin_gold3.png",
+          "preferredHeight": 118,
+          "preferredWidth": 160,
+          "preserveAspect": false
+        }
+      ],
+      "/BigWinView/Panel/Container/List/1/7": [
+        {
+          "type": "RectTransform",
+          "localPosition": {
+            "x": 451.5,
+            "y": 63,
+            "z": 0
+          },
+          "anchoredPosition": {
+            "x": 451.5,
+            "y": 63
+          },
+          "offsetMax": {
+            "x": 498,
+            "y": 106
+          },
+          "offsetMin": {
+            "x": 405,
+            "y": 20
+          },
+          "sizeDelta": {
+            "x": 93,
+            "y": 86
+          }
+        },
+        {
+          "type": "Image",
+          "raycastTarget": true,
+          "spriteName": "assets/goldOfOlympus/main/images/bigwin_gold4.png",
+          "preferredHeight": 86,
+          "preferredWidth": 93,
+          "preserveAspect": false
+        }
+      ],
+      "/BigWinView/Panel/Container/List/2": [
+        {
+          "type": "RectTransform",
+          "offsetMax": {
+            "x": 50,
+            "y": 50
+          },
+          "offsetMin": {
+            "x": -50,
+            "y": -50
+          },
+          "sizeDelta": {
+            "x": 100,
+            "y": 100
+          }
+        }
+      ],
+      "/BigWinView/Panel/Container/List/2/0": [
+        {
+          "type": "RectTransform",
+          "localPosition": {
+            "x": 593.4,
+            "y": -303.9,
+            "z": 0
+          },
+          "anchoredPosition": {
+            "x": 593.4,
+            "y": -303.9
+          },
+          "offsetMax": {
+            "x": 713.4,
+            "y": -202.9
+          },
+          "offsetMin": {
+            "x": 473.400024,
+            "y": -404.9
+          },
+          "sizeDelta": {
+            "x": 240,
+            "y": 202
+          }
+        },
+        {
+          "type": "Image",
+          "raycastTarget": true,
+          "spriteName": "assets/goldOfOlympus/main/images/super0.png",
+          "preferredHeight": 202,
+          "preferredWidth": 240,
+          "preserveAspect": false
+        }
+      ],
+      "/BigWinView/Panel/Container/List/2/1": [
+        {
+          "type": "RectTransform",
+          "localPosition": {
+            "x": -604,
+            "y": -59.1,
+            "z": 0
+          },
+          "anchoredPosition": {
+            "x": -604,
+            "y": -59.1
+          },
+          "offsetMax": {
+            "x": -520,
+            "y": 12.4000015
+          },
+          "offsetMin": {
+            "x": -688,
+            "y": -130.6
+          },
+          "sizeDelta": {
+            "x": 168,
+            "y": 143
+          }
+        },
+        {
+          "type": "Image",
+          "raycastTarget": true,
+          "spriteName": "assets/goldOfOlympus/main/images/super1.png",
+          "preferredHeight": 143,
+          "preferredWidth": 168,
+          "preserveAspect": false
+        }
+      ],
+      "/BigWinView/Panel/Container/List/2/2": [
+        {
+          "type": "RectTransform",
+          "localPosition": {
+            "x": -167.8,
+            "y": 483,
+            "z": 0
+          },
+          "anchoredPosition": {
+            "x": -167.8,
+            "y": 483
+          },
+          "offsetMax": {
+            "x": -104.3,
+            "y": 548
+          },
+          "offsetMin": {
+            "x": -231.3,
+            "y": 418
+          },
+          "sizeDelta": {
+            "x": 127,
+            "y": 130
+          }
+        },
+        {
+          "type": "Image",
+          "raycastTarget": true,
+          "spriteName": "assets/goldOfOlympus/main/images/super2.png",
+          "preferredHeight": 130,
+          "preferredWidth": 127,
+          "preserveAspect": false
+        }
+      ],
+      "/BigWinView/Panel/Container/List/2/3": [
+        {
+          "type": "RectTransform",
+          "localPosition": {
+            "x": 308.4,
+            "y": -446.7,
+            "z": 0
+          },
+          "anchoredPosition": {
+            "x": 308.4,
+            "y": -446.7
+          },
+          "offsetMax": {
+            "x": 353.9,
+            "y": -401.7
+          },
+          "offsetMin": {
+            "x": 262.9,
+            "y": -491.7
+          },
+          "sizeDelta": {
+            "x": 91,
+            "y": 90
+          }
+        },
+        {
+          "type": "Image",
+          "raycastTarget": true,
+          "spriteName": "assets/goldOfOlympus/main/images/bigwin_gold0.png",
+          "preferredHeight": 90,
+          "preferredWidth": 91,
+          "preserveAspect": false
+        }
+      ],
+      "/BigWinView/Panel/Container/List/2/4": [
+        {
+          "type": "RectTransform",
+          "localPosition": {
+            "x": -439,
+            "y": -450,
+            "z": 0
+          },
+          "anchoredPosition": {
+            "x": -439,
+            "y": -450
+          },
+          "offsetMax": {
+            "x": -345,
+            "y": -366.5
+          },
+          "offsetMin": {
+            "x": -533,
+            "y": -533.5
+          },
+          "sizeDelta": {
+            "x": 188,
+            "y": 167
+          }
+        },
+        {
+          "type": "Image",
+          "raycastTarget": true,
+          "spriteName": "assets/goldOfOlympus/main/images/bigwin_gold1.png",
+          "preferredHeight": 167,
+          "preferredWidth": 188,
+          "preserveAspect": false
+        }
+      ],
+      "/BigWinView/Panel/Container/List/2/5": [
+        {
+          "type": "RectTransform",
+          "localPosition": {
+            "x": -497,
+            "y": 211,
+            "z": 0
+          },
+          "anchoredPosition": {
+            "x": -497,
+            "y": 211
+          },
+          "offsetMax": {
+            "x": -442,
+            "y": 261
+          },
+          "offsetMin": {
+            "x": -552,
+            "y": 161
+          },
+          "sizeDelta": {
+            "x": 110,
+            "y": 100
+          }
+        },
+        {
+          "type": "Image",
+          "raycastTarget": true,
+          "spriteName": "assets/goldOfOlympus/main/images/bigwin_gold2.png",
+          "preferredHeight": 100,
+          "preferredWidth": 110,
+          "preserveAspect": false
+        }
+      ],
+      "/BigWinView/Panel/Container/List/2/6": [
+        {
+          "type": "RectTransform",
+          "localPosition": {
+            "x": 272,
+            "y": 441,
+            "z": 0
+          },
+          "anchoredPosition": {
+            "x": 272,
+            "y": 441
+          },
+          "offsetMax": {
+            "x": 352,
+            "y": 500
+          },
+          "offsetMin": {
+            "x": 192,
+            "y": 382
+          },
+          "sizeDelta": {
+            "x": 160,
+            "y": 118
+          }
+        },
+        {
+          "type": "Image",
+          "raycastTarget": true,
+          "spriteName": "assets/goldOfOlympus/main/images/bigwin_gold3.png",
+          "preferredHeight": 118,
+          "preferredWidth": 160,
+          "preserveAspect": false
+        }
+      ],
+      "/BigWinView/Panel/Container/List/2/7": [
+        {
+          "type": "RectTransform",
+          "localPosition": {
+            "x": 563,
+            "y": 38,
+            "z": 0
+          },
+          "anchoredPosition": {
+            "x": 563,
+            "y": 38
+          },
+          "offsetMax": {
+            "x": 609.5,
+            "y": 81
+          },
+          "offsetMin": {
+            "x": 516.5,
+            "y": -5
+          },
+          "sizeDelta": {
+            "x": 93,
+            "y": 86
+          }
+        },
+        {
+          "type": "Image",
+          "raycastTarget": true,
+          "spriteName": "assets/goldOfOlympus/main/images/bigwin_gold4.png",
+          "preferredHeight": 86,
+          "preferredWidth": 93,
+          "preserveAspect": false
+        }
+      ],
+      "/BigWinView/Panel/Container/List/3": [
+        {
+          "type": "RectTransform",
+          "offsetMax": {
+            "x": 50,
+            "y": 50
+          },
+          "offsetMin": {
+            "x": -50,
+            "y": -50
+          },
+          "sizeDelta": {
+            "x": 100,
+            "y": 100
+          }
+        }
+      ],
+      "/BigWinView/Panel/Container/List/3/0": [
+        {
+          "type": "RectTransform",
+          "localPosition": {
+            "x": 554,
+            "y": -170,
+            "z": 0
+          },
+          "anchoredPosition": {
+            "x": 554,
+            "y": -170
+          },
+          "offsetMax": {
+            "x": 672,
+            "y": -78.5
+          },
+          "offsetMin": {
+            "x": 436,
+            "y": -261.5
+          },
+          "sizeDelta": {
+            "x": 236,
+            "y": 183
+          }
+        },
+        {
+          "type": "Image",
+          "raycastTarget": true,
+          "spriteName": "assets/goldOfOlympus/main/images/mega0.png",
+          "preferredHeight": 183,
+          "preferredWidth": 236,
+          "preserveAspect": false
+        }
+      ],
+      "/BigWinView/Panel/Container/List/3/1": [
+        {
+          "type": "RectTransform",
+          "localPosition": {
+            "x": -640,
+            "y": -22,
+            "z": 0
+          },
+          "anchoredPosition": {
+            "x": -640,
+            "y": -22
+          },
+          "offsetMax": {
+            "x": -556.5,
+            "y": 55
+          },
+          "offsetMin": {
+            "x": -723.5,
+            "y": -99
+          },
+          "sizeDelta": {
+            "x": 167,
+            "y": 154
+          }
+        },
+        {
+          "type": "Image",
+          "raycastTarget": true,
+          "spriteName": "assets/goldOfOlympus/main/images/mega1.png",
+          "preferredHeight": 154,
+          "preferredWidth": 167,
+          "preserveAspect": false
+        }
+      ],
+      "/BigWinView/Panel/Container/List/3/2": [
+        {
+          "type": "RectTransform",
+          "localPosition": {
+            "x": -197.7,
+            "y": 492.3,
+            "z": 0
+          },
+          "anchoredPosition": {
+            "x": -197.7,
+            "y": 492.3
+          },
+          "offsetMax": {
+            "x": -136.7,
+            "y": 563.8
+          },
+          "offsetMin": {
+            "x": -258.7,
+            "y": 420.8
+          },
+          "sizeDelta": {
+            "x": 122,
+            "y": 143
+          }
+        },
+        {
+          "type": "Image",
+          "raycastTarget": true,
+          "spriteName": "assets/goldOfOlympus/main/images/mega2.png",
+          "preferredHeight": 143,
+          "preferredWidth": 122,
+          "preserveAspect": false
+        }
+      ],
+      "/BigWinView/Panel/Container/List/3/3": [
+        {
+          "type": "RectTransform",
+          "localPosition": {
+            "x": 290,
+            "y": -393,
+            "z": 0
+          },
+          "anchoredPosition": {
+            "x": 290,
+            "y": -393
+          },
+          "offsetMax": {
+            "x": 335.5,
+            "y": -348
+          },
+          "offsetMin": {
+            "x": 244.5,
+            "y": -438
+          },
+          "sizeDelta": {
+            "x": 91,
+            "y": 90
+          }
+        },
+        {
+          "type": "Image",
+          "raycastTarget": true,
+          "spriteName": "assets/goldOfOlympus/main/images/bigwin_gold0.png",
+          "preferredHeight": 90,
+          "preferredWidth": 91,
+          "preserveAspect": false
+        }
+      ],
+      "/BigWinView/Panel/Container/List/3/4": [
+        {
+          "type": "RectTransform",
+          "localPosition": {
+            "x": -411.4,
+            "y": -400.2,
+            "z": 0
+          },
+          "anchoredPosition": {
+            "x": -411.4,
+            "y": -400.2
+          },
+          "offsetMax": {
+            "x": -317.4,
+            "y": -316.7
+          },
+          "offsetMin": {
+            "x": -505.4,
+            "y": -483.7
+          },
+          "sizeDelta": {
+            "x": 188,
+            "y": 167
+          }
+        },
+        {
+          "type": "Image",
+          "raycastTarget": true,
+          "spriteName": "assets/goldOfOlympus/main/images/bigwin_gold1.png",
+          "preferredHeight": 167,
+          "preferredWidth": 188,
+          "preserveAspect": false
+        }
+      ],
+      "/BigWinView/Panel/Container/List/3/5": [
+        {
+          "type": "RectTransform",
+          "localPosition": {
+            "x": -559,
+            "y": 228,
+            "z": 0
+          },
+          "anchoredPosition": {
+            "x": -559,
+            "y": 228
+          },
+          "offsetMax": {
+            "x": -504,
+            "y": 278
+          },
+          "offsetMin": {
+            "x": -614,
+            "y": 178
+          },
+          "sizeDelta": {
+            "x": 110,
+            "y": 100
+          }
+        },
+        {
+          "type": "Image",
+          "raycastTarget": true,
+          "spriteName": "assets/goldOfOlympus/main/images/bigwin_gold2.png",
+          "preferredHeight": 100,
+          "preferredWidth": 110,
+          "preserveAspect": false
+        }
+      ],
+      "/BigWinView/Panel/Container/List/3/6": [
+        {
+          "type": "RectTransform",
+          "localPosition": {
+            "x": 256,
+            "y": 409,
+            "z": 0
+          },
+          "anchoredPosition": {
+            "x": 256,
+            "y": 409
+          },
+          "offsetMax": {
+            "x": 336,
+            "y": 468
+          },
+          "offsetMin": {
+            "x": 176,
+            "y": 350
+          },
+          "sizeDelta": {
+            "x": 160,
+            "y": 118
+          }
+        },
+        {
+          "type": "Image",
+          "raycastTarget": true,
+          "spriteName": "assets/goldOfOlympus/main/images/bigwin_gold3.png",
+          "preferredHeight": 118,
+          "preferredWidth": 160,
+          "preserveAspect": false
+        }
+      ],
+      "/BigWinView/Panel/Container/List/3/7": [
+        {
+          "type": "RectTransform",
+          "localPosition": {
+            "x": 496,
+            "y": 65,
+            "z": 0
+          },
+          "anchoredPosition": {
+            "x": 496,
+            "y": 65
+          },
+          "offsetMax": {
+            "x": 542.5,
+            "y": 108
+          },
+          "offsetMin": {
+            "x": 449.5,
+            "y": 22
+          },
+          "sizeDelta": {
+            "x": 93,
+            "y": 86
+          }
+        },
+        {
+          "type": "Image",
+          "raycastTarget": true,
+          "spriteName": "assets/goldOfOlympus/main/images/bigwin_gold4.png",
+          "preferredHeight": 86,
+          "preferredWidth": 93,
+          "preserveAspect": false
+        }
+      ],
+      "/BigWinView/Panel/Container/List/4": [
+        {
+          "type": "RectTransform",
+          "offsetMax": {
+            "x": 50,
+            "y": 50
+          },
+          "offsetMin": {
+            "x": -50,
+            "y": -50
+          },
+          "sizeDelta": {
+            "x": 100,
+            "y": 100
+          }
+        }
+      ],
+      "/BigWinView/Panel/Container/List/4/0": [
+        {
+          "type": "RectTransform",
+          "localPosition": {
+            "x": -614,
+            "y": -46,
+            "z": 0
+          },
+          "anchoredPosition": {
+            "x": -614,
+            "y": -46
+          },
+          "offsetMax": {
+            "x": -529.5,
+            "y": 26
+          },
+          "offsetMin": {
+            "x": -698.5,
+            "y": -118
+          },
+          "sizeDelta": {
+            "x": 169,
+            "y": 144
+          }
+        },
+        {
+          "type": "Image",
+          "raycastTarget": true,
+          "spriteName": "assets/goldOfOlympus/main/images/epic0.png",
+          "preferredHeight": 144,
+          "preferredWidth": 169,
+          "preserveAspect": false
+        }
+      ],
+      "/BigWinView/Panel/Container/List/4/1": [
+        {
+          "type": "RectTransform",
+          "localPosition": {
+            "x": -171,
+            "y": 454,
+            "z": 0
+          },
+          "anchoredPosition": {
+            "x": -171,
+            "y": 454
+          },
+          "offsetMax": {
+            "x": -111.5,
+            "y": 521.5
+          },
+          "offsetMin": {
+            "x": -230.5,
+            "y": 386.5
+          },
+          "sizeDelta": {
+            "x": 119,
+            "y": 135
+          }
+        },
+        {
+          "type": "Image",
+          "raycastTarget": true,
+          "spriteName": "assets/goldOfOlympus/main/images/epic1.png",
+          "preferredHeight": 135,
+          "preferredWidth": 119,
+          "preserveAspect": false
+        }
+      ],
+      "/BigWinView/Panel/Container/List/4/2": [
+        {
+          "type": "RectTransform",
+          "localPosition": {
+            "x": 543,
+            "y": -229,
+            "z": 0
+          },
+          "anchoredPosition": {
+            "x": 543,
+            "y": -229
+          },
+          "offsetMax": {
+            "x": 647,
+            "y": -139.5
+          },
+          "offsetMin": {
+            "x": 439,
+            "y": -318.5
+          },
+          "sizeDelta": {
+            "x": 208,
+            "y": 179
+          }
+        },
+        {
+          "type": "Image",
+          "raycastTarget": true,
+          "spriteName": "assets/goldOfOlympus/main/images/epic2.png",
+          "preferredHeight": 179,
+          "preferredWidth": 208,
+          "preserveAspect": false
+        }
+      ],
+      "/BigWinView/Panel/Container/List/4/3": [
+        {
+          "type": "RectTransform",
+          "localPosition": {
+            "x": 290,
+            "y": -410,
+            "z": 0
+          },
+          "anchoredPosition": {
+            "x": 290,
+            "y": -410
+          },
+          "offsetMax": {
+            "x": 335.5,
+            "y": -365
+          },
+          "offsetMin": {
+            "x": 244.5,
+            "y": -455
+          },
+          "sizeDelta": {
+            "x": 91,
+            "y": 90
+          }
+        },
+        {
+          "type": "Image",
+          "raycastTarget": true,
+          "spriteName": "assets/goldOfOlympus/main/images/bigwin_gold0.png",
+          "preferredHeight": 90,
+          "preferredWidth": 91,
+          "preserveAspect": false
+        }
+      ],
+      "/BigWinView/Panel/Container/List/4/4": [
+        {
+          "type": "RectTransform",
+          "localPosition": {
+            "x": -411.4,
+            "y": -419,
+            "z": 0
+          },
+          "anchoredPosition": {
+            "x": -411.4,
+            "y": -419
+          },
+          "offsetMax": {
+            "x": -317.4,
+            "y": -335.5
+          },
+          "offsetMin": {
+            "x": -505.4,
+            "y": -502.5
+          },
+          "sizeDelta": {
+            "x": 188,
+            "y": 167
+          }
+        },
+        {
+          "type": "Image",
+          "raycastTarget": true,
+          "spriteName": "assets/goldOfOlympus/main/images/bigwin_gold1.png",
+          "preferredHeight": 167,
+          "preferredWidth": 188,
+          "preserveAspect": false
+        }
+      ],
+      "/BigWinView/Panel/Container/List/4/5": [
+        {
+          "type": "RectTransform",
+          "localPosition": {
+            "x": -560,
+            "y": 207,
+            "z": 0
+          },
+          "anchoredPosition": {
+            "x": -560,
+            "y": 207
+          },
+          "offsetMax": {
+            "x": -505,
+            "y": 257
+          },
+          "offsetMin": {
+            "x": -615,
+            "y": 157
+          },
+          "sizeDelta": {
+            "x": 110,
+            "y": 100
+          }
+        },
+        {
+          "type": "Image",
+          "raycastTarget": true,
+          "spriteName": "assets/goldOfOlympus/main/images/bigwin_gold2.png",
+          "preferredHeight": 100,
+          "preferredWidth": 110,
+          "preserveAspect": false
+        }
+      ],
+      "/BigWinView/Panel/Container/List/4/6": [
+        {
+          "type": "RectTransform",
+          "localPosition": {
+            "x": 254,
+            "y": 387,
+            "z": 0
+          },
+          "anchoredPosition": {
+            "x": 254,
+            "y": 387
+          },
+          "offsetMax": {
+            "x": 334,
+            "y": 446
+          },
+          "offsetMin": {
+            "x": 174,
+            "y": 328
+          },
+          "sizeDelta": {
+            "x": 160,
+            "y": 118
+          }
+        },
+        {
+          "type": "Image",
+          "raycastTarget": true,
+          "spriteName": "assets/goldOfOlympus/main/images/bigwin_gold3.png",
+          "preferredHeight": 118,
+          "preferredWidth": 160,
+          "preserveAspect": false
+        }
+      ],
+      "/BigWinView/Panel/Container/List/4/7": [
+        {
+          "type": "RectTransform",
+          "localPosition": {
+            "x": 496,
+            "y": 42,
+            "z": 0
+          },
+          "anchoredPosition": {
+            "x": 496,
+            "y": 42
+          },
+          "offsetMax": {
+            "x": 542.5,
+            "y": 85
+          },
+          "offsetMin": {
+            "x": 449.5,
+            "y": -1
+          },
+          "sizeDelta": {
+            "x": 93,
+            "y": 86
+          }
+        },
+        {
+          "type": "Image",
+          "raycastTarget": true,
+          "spriteName": "assets/goldOfOlympus/main/images/bigwin_gold4.png",
+          "preferredHeight": 86,
+          "preferredWidth": 93,
+          "preserveAspect": false
+        }
+      ],
+      "/BigWinView/Panel/Container/Num": [
+        {
+          "type": "RectTransform",
+          "localPosition": {
+            "x": 0,
+            "y": -220,
+            "z": 0
+          },
+          "anchoredPosition": {
+            "x": 0,
+            "y": -220
+          },
+          "offsetMax": {
+            "x": 1217,
+            "y": -16
+          },
+          "offsetMin": {
+            "x": -1217,
+            "y": -424
+          },
+          "sizeDelta": {
+            "x": 2434,
+            "y": 408
+          }
+        },
+        {
+          "type": "Text",
+          "raycastTarget": true,
+          "text": "5,00,00",
+          "fontName": "numWin",
+          "fontSize": 190,
+          "alignment": 4,
+          "hOverflow": 1,
+          "lineSpacing": 1
+        }
+      ]
+    },
+    "EndView": {
+      "/EndView": [
+        {
+          "type": "RectTransform",
+          "offsetMax": {
+            "x": 50,
+            "y": 50
+          },
+          "offsetMin": {
+            "x": -50,
+            "y": -50
+          },
+          "sizeDelta": {
+            "x": 100,
+            "y": 100
+          }
+        }
+      ],
+      "/EndView/Panel": [
+        {
+          "type": "RectTransform",
+          "offsetMax": {
+            "x": 960,
+            "y": 540
+          },
+          "offsetMin": {
+            "x": -960,
+            "y": -540
+          },
+          "sizeDelta": {
+            "x": 1920,
+            "y": 1080
+          }
+        }
+      ],
+      "/EndView/Panel/BG": [
+        {
+          "type": "RectTransform",
+          "offsetMax": {
+            "x": 1218,
+            "y": 1218
+          },
+          "offsetMin": {
+            "x": -1218,
+            "y": -1218
+          },
+          "sizeDelta": {
+            "x": 2436,
+            "y": 2436
+          }
+        },
+        {
+          "type": "Image",
+          "raycastTarget": true,
+          "spriteName": "assets/goldOfOlympus/game/bg/bg_totalwin.png",
+          "preferredHeight": 2436,
+          "preferredWidth": 2436,
+          "preserveAspect": false
+        }
+      ],
+      "/EndView/Panel/EffLayer": [
+        {
+          "type": "RectTransform",
+          "offsetMax": {
+            "x": 50,
+            "y": 50
+          },
+          "offsetMin": {
+            "x": -50,
+            "y": -50
+          },
+          "sizeDelta": {
+            "x": 100,
+            "y": 100
+          }
+        }
+      ],
+      "/EndView/Panel/FG": [
+        {
+          "type": "RectTransform",
+          "offsetMax": {
+            "x": 1218,
+            "y": 1218
+          },
+          "offsetMin": {
+            "x": -1218,
+            "y": -1218
+          },
+          "sizeDelta": {
+            "x": 2436,
+            "y": 2436
+          }
+        },
+        {
+          "type": "Image",
+          "raycastTarget": true,
+          "spriteName": "assets/goldOfOlympus/game/bg/fg_totalwin.png",
+          "preferredHeight": 2436,
+          "preferredWidth": 2436,
+          "preserveAspect": false
+        }
+      ],
+      "/EndView/Panel/EffLayer1": [
+        {
+          "type": "RectTransform",
+          "offsetMax": {
+            "x": 50,
+            "y": 50
+          },
+          "offsetMin": {
+            "x": -50,
+            "y": -50
+          },
+          "sizeDelta": {
+            "x": 100,
+            "y": 100
+          }
+        }
+      ],
+      "/EndView/Panel/List": [
+        {
+          "type": "RectTransform",
+          "offsetMax": {
+            "x": 50,
+            "y": 50
+          },
+          "offsetMin": {
+            "x": -50,
+            "y": -50
+          },
+          "sizeDelta": {
+            "x": 100,
+            "y": 100
+          }
+        }
+      ],
+      "/EndView/Panel/List/sp": [
+        {
+          "type": "RectTransform",
+          "localPosition": {
+            "x": 316.8,
+            "y": -376.7,
+            "z": 0
+          },
+          "anchoredPosition": {
+            "x": 316.8,
+            "y": -376.7
+          },
+          "offsetMax": {
+            "x": 362.3,
+            "y": -331.7
+          },
+          "offsetMin": {
+            "x": 271.3,
+            "y": -421.7
+          },
+          "sizeDelta": {
+            "x": 91,
+            "y": 90
+          }
+        },
+        {
+          "type": "Image",
+          "raycastTarget": true,
+          "spriteName": "assets/goldOfOlympus/main/images/bigwin_gold0.png",
+          "preferredHeight": 90,
+          "preferredWidth": 91,
+          "preserveAspect": false
+        }
+      ],
+      "/EndView/Panel/List/sp (1)": [
+        {
+          "type": "RectTransform",
+          "localPosition": {
+            "x": -391,
+            "y": -329,
+            "z": 0
+          },
+          "anchoredPosition": {
+            "x": -391,
+            "y": -329
+          },
+          "offsetMax": {
+            "x": -297,
+            "y": -245.5
+          },
+          "offsetMin": {
+            "x": -485,
+            "y": -412.5
+          },
+          "sizeDelta": {
+            "x": 188,
+            "y": 167
+          }
+        },
+        {
+          "type": "Image",
+          "raycastTarget": true,
+          "spriteName": "assets/goldOfOlympus/main/images/bigwin_gold1.png",
+          "preferredHeight": 167,
+          "preferredWidth": 188,
+          "preserveAspect": false
+        }
+      ],
+      "/EndView/Panel/List/sp (2)": [
+        {
+          "type": "RectTransform",
+          "localPosition": {
+            "x": -461,
+            "y": 275,
+            "z": 0
+          },
+          "anchoredPosition": {
+            "x": -461,
+            "y": 275
+          },
+          "offsetMax": {
+            "x": -406,
+            "y": 325
+          },
+          "offsetMin": {
+            "x": -516,
+            "y": 225
+          },
+          "sizeDelta": {
+            "x": 110,
+            "y": 100
+          }
+        },
+        {
+          "type": "Image",
+          "raycastTarget": true,
+          "spriteName": "assets/goldOfOlympus/main/images/bigwin_gold2.png",
+          "preferredHeight": 100,
+          "preferredWidth": 110,
+          "preserveAspect": false
+        }
+      ],
+      "/EndView/Panel/List/sp (3)": [
+        {
+          "type": "RectTransform",
+          "localPosition": {
+            "x": 278,
+            "y": 438,
+            "z": 0
+          },
+          "anchoredPosition": {
+            "x": 278,
+            "y": 438
+          },
+          "offsetMax": {
+            "x": 358,
+            "y": 497
+          },
+          "offsetMin": {
+            "x": 198,
+            "y": 379
+          },
+          "sizeDelta": {
+            "x": 160,
+            "y": 118
+          }
+        },
+        {
+          "type": "Image",
+          "raycastTarget": true,
+          "spriteName": "assets/goldOfOlympus/main/images/bigwin_gold3.png",
+          "preferredHeight": 118,
+          "preferredWidth": 160,
+          "preserveAspect": false
+        }
+      ],
+      "/EndView/Panel/List/sp (4)": [
+        {
+          "type": "RectTransform",
+          "localPosition": {
+            "x": 565,
+            "y": 113,
+            "z": 0
+          },
+          "anchoredPosition": {
+            "x": 565,
+            "y": 113
+          },
+          "offsetMax": {
+            "x": 611.5,
+            "y": 156
+          },
+          "offsetMin": {
+            "x": 518.5,
+            "y": 70
+          },
+          "sizeDelta": {
+            "x": 93,
+            "y": 86
+          }
+        },
+        {
+          "type": "Image",
+          "raycastTarget": true,
+          "spriteName": "assets/goldOfOlympus/main/images/bigwin_gold4.png",
+          "preferredHeight": 86,
+          "preferredWidth": 93,
+          "preserveAspect": false
+        }
+      ],
+      "/EndView/Panel/List/sp (5)": [
+        {
+          "type": "RectTransform",
+          "localPosition": {
+            "x": 515,
+            "y": -209,
+            "z": 0
+          },
+          "anchoredPosition": {
+            "x": 515,
+            "y": -209
+          },
+          "offsetMax": {
+            "x": 619,
+            "y": -119.5
+          },
+          "offsetMin": {
+            "x": 411,
+            "y": -298.5
+          },
+          "sizeDelta": {
+            "x": 208,
+            "y": 179
+          }
+        },
+        {
+          "type": "Image",
+          "raycastTarget": true,
+          "spriteName": "assets/goldOfOlympus/main/images/epic2.png",
+          "preferredHeight": 179,
+          "preferredWidth": 208,
+          "preserveAspect": false
+        }
+      ],
+      "/EndView/Panel/List/sp (6)": [
+        {
+          "type": "RectTransform",
+          "localPosition": {
+            "x": -158,
+            "y": 482,
+            "z": 0
+          },
+          "anchoredPosition": {
+            "x": -158,
+            "y": 482
+          },
+          "offsetMax": {
+            "x": -107,
+            "y": 522.5
+          },
+          "offsetMin": {
+            "x": -209,
+            "y": 441.5
+          },
+          "sizeDelta": {
+            "x": 102,
+            "y": 81
+          }
+        },
+        {
+          "type": "Image",
+          "raycastTarget": true,
+          "spriteName": "assets/goldOfOlympus/main/images/big2.png",
+          "preferredHeight": 81,
+          "preferredWidth": 102,
+          "preserveAspect": false
+        }
+      ],
+      "/EndView/Panel/List/sp (7)": [
+        {
+          "type": "RectTransform",
+          "localPosition": {
+            "x": -611,
+            "y": 49,
+            "z": 0
+          },
+          "anchoredPosition": {
+            "x": -611,
+            "y": 49
+          },
+          "offsetMax": {
+            "x": -527,
+            "y": 120.5
+          },
+          "offsetMin": {
+            "x": -695,
+            "y": -22.5
+          },
+          "sizeDelta": {
+            "x": 168,
+            "y": 143
+          }
+        },
+        {
+          "type": "Image",
+          "raycastTarget": true,
+          "spriteName": "assets/goldOfOlympus/main/images/super1.png",
+          "preferredHeight": 143,
+          "preferredWidth": 168,
+          "preserveAspect": false
+        }
+      ],
+      "/EndView/Panel/Title": [
+        {
+          "type": "RectTransform",
+          "localPosition": {
+            "x": 5.2,
+            "y": 208.5,
+            "z": 0
+          },
+          "anchoredPosition": {
+            "x": 5.2,
+            "y": 208.5
+          },
+          "offsetMax": {
+            "x": 367.2,
+            "y": 265
+          },
+          "offsetMin": {
+            "x": -356.8,
+            "y": 152
+          },
+          "sizeDelta": {
+            "x": 724,
+            "y": 113
+          }
+        },
+        {
+          "type": "Image",
+          "raycastTarget": true,
+          "spriteName": "assets/goldOfOlympus/main/images/totalwin.png",
+          "preferredHeight": 113,
+          "preferredWidth": 724,
+          "preserveAspect": false
+        }
+      ],
+      "/EndView/Panel/Num": [
+        {
+          "type": "RectTransform",
+          "localPosition": {
+            "x": 0,
+            "y": 11,
+            "z": 0
+          },
+          "anchoredPosition": {
+            "x": 0,
+            "y": 11
+          },
+          "offsetMax": {
+            "x": 450,
+            "y": 106
+          },
+          "offsetMin": {
+            "x": -450,
+            "y": -84
+          },
+          "sizeDelta": {
+            "x": 900,
+            "y": 190
+          }
+        },
+        {
+          "type": "Text",
+          "raycastTarget": true,
+          "text": "5,00,00",
+          "fontName": "numWin",
+          "fontSize": 190,
+          "alignment": 4,
+          "hOverflow": 1,
+          "vOverflow": 1,
+          "resizeTextForBestFit": true,
+          "resizeTextMaxSize": 300,
+          "resizeTextMinSize": 1,
+          "lineSpacing": 1
+        }
+      ],
+      "/EndView/Panel/Tip": [
+        {
+          "type": "RectTransform",
+          "localPosition": {
+            "x": -1.2398e-05,
+            "y": -478.8,
+            "z": 0
+          },
+          "anchoredPosition": {
+            "x": -1.2398e-05,
+            "y": -478.8
+          },
+          "offsetMax": {
+            "x": 327.33,
+            "y": -448.05
+          },
+          "offsetMin": {
+            "x": -327.33,
+            "y": -509.55
+          },
+          "sizeDelta": {
+            "x": 654.66,
+            "y": 61.5
+          }
+        },
+        {
+          "type": "Text",
+          "color": {
+            "r": 0.505,
+            "g": 0.533,
+            "b": 0.572,
+            "a": 1
+          },
+          "raycastTarget": true,
+          "text": "PRESS ANYWHERE TO CONTINUE",
+          "fontName": "vestovia",
+          "fontSize": 38,
+          "alignment": 4,
+          "resizeTextForBestFit": true,
+          "resizeTextMaxSize": 38,
+          "lineSpacing": 1,
+          "ignoreBitmapFont": true
+        }
+      ],
+      "/EndView/Panel/Close": [
+        {
+          "type": "RectTransform",
+          "offsetMax": {
+            "x": 1218,
+            "y": 1218
+          },
+          "offsetMin": {
+            "x": -1218,
+            "y": -1218
+          },
+          "sizeDelta": {
+            "x": 2436,
+            "y": 2436
+          }
+        },
+        {
+          "type": "Image",
+          "color": {
+            "r": 0,
+            "g": 0,
+            "b": 0,
+            "a": 1
+          },
+          "raycastTarget": true,
+          "spriteName": "assets/common/images/new_bg_nofc.png",
+          "preferredHeight": 10,
+          "preferredWidth": 10,
+          "preserveAspect": false,
+          "fillType": 1,
+          "border": {
+            "x": 5,
+            "y": 5,
+            "z": 5,
+            "w": 5
+          }
+        },
+        {
+          "type": "Button",
+          "interactable": true,
+          "colorMultiplier": 0
+        }
+      ],
+      "/EndView/Trans": [
+        {
+          "type": "RectTransform",
+          "offsetMax": {
+            "x": 50,
+            "y": 50
+          },
+          "offsetMin": {
+            "x": -50,
+            "y": -50
+          },
+          "sizeDelta": {
+            "x": 100,
+            "y": 100
+          }
+        }
+      ],
+      "/EndView/Trans/Left": [
+        {
+          "type": "RectTransform",
+          "localPosition": {
+            "x": -1109.5,
+            "y": 0,
+            "z": 0
+          },
+          "anchoredPosition": {
+            "x": -1109.5,
+            "y": 0
+          },
+          "offsetMax": {
+            "x": -1000,
+            "y": 1218
+          },
+          "offsetMin": {
+            "x": -1219,
+            "y": -1218
+          },
+          "sizeDelta": {
+            "x": 219,
+            "y": 2436
+          }
+        },
+        {
+          "type": "Image",
+          "raycastTarget": true,
+          "spriteName": "assets/common/images/trans_.png",
+          "preferredHeight": 8,
+          "preferredWidth": 219,
+          "preserveAspect": false
+        }
+      ],
+      "/EndView/Trans/Right": [
+        {
+          "type": "RectTransform",
+          "localPosition": {
+            "x": 1109.5,
+            "y": 0,
+            "z": 0
+          },
+          "localScale": {
+            "x": -1,
+            "y": 1,
+            "z": 1
+          },
+          "anchoredPosition": {
+            "x": 1109.5,
+            "y": 0
+          },
+          "offsetMax": {
+            "x": 1219,
+            "y": 1218
+          },
+          "offsetMin": {
+            "x": 1000,
+            "y": -1218
+          },
+          "sizeDelta": {
+            "x": 219,
+            "y": 2436
+          }
+        },
+        {
+          "type": "Image",
+          "raycastTarget": true,
+          "spriteName": "assets/common/images/trans_.png",
+          "preferredHeight": 8,
+          "preferredWidth": 219,
+          "preserveAspect": false
+        }
+      ]
+    }
+  },
+  "notes": [
+    "All readings from original archive, not runtime-verified.",
+    "Animation durations are maximum keyed timestamps, including skin/bone timelines.",
+    "RectTransform localPosition y is authoring Unity coordinate, negated by original importer.",
+    "Free text follows zi_guadian bone every frame: (worldX - 20, worldY - 68).",
+    "Original 38693 uses three separate Spine instances rather than three AnimationState tracks, because overlapping setup slots may otherwise override each other.",
+    "Source bigwin tiers index 1=20..49.99,2=50..99.99,3=100..149.99,4>=150; do not use config index0=10 to open."
+  ]
+}

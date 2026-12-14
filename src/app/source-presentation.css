@@ -1,0 +1,27 @@
+/* Recording at 450×988: the scene, board and controls share this projection. */
+.board-heading .idle-rule{font-size:31px;line-height:1.35;max-width:555px;white-space:normal;letter-spacing:0;text-shadow:0 3px #38213e}
+.buy-feature.free-multiplier-control{background:none}
+.free .buy-feature:disabled{opacity:1}
+.buy-feature.free-multiplier-control>b{font-size:72px}
+.controls{background:linear-gradient(0deg,#282628 0%,#282628 78%,#28262800 79%)}
+.control-row{transform:translateY(-22px)}
+.bonus-control{width:140px;height:140px;transform:rotate(-17deg);background:radial-gradient(circle at 40% 30%,#ffe968,#ecb725 65%,#b7780b);border:5px double #9f6410;color:#705008;box-shadow:0 0 0 4px #f5d351,inset 0 0 15px #f9e569}
+.bonus-control>span{font-size:29px;line-height:1.2;text-transform:uppercase;text-align:center}
+.spin-control>.native-spine-canvas{z-index:2;overflow:visible}
+.spin-control .spin-arrows,.spin-control>b,.spin-control .spin-square{z-index:3}
+.auto-options{gap:12px}.auto-options>button{font-size:35px}
+.tile{transition:top .36s cubic-bezier(.18,.8,.24,1.1),opacity .25s}
+.tile.dropping{animation:symbol-drop var(--drop-time,.42s) cubic-bezier(.12,.55,.35,1) both}
+.rolling{animation:reel-leave .25s ease-in both;filter:blur(3px)}
+.rolling .tile{animation:none}.turbo .rolling{animation-duration:.12s}
+.reel-column.anticipating{box-shadow:inset 0 0 35px #ffeaa7,0 0 18px #ffd34a;outline:4px solid #ffe796;z-index:3}
+.spin-free-label{position:absolute;left:3px;right:3px;bottom:7px;z-index:4;border:3px solid #dfb750;border-radius:10px;background:#3b2149;color:#ffe6a0;font-size:23px;line-height:1.25;padding:4px 0}
+.multiplier-flights{position:absolute;inset:0;z-index:9;pointer-events:none}.multiplier-flight{position:absolute;width:230px;height:230px;display:grid;place-items:center;animation:multiplier-fly var(--flight-time) cubic-bezier(.4,.1,.3,1) both}.multiplier-flight img{position:absolute;inset:0;width:230px;height:230px}.multiplier-flight b{position:relative;font:58px Vestovia,Georgia,serif;color:#fff4b2;text-shadow:3px 5px #39220a;transform:rotate(-9deg)}
+.tile.collecting{opacity:0!important;animation:none}
+@keyframes multiplier-fly{0%{transform:translate(0,0) scale(1)}30%{filter:brightness(1.7)}100%{transform:translate(var(--dx),var(--dy)) scale(.25);opacity:.1}}
+.win-caption{background:radial-gradient(ellipse,#000b,transparent 70%)}
+@keyframes reel-leave{to{transform:translateY(760px);opacity:0}}
+@keyframes symbol-drop{0%{transform:translateY(-760px);filter:blur(2px)}85%{transform:translateY(6px);filter:none}100%{transform:translateY(0)}}
+[lang=my] .board-heading .idle-rule{font-size:25px;line-height:1.65}
+[lang=my] .bonus-control>span{font-size:22px;line-height:1.4}
+@media(prefers-reduced-motion:reduce){.tile.dropping,.rolling{animation:none}.tile{transition:none}}

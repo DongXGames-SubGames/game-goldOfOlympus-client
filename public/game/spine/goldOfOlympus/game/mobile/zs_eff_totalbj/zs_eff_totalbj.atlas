@@ -1,0 +1,27 @@
+
+zs_eff_totalbj.png
+size: 256,512
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+ziti/UI_zhaomu_kuang_G4_Fwd
+  rotate: false
+  xy: 2, 256
+  size: 204, 204
+  orig: 270, 288
+  offset: 33, 41
+  index: -1
+ziti/guanggan
+  rotate: false
+  xy: 2, 84
+  size: 175, 170
+  orig: 180, 180
+  offset: 0, 0
+  index: -1
+ziti/huodian
+  rotate: false
+  xy: 2, 2
+  size: 82, 80
+  orig: 90, 90
+  offset: 5, 6
+  index: -1

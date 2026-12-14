@@ -1,0 +1,491 @@
+{
+  "en": [
+    {
+      "h2": "GAME INFORMATION"
+    },
+    {
+      "p": "Zeus' power is unmatched. He is the god-king and rules over Olympus, the greatest mountain with opulent temples. The gods live here, surrounded by unimaginable riches. This is not a place for mere mortals. But today is your lucky day. You've been chosen to peak this mountain and be equal to the gods. Take this opportunity and rise to greatness!"
+    },
+    {
+      "h2": "PAYTABLE"
+    },
+    {
+      "payout": [
+        [
+          [
+            "",
+            "sprites/goldOfOlympus/main/images/icon_high4.png",
+            "sprites/goldOfOlympus/main/images/icon_high3.png",
+            "sprites/goldOfOlympus/main/images/icon_high2.png",
+            "sprites/goldOfOlympus/main/images/icon_high1.png"
+          ],
+          [
+            "12-30",
+            50,
+            25,
+            15,
+            12
+          ],
+          [
+            "10-11",
+            25,
+            10,
+            5,
+            2
+          ],
+          [
+            "8-9",
+            10,
+            2.5,
+            2,
+            1.5
+          ]
+        ],
+        [
+          [
+            "",
+            "sprites/goldOfOlympus/main/images/icon_a.png",
+            "sprites/goldOfOlympus/main/images/icon_k.png",
+            "sprites/goldOfOlympus/main/images/icon_q.png",
+            "sprites/goldOfOlympus/main/images/icon_j.png",
+            "sprites/goldOfOlympus/main/images/icon_10.png"
+          ],
+          [
+            "12-30",
+            10,
+            8,
+            5,
+            4,
+            2
+          ],
+          [
+            "10-11",
+            1.5,
+            1.2,
+            1,
+            0.9,
+            0.7
+          ],
+          [
+            "8-9",
+            1,
+            0.8,
+            0.5,
+            0.4,
+            0.3
+          ]
+        ],
+        [
+          [
+            "",
+            "sprites/goldOfOlympus/main/images/icon_scatter.png"
+          ],
+          [
+            "6",
+            100
+          ],
+          [
+            "5",
+            5
+          ],
+          [
+            "4",
+            3
+          ]
+        ]
+      ]
+    },
+    {
+      "p": "4 or more \"Zeus\" Scatter symbols landing on the reels carry and additional payment."
+    },
+    {
+      "p": "This local demo uses an independent simulation model. Original RTP figures do not describe this demo."
+    },
+    {
+      "p": "The maximum win amount is capped at 5000x bet. When the total win of a round reaches this limit, the round immedeiately ends, granting winnings up to the capped amount, and all remaining features are forfeited."
+    },
+    {
+      "h2": "HOW TO WIN"
+    },
+    {
+      "p": "Symbols pay regardless of their position on the reels. The number of identical symbols appearing on the screen determines the value of the win. After a win is registered, all elements participating in the winning combinations except Scatter symbols are removed, and new symbols fall from the top."
+    },
+    {
+      "img": {
+        "src": "sprites/goldOfOlympus/main/images/icon_wrong.png",
+        "width": 220
+      }
+    },
+    {
+      "h2": "MULTIPLIER"
+    },
+    {
+      "img": {
+        "src": "sprites/goldOfOlympus/main/images/icon_multiple.png",
+        "width": 400
+      }
+    },
+    {
+      "p": "“Multiplier” symbol reveals a random multiplier. Multiplier values can be: x2, x3, x4, x5, x6, x8, x10, x12, x15, x20, x25, x50, x100, x250, x500. When the tumbling sequence ends, “Multiplier” symbol multiplies the Total win of this sequence. The multipliers from different \"Multiplier\" symbols are added together. "
+    },
+    {
+      "h2": "ZEUS' POWER"
+    },
+    {
+      "img": {
+        "src": "sprites/goldOfOlympus/main/images/icon_scatter.png",
+        "width": 200
+      }
+    },
+    {
+      "p": "4 or more “Zeus” Scatter symbols trigger the Zeus' Power Bonus Game with 15 Free Spins. "
+    },
+    {
+      "p": "3 or more “Zeus” Scatter symbols triggering during the Bonus Game will award 5 additional Free Spins."
+    },
+    {
+      "p": "During the Bonus Game, all \"Multiplier\" symbols landing on the reels on a winning spin will increase the Total Multiplier. When \"Multiplier\" symbols land on the reels, they multiply the win together with the Total Multiplier. The Total Multiplier is applied to wins only during the Bonus Game and is reset after it concludes."
+    },
+    {
+      "h2": "BUY BONUS"
+    },
+    {
+      "p": "By pressing \"BUY BONUS\" button, players can purchase Bonus games and activate Special Spins. During Special Spins, players are guaranteed to get certain features. Once activated Special Spins remain active until players disable them."
+    },
+    {
+      "p": "The list of Bonus Games and Special Features players can purchase:"
+    },
+    {
+      "p": "This local demo uses an independent simulation model. Original RTP figures do not describe this demo."
+    },
+    {
+      "p": "This local demo uses an independent simulation model. Original RTP figures do not describe this demo."
+    }
+  ],
+  "id": [
+    {
+      "h2": "INFORMASI GAME"
+    },
+    {
+      "p": "Kekuatan Zeus tak tertandingi. Dialah dewa, raja, sekaligus penguasa Olympus, gunung paling agung yang dihiasi kuil-kuil megah. Para dewa tinggal di sana, dikelilingi harta berlimpah. Manusia biasa tak pantas tinggal di sini. Tapi, ini hari keberuntunganmu. Kamu terpilih untuk mendaki puncak gunung ini dan menjadi sama seperti para dewa. Ambil kesempatan ini dan raihlah keagungan!"
+    },
+    {
+      "h2": "TABEL HADIAH"
+    },
+    {
+      "payout": [
+        [
+          [
+            "",
+            "sprites/goldOfOlympus/main/images/icon_high4.png",
+            "sprites/goldOfOlympus/main/images/icon_high3.png",
+            "sprites/goldOfOlympus/main/images/icon_high2.png",
+            "sprites/goldOfOlympus/main/images/icon_high1.png"
+          ],
+          [
+            "12-30",
+            50,
+            25,
+            15,
+            12
+          ],
+          [
+            "10-11",
+            25,
+            10,
+            5,
+            2
+          ],
+          [
+            "8-9",
+            10,
+            2.5,
+            2,
+            1.5
+          ]
+        ],
+        [
+          [
+            "",
+            "sprites/goldOfOlympus/main/images/icon_a.png",
+            "sprites/goldOfOlympus/main/images/icon_k.png",
+            "sprites/goldOfOlympus/main/images/icon_q.png",
+            "sprites/goldOfOlympus/main/images/icon_j.png",
+            "sprites/goldOfOlympus/main/images/icon_10.png"
+          ],
+          [
+            "12-30",
+            10,
+            8,
+            5,
+            4,
+            2
+          ],
+          [
+            "10-11",
+            1.5,
+            1.2,
+            1,
+            0.9,
+            0.7
+          ],
+          [
+            "8-9",
+            1,
+            0.8,
+            0.5,
+            0.4,
+            0.3
+          ]
+        ],
+        [
+          [
+            "",
+            "sprites/goldOfOlympus/main/images/icon_scatter.png"
+          ],
+          [
+            "6",
+            100
+          ],
+          [
+            "5",
+            5
+          ],
+          [
+            "4",
+            3
+          ]
+        ]
+      ]
+    },
+    {
+      "p": "Jika 4 simbol “Zeus” Scatter atau lebih muncul di rel, simbol itu akan menghasilkan hadiah tambahan."
+    },
+    {
+      "p": "Hadiah simbol yang ditampilkan di atas menunjukkan level taruhan yang sedang dipilih. Menurut teori, hadiah untuk game ini adalah 96,02%. RTP dihitung berdasarkan hasil simulasi dari 10.000.000.000 putaran."
+    },
+    {
+      "p": "Kemenangan maksimum dibatasi sebanyak 5.000x taruhan. Saat total kemenangan ronde mencapai batas ini, ronde akan langsung selesai, dan pemain akan mendapatkan kemenangan menurut batas nominal kemenangan, dan semua fitur yang masih tersisa akan hilang."
+    },
+    {
+      "h2": "CARA MENANG"
+    },
+    {
+      "p": "Simbol tetap akan menghasilkan hadiah tanpa terpengaruh posisinya di rel. Jumlah simbol sama yang muncul di layar akan menentukan nilai kemenangan. Setelah kemenangan didaftarkan, semua elemen yang ikut menghasilkan kombinasi menang, kecuali simbol Scatter, akan dihapus, dan simbol-simbol baru akan berjatuhan dari atas."
+    },
+    {
+      "img": {
+        "src": "sprites/goldOfOlympus/main/images/icon_wrong.png",
+        "width": 220
+      }
+    },
+    {
+      "h2": "MULTIPLIER"
+    },
+    {
+      "img": {
+        "src": "sprites/goldOfOlympus/main/images/icon_multiple.png",
+        "width": 400
+      }
+    },
+    {
+      "p": "Simbol “Multiplier” akan berubah menjadi pengganda acak. Kemungkinan nilai pengganda: x2, x3, x4, x5, x6, x8, x10, x12, x15, x20, x25, x50, x100, x250, x500. Saat susunan Tumble berakhir, simbol “Multiplier” akan menggandakan Total Menang dari susunan itu. Pengganda dari simbol-simbol “Multiplier” yang lain akan ditambahkan sekaligus. "
+    },
+    {
+      "h2": "ZEUS' POWER"
+    },
+    {
+      "img": {
+        "src": "sprites/goldOfOlympus/main/images/icon_scatter.png",
+        "width": 200
+      }
+    },
+    {
+      "p": "Jika 4 simbol “Zeus” Scatter atau lebih muncul, Game Bonus Zeus' Power akan terbuka dengan 15 Putaran Gratis. "
+    },
+    {
+      "p": "Jika 3 simbol “Zeus” Scatter atau lebih muncul saat Game Bonus terbuka, pemain akan mendapatkan 5 Putaran Gratis tambahan."
+    },
+    {
+      "p": "Dalam Game Bonus, semua simbol “Multiplier” yang berhenti di rel pada putaran penghasil kemenangan akan meningkatkan Total Pengganda. Saat simbol “Multiplier” berhenti di rel, simbol ini akan menggandakan kemenangan sekaligus Total Pengganda. Total Pengganda akan diterapkan hanya pada kemenangan dalam Game Bonus, dan akan direset setelah selesai."
+    },
+    {
+      "h2": "BELI BONUS"
+    },
+    {
+      "p": "Pemain bisa membeli Game Bonus dan mengaktifkan Putaran Spesial dengan cara menekan tombol \"BELI BONUS\". Dalam Putaran Spesial, pemain dijamin akan mendapatkan berbagai fitur tertentu. Begitu diaktifkan, Putaran Spesial akan tetap aktif hingga pemain menonaktifkannya."
+    },
+    {
+      "p": "Daftar Game Bonus dan Fitur Spesial yang bisa dibeli pemain:"
+    },
+    {
+      "p": "Demo lokal ini menggunakan model simulasi tersendiri. Angka RTP asli bukan RTP demo ini."
+    },
+    {
+      "p": "Demo lokal ini menggunakan model simulasi tersendiri. Angka RTP asli bukan RTP demo ini."
+    }
+  ],
+  "zh": [
+    {
+      "h2": "游戏介绍"
+    },
+    {
+      "p": "宙斯统治着奥林匹斯山。在神殿中转动符号，通过连续消除、倍率球与免费游戏赢取试玩币。"
+    },
+    {
+      "h2": "赔付表"
+    },
+    {
+      "payout": [
+        [
+          [
+            "",
+            "sprites/goldOfOlympus/main/images/icon_high4.png",
+            "sprites/goldOfOlympus/main/images/icon_high3.png",
+            "sprites/goldOfOlympus/main/images/icon_high2.png",
+            "sprites/goldOfOlympus/main/images/icon_high1.png"
+          ],
+          [
+            "12-30",
+            50,
+            25,
+            15,
+            12
+          ],
+          [
+            "10-11",
+            25,
+            10,
+            5,
+            2
+          ],
+          [
+            "8-9",
+            10,
+            2.5,
+            2,
+            1.5
+          ]
+        ],
+        [
+          [
+            "",
+            "sprites/goldOfOlympus/main/images/icon_a.png",
+            "sprites/goldOfOlympus/main/images/icon_k.png",
+            "sprites/goldOfOlympus/main/images/icon_q.png",
+            "sprites/goldOfOlympus/main/images/icon_j.png",
+            "sprites/goldOfOlympus/main/images/icon_10.png"
+          ],
+          [
+            "12-30",
+            10,
+            8,
+            5,
+            4,
+            2
+          ],
+          [
+            "10-11",
+            1.5,
+            1.2,
+            1,
+            0.9,
+            0.7
+          ],
+          [
+            "8-9",
+            1,
+            0.8,
+            0.5,
+            0.4,
+            0.3
+          ]
+        ],
+        [
+          [
+            "",
+            "sprites/goldOfOlympus/main/images/icon_scatter.png"
+          ],
+          [
+            "6",
+            100
+          ],
+          [
+            "5",
+            5
+          ],
+          [
+            "4",
+            3
+          ]
+        ]
+      ]
+    },
+    {
+      "p": "4个或更多宙斯 Scatter 符号额外派彩。"
+    },
+    {
+      "p": "赔付金额随当前基础投注变化。本地试玩采用独立演示概率，不代表原厂理论回报率。"
+    },
+    {
+      "p": "单回合最高赢额为基础投注的5000倍；达到上限后立即结算并取消余下功能。"
+    },
+    {
+      "h2": "中奖方式"
+    },
+    {
+      "p": "相同符号在棋盘任意位置累计8个或更多即可中奖。除 Scatter 外，中奖符号消除，新符号从上方补入。"
+    },
+    {
+      "img": {
+        "src": "sprites/goldOfOlympus/main/images/icon_wrong.png",
+        "width": 220
+      }
+    },
+    {
+      "h2": "倍率球"
+    },
+    {
+      "img": {
+        "src": "sprites/goldOfOlympus/main/images/icon_multiple.png",
+        "width": 400
+      }
+    },
+    {
+      "p": "倍率球可显示2、3、4、5、6、8、10、12、15、20、25、50、100、250或500倍。连消结束后，将本次新球倍率相加，再乘普通符号的连消赢额；Scatter 派彩单独计算。"
+    },
+    {
+      "h2": "宙斯之力"
+    },
+    {
+      "img": {
+        "src": "sprites/goldOfOlympus/main/images/icon_scatter.png",
+        "width": 200
+      }
+    },
+    {
+      "p": "4个或更多 Scatter 触发15次免费旋转。"
+    },
+    {
+      "p": "免费游戏中出现3个或更多 Scatter，追加5次免费旋转。"
+    },
+    {
+      "p": "免费游戏中奖局的新倍率球会加入累计倍率。当局有新倍率球时，将合并后的累计倍率用于该局普通连消赢额；没有新球时保留累计倍率但不乘当局赢额。免费游戏结束后累计倍率重置。"
+    },
+    {
+      "h2": "购买奖励"
+    },
+    {
+      "p": "点击“购买奖励”可激活 BONUS RUSH 或购买一次宙斯之力免费游戏。BONUS RUSH 持续开启，直到主动停用；免费游戏期间暂停，结束后恢复。"
+    },
+    {
+      "p": "可购买或激活的功能："
+    },
+    {
+      "p": "BONUS RUSH 按基础投注的1.2倍收费；原版说明称触发免费游戏的机会提高至2倍。此试玩使用本地演示模型。"
+    },
+    {
+      "p": "宙斯之力按基础投注的100倍收费，立即触发免费游戏。购买需再次确认，取消确认返回购买卡片。"
+    }
+  ]
+}

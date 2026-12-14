@@ -1,0 +1,90 @@
+
+zs_total.png
+size: 1024,1024
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+images/guang
+  rotate: true
+  xy: 473, 234
+  size: 274, 277
+  orig: 305, 307
+  offset: 15, 16
+  index: -1
+images/sda
+  rotate: true
+  xy: 605, 3
+  size: 104, 324
+  orig: 155, 348
+  offset: 24, 22
+  index: -1
+images/sdb
+  rotate: true
+  xy: 285, 11
+  size: 109, 318
+  orig: 155, 348
+  offset: 25, 20
+  index: -1
+images/sdd
+  rotate: true
+  xy: 285, 122
+  size: 110, 324
+  orig: 155, 348
+  offset: 24, 22
+  index: -1
+images/yuna
+  rotate: false
+  xy: 2, 525
+  size: 327, 250
+  orig: 327, 250
+  offset: 0, 0
+  index: -1
+images/yunb
+  rotate: false
+  xy: 461, 511
+  size: 345, 267
+  orig: 345, 267
+  offset: 0, 0
+  index: -1
+images/yunc
+  rotate: false
+  xy: 461, 779
+  size: 450, 237
+  orig: 450, 237
+  offset: 0, 0
+  index: -1
+images/yund
+  rotate: false
+  xy: 2, 102
+  size: 281, 210
+  orig: 281, 210
+  offset: 0, 0
+  index: -1
+images/yune
+  rotate: false
+  xy: 752, 109
+  size: 196, 247
+  orig: 196, 247
+  offset: 0, 0
+  index: -1
+images/zyuna
+  rotate: true
+  xy: 808, 359
+  size: 419, 151
+  orig: 419, 151
+  offset: 0, 0
+  index: -1
+images/zyunb
+  rotate: false
+  xy: 2, 313
+  size: 469, 196
+  orig: 469, 196
+  offset: 0, 0
+  index: -1
+images/zyunc
+  rotate: false
+  xy: 2, 776
+  size: 458, 239
+  orig: 458, 239
+  offset: 0, 0
+  index: -1

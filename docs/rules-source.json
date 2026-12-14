@@ -1,0 +1,1845 @@
+{
+  "game": "Gold Of Olympus",
+  "evidence_scope": "Published client and original English rules. No server RNG or algorithm source.",
+  "board": {
+    "columns": 6,
+    "rows": 5,
+    "index": "row * 6 + column",
+    "ordinary_win_count_tiers": [
+      "8-9",
+      "10-11",
+      "12-30"
+    ],
+    "win_anywhere": true,
+    "winning_symbols_removed": true,
+    "scatter_removed": false
+  },
+  "symbols": [
+    {
+      "id": 1,
+      "name": "crown",
+      "image": "assets/goldOfOlympus/main/images/icon_high4.png",
+      "pay": {
+        "12-30": 50,
+        "10-11": 25,
+        "8-9": 10
+      }
+    },
+    {
+      "id": 2,
+      "name": "hourglass",
+      "image": "assets/goldOfOlympus/main/images/icon_high3.png",
+      "pay": {
+        "12-30": 25,
+        "10-11": 10,
+        "8-9": 2.5
+      }
+    },
+    {
+      "id": 3,
+      "name": "ring",
+      "image": "assets/goldOfOlympus/main/images/icon_high2.png",
+      "pay": {
+        "12-30": 15,
+        "10-11": 5,
+        "8-9": 2
+      }
+    },
+    {
+      "id": 4,
+      "name": "chalice",
+      "image": "assets/goldOfOlympus/main/images/icon_high1.png",
+      "pay": {
+        "12-30": 12,
+        "10-11": 2,
+        "8-9": 1.5
+      }
+    },
+    {
+      "id": 5,
+      "name": "red",
+      "image": "assets/goldOfOlympus/main/images/icon_a.png",
+      "pay": {
+        "12-30": 10,
+        "10-11": 1.5,
+        "8-9": 1
+      }
+    },
+    {
+      "id": 6,
+      "name": "yellow",
+      "image": "assets/goldOfOlympus/main/images/icon_k.png",
+      "pay": {
+        "12-30": 8,
+        "10-11": 1.2,
+        "8-9": 0.8
+      }
+    },
+    {
+      "id": 7,
+      "name": "purple",
+      "image": "assets/goldOfOlympus/main/images/icon_q.png",
+      "pay": {
+        "12-30": 5,
+        "10-11": 1,
+        "8-9": 0.5
+      }
+    },
+    {
+      "id": 8,
+      "name": "blue",
+      "image": "assets/goldOfOlympus/main/images/icon_j.png",
+      "pay": {
+        "12-30": 4,
+        "10-11": 0.9,
+        "8-9": 0.4
+      }
+    },
+    {
+      "id": 9,
+      "name": "green",
+      "image": "assets/goldOfOlympus/main/images/icon_10.png",
+      "pay": {
+        "12-30": 2,
+        "10-11": 0.7,
+        "8-9": 0.3
+      }
+    },
+    {
+      "id": 10,
+      "name": "scatter",
+      "image": "assets/goldOfOlympus/main/images/icon_scatter.png",
+      "pay": {
+        "6": 100,
+        "5": 5,
+        "4": 3
+      }
+    }
+  ],
+  "multipliers": {
+    "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15,
+      20,
+      25,
+      50,
+      100,
+      250,
+      500
+    ],
+    "balls": [
+      {
+        "id": 11,
+        "multiplier": 2,
+        "tier": 0,
+        "color": "green",
+        "image": "assets/goldOfOlympus/main/images/bet_bg_1.png",
+        "spine": "smallbaoshi",
+        "skin": "green",
+        "lightning": "4_lv"
+      },
+      {
+        "id": 12,
+        "multiplier": 3,
+        "tier": 0,
+        "color": "green",
+        "image": "assets/goldOfOlympus/main/images/bet_bg_1.png",
+        "spine": "smallbaoshi",
+        "skin": "green",
+        "lightning": "4_lv"
+      },
+      {
+        "id": 13,
+        "multiplier": 4,
+        "tier": 0,
+        "color": "green",
+        "image": "assets/goldOfOlympus/main/images/bet_bg_1.png",
+        "spine": "smallbaoshi",
+        "skin": "green",
+        "lightning": "4_lv"
+      },
+      {
+        "id": 14,
+        "multiplier": 5,
+        "tier": 0,
+        "color": "green",
+        "image": "assets/goldOfOlympus/main/images/bet_bg_1.png",
+        "spine": "smallbaoshi",
+        "skin": "green",
+        "lightning": "4_lv"
+      },
+      {
+        "id": 15,
+        "multiplier": 6,
+        "tier": 0,
+        "color": "green",
+        "image": "assets/goldOfOlympus/main/images/bet_bg_1.png",
+        "spine": "smallbaoshi",
+        "skin": "green",
+        "lightning": "4_lv"
+      },
+      {
+        "id": 16,
+        "multiplier": 8,
+        "tier": 0,
+        "color": "green",
+        "image": "assets/goldOfOlympus/main/images/bet_bg_1.png",
+        "spine": "smallbaoshi",
+        "skin": "green",
+        "lightning": "4_lv"
+      },
+      {
+        "id": 17,
+        "multiplier": 10,
+        "tier": 1,
+        "color": "blue",
+        "image": "assets/goldOfOlympus/main/images/bet_bg_2.png",
+        "spine": "smallbaoshi",
+        "skin": "blue",
+        "lightning": "3_lan"
+      },
+      {
+        "id": 18,
+        "multiplier": 12,
+        "tier": 1,
+        "color": "blue",
+        "image": "assets/goldOfOlympus/main/images/bet_bg_2.png",
+        "spine": "smallbaoshi",
+        "skin": "blue",
+        "lightning": "3_lan"
+      },
+      {
+        "id": 19,
+        "multiplier": 15,
+        "tier": 1,
+        "color": "blue",
+        "image": "assets/goldOfOlympus/main/images/bet_bg_2.png",
+        "spine": "smallbaoshi",
+        "skin": "blue",
+        "lightning": "3_lan"
+      },
+      {
+        "id": 20,
+        "multiplier": 20,
+        "tier": 2,
+        "color": "purple",
+        "image": "assets/goldOfOlympus/main/images/bet_bg_3.png",
+        "spine": "smallbaoshi",
+        "skin": "zi",
+        "lightning": "2_zi"
+      },
+      {
+        "id": 21,
+        "multiplier": 25,
+        "tier": 2,
+        "color": "purple",
+        "image": "assets/goldOfOlympus/main/images/bet_bg_3.png",
+        "spine": "smallbaoshi",
+        "skin": "zi",
+        "lightning": "2_zi"
+      },
+      {
+        "id": 22,
+        "multiplier": 50,
+        "tier": 2,
+        "color": "purple",
+        "image": "assets/goldOfOlympus/main/images/bet_bg_3.png",
+        "spine": "smallbaoshi",
+        "skin": "zi",
+        "lightning": "2_zi"
+      },
+      {
+        "id": 23,
+        "multiplier": 100,
+        "tier": 3,
+        "color": "red",
+        "image": "assets/goldOfOlympus/main/images/bet_bg_4.png",
+        "spine": "redbaoshi",
+        "skin": null,
+        "lightning": "1_hong"
+      },
+      {
+        "id": 24,
+        "multiplier": 250,
+        "tier": 3,
+        "color": "red",
+        "image": "assets/goldOfOlympus/main/images/bet_bg_4.png",
+        "spine": "redbaoshi",
+        "skin": null,
+        "lightning": "1_hong"
+      },
+      {
+        "id": 25,
+        "multiplier": 500,
+        "tier": 3,
+        "color": "red",
+        "image": "assets/goldOfOlympus/main/images/bet_bg_4.png",
+        "spine": "redbaoshi",
+        "skin": null,
+        "lightning": "1_hong"
+      }
+    ],
+    "ordinary_formula": "scatterPay + ordinaryTumblePay * (sumNewMultipliers or 1)",
+    "free_formula": "scatterPay + ordinaryTumblePay * (newMultiplierSum > 0 ? previousTotal + newMultiplierSum : 1)",
+    "free_total_updates": "Only on a winning spin containing new multiplier symbols; persist until feature exit.",
+    "free_without_new_ball_note": "Client animation and English wording support no application of existing total without new ball; original server not present.",
+    "wire": "symbol=value%100; if symbol>10, multiplier=floor(value/100), normalizedId=11+values.indexOf(multiplier).",
+    "sources": [
+      {
+        "path": "code/modules/14724_GoldOfOlympusView_zIndex_visible.js",
+        "line": 126,
+        "search": "convertSymbol(t, e = 100)"
+      },
+      {
+        "path": "code/modules/14724_GoldOfOlympusView_zIndex_visible.js",
+        "line": 765,
+        "search": "this._topTotalTxt.text = (t.totalWin - s).toFixed(2)"
+      },
+      {
+        "path": "code/modules/14724_GoldOfOlympusView_zIndex_visible.js",
+        "line": 674,
+        "search": "n.length > 0"
+      }
+    ]
+  },
+  "bonus": {
+    "trigger_scatter": 4,
+    "initial_spins": 15,
+    "retrigger_scatter": 3,
+    "extra_spins": 5,
+    "buy_options": [
+      {
+        "id": 1,
+        "name": "BONUS RUSH",
+        "cost_factor": 1.2,
+        "activate": true,
+        "advertised_bonus_probability_factor": 2
+      },
+      {
+        "id": 2,
+        "name": "ZEUS POWER",
+        "cost_factor": 100,
+        "activate": false
+      }
+    ],
+    "source": {
+      "path": "code/modules/44125_ChessValue_changeViewFirstClose.js",
+      "line": 148,
+      "search": "this.gameArrInfo ="
+    }
+  },
+  "bets": {
+    "default": 2,
+    "levels": [
+      0.1,
+      0.2,
+      0.4,
+      0.6,
+      0.8,
+      1,
+      1.2,
+      1.4,
+      1.6,
+      1.8,
+      2,
+      2.5,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      15,
+      20,
+      25,
+      30,
+      40,
+      50,
+      75,
+      100
+    ]
+  },
+  "max_win_bet_factor": 5000,
+  "bigwin": {
+    "config": [
+      10,
+      20,
+      50,
+      100,
+      150
+    ],
+    "popup_min_bet_factor": 20,
+    "source": {
+      "path": "code/modules/14724_GoldOfOlympusView_zIndex_visible.js",
+      "line": 860,
+      "search": "t.totalWin < 20 * this.ctrl.getCurrentBet()"
+    }
+  },
+  "layout": {
+    "default_portrait": [
+      1080,
+      1920
+    ],
+    "default_landscape": [
+      1920,
+      1080
+    ],
+    "root_bounds": [
+      2436,
+      2436
+    ],
+    "portrait_stage_scale": "min(viewportWidth / 1080, viewportHeight / 1920), center in viewport",
+    "portrait_game_scale": 1,
+    "landscape_game_scale": 0.92,
+    "unity_y": "Authored local/anchored y inverted; explicit runtime pos already uses Pixi coordinates.",
+    "board_cell": [
+      154,
+      142
+    ],
+    "board_mask": [
+      912,
+      737
+    ],
+    "column_centers": [
+      -378,
+      -220,
+      -70,
+      84,
+      235,
+      386
+    ],
+    "portrait_zeus": {
+      "x": -292,
+      "y": -160,
+      "scale": 0.85,
+      "parent": "BgGroup/Eff"
+    },
+    "portrait_win_list": [
+      260,
+      -747
+    ],
+    "board_header": {
+      "y": -465,
+      "buy_x": -428,
+      "free_times_x": 435.4,
+      "logo": [
+        0,
+        -468,
+        368,
+        124
+      ]
+    },
+    "tumble_label": [
+      0,
+      -500
+    ],
+    "tumble_number": [
+      0,
+      -450
+    ],
+    "sources": [
+      {
+        "path": "code/modules/66008_Game.js",
+        "line": 170,
+        "search": "onWindowResize(t, e) {"
+      },
+      {
+        "path": "code/modules/94659_SceneComp_visible_sortableChildren.js",
+        "line": 45,
+        "search": "onOrientationChanged()"
+      }
+    ],
+    "nodes": [
+      {
+        "path": "/GoldOfOlympusView/BgGroup/Scene0/BG",
+        "components": [
+          {
+            "type": "RectTransform",
+            "offsetMax": {
+              "x": 1218,
+              "y": 1218
+            },
+            "offsetMin": {
+              "x": -1218,
+              "y": -1218
+            },
+            "sizeDelta": {
+              "x": 2436,
+              "y": 2436
+            }
+          },
+          {
+            "type": "Image",
+            "raycastTarget": true,
+            "spriteName": "assets/goldOfOlympus/game/bg/bg_base.png",
+            "preferredHeight": 2436,
+            "preferredWidth": 2436,
+            "preserveAspect": false
+          }
+        ]
+      },
+      {
+        "path": "/GoldOfOlympusView/BgGroup/Scene1/BG",
+        "components": [
+          {
+            "type": "RectTransform",
+            "offsetMax": {
+              "x": 1218,
+              "y": 1218
+            },
+            "offsetMin": {
+              "x": -1218,
+              "y": -1218
+            },
+            "sizeDelta": {
+              "x": 2436,
+              "y": 2436
+            }
+          },
+          {
+            "type": "Image",
+            "raycastTarget": true,
+            "spriteName": "assets/goldOfOlympus/game/bg/bg_game1.png",
+            "preferredHeight": 2436,
+            "preferredWidth": 2436,
+            "preserveAspect": false
+          }
+        ]
+      },
+      {
+        "path": "/GoldOfOlympusView/MiddleGroup",
+        "components": [
+          {
+            "type": "RectTransform",
+            "offsetMax": {
+              "x": 492,
+              "y": 395
+            },
+            "offsetMin": {
+              "x": -492,
+              "y": -395
+            },
+            "sizeDelta": {
+              "x": 984,
+              "y": 790
+            }
+          }
+        ]
+      },
+      {
+        "path": "/GoldOfOlympusView/MiddleGroup/Frame/Frame0",
+        "components": [
+          {
+            "type": "RectTransform",
+            "localPosition": {
+              "x": 0,
+              "y": -327.5,
+              "z": 0
+            },
+            "anchoredPosition": {
+              "x": 0,
+              "y": -327.5
+            },
+            "offsetMax": {
+              "x": 1218.26587,
+              "y": 563
+            },
+            "offsetMin": {
+              "x": -1218.26587,
+              "y": -1218
+            },
+            "sizeDelta": {
+              "x": 2436.53174,
+              "y": 1781
+            }
+          },
+          {
+            "type": "Image",
+            "raycastTarget": true,
+            "spriteName": "assets/goldOfOlympus/game/bg/frame0.png",
+            "preferredHeight": 1781,
+            "preferredWidth": 2436.53174,
+            "preserveAspect": false
+          }
+        ]
+      },
+      {
+        "path": "/GoldOfOlympusView/MiddleGroup/Frame/Frame1",
+        "components": [
+          {
+            "type": "RectTransform",
+            "localPosition": {
+              "x": 0,
+              "y": -302.716,
+              "z": 0
+            },
+            "anchoredPosition": {
+              "x": 0,
+              "y": -302.716
+            },
+            "offsetMax": {
+              "x": 1218,
+              "y": 612.5682
+            },
+            "offsetMin": {
+              "x": -1218,
+              "y": -1218.00024
+            },
+            "sizeDelta": {
+              "x": 2436,
+              "y": 1830.56836
+            }
+          },
+          {
+            "type": "Image",
+            "raycastTarget": true,
+            "spriteName": "assets/goldOfOlympus/game/bg/frame1.png",
+            "preferredHeight": 1830.56836,
+            "preferredWidth": 2436,
+            "preserveAspect": false
+          }
+        ]
+      },
+      {
+        "path": "/GoldOfOlympusView/MiddleGroup/Mask",
+        "components": [
+          {
+            "type": "RectTransform",
+            "localPosition": {
+              "x": 0,
+              "y": -12,
+              "z": 0
+            },
+            "anchoredPosition": {
+              "x": 0,
+              "y": -12
+            },
+            "offsetMax": {
+              "x": 1218,
+              "y": 1206
+            },
+            "offsetMin": {
+              "x": -1218,
+              "y": -1230
+            },
+            "sizeDelta": {
+              "x": 2436,
+              "y": 2436
+            }
+          },
+          {
+            "type": "Image",
+            "color": {
+              "r": 0,
+              "g": 0,
+              "b": 0,
+              "a": 0.298
+            },
+            "raycastTarget": true,
+            "spriteName": "assets/common/images/new_bg_nofc.png",
+            "preferredHeight": 61,
+            "preferredWidth": 61,
+            "preserveAspect": false
+          }
+        ]
+      },
+      {
+        "path": "/GoldOfOlympusView/MiddleGroup/MoveRoot",
+        "components": [
+          {
+            "type": "RectTransform",
+            "offsetMax": {
+              "x": 492,
+              "y": 395
+            },
+            "offsetMin": {
+              "x": -492,
+              "y": -395
+            },
+            "sizeDelta": {
+              "x": 984,
+              "y": 790
+            }
+          }
+        ]
+      },
+      {
+        "path": "/GoldOfOlympusView/MiddleGroup/MoveRoot/RollArea",
+        "components": [
+          {
+            "type": "RectTransform",
+            "offsetMax": {
+              "x": 492,
+              "y": 395
+            },
+            "offsetMin": {
+              "x": -492,
+              "y": -395
+            },
+            "sizeDelta": {
+              "x": 984,
+              "y": 790
+            }
+          }
+        ]
+      },
+      {
+        "path": "/GoldOfOlympusView/MiddleGroup/MoveRoot/RollArea/Reel_1",
+        "components": [
+          {
+            "type": "RectTransform",
+            "localPosition": {
+              "x": -378,
+              "y": 0,
+              "z": 0
+            },
+            "anchoredPosition": {
+              "x": -378,
+              "y": 0
+            },
+            "offsetMax": {
+              "x": -301,
+              "y": 355
+            },
+            "offsetMin": {
+              "x": -455,
+              "y": -355
+            },
+            "sizeDelta": {
+              "x": 154,
+              "y": 710
+            }
+          }
+        ]
+      },
+      {
+        "path": "/GoldOfOlympusView/MiddleGroup/MoveRoot/RollArea/Reel_1/Frame1",
+        "components": [
+          {
+            "type": "RectTransform",
+            "offsetMax": {
+              "x": 77,
+              "y": 355
+            },
+            "offsetMin": {
+              "x": -77,
+              "y": -355
+            },
+            "sizeDelta": {
+              "x": 154,
+              "y": 710
+            }
+          }
+        ]
+      },
+      {
+        "path": "/GoldOfOlympusView/MiddleGroup/MoveRoot/RollArea/Reel_2",
+        "components": [
+          {
+            "type": "RectTransform",
+            "localPosition": {
+              "x": -220,
+              "y": 0,
+              "z": 0
+            },
+            "anchoredPosition": {
+              "x": -220,
+              "y": 0
+            },
+            "offsetMax": {
+              "x": -143,
+              "y": 355
+            },
+            "offsetMin": {
+              "x": -297,
+              "y": -355
+            },
+            "sizeDelta": {
+              "x": 154,
+              "y": 710
+            }
+          }
+        ]
+      },
+      {
+        "path": "/GoldOfOlympusView/MiddleGroup/MoveRoot/RollArea/Reel_2/Frame1",
+        "components": [
+          {
+            "type": "RectTransform",
+            "offsetMax": {
+              "x": 77,
+              "y": 355
+            },
+            "offsetMin": {
+              "x": -77,
+              "y": -355
+            },
+            "sizeDelta": {
+              "x": 154,
+              "y": 710
+            }
+          }
+        ]
+      },
+      {
+        "path": "/GoldOfOlympusView/MiddleGroup/MoveRoot/RollArea/Reel_3",
+        "components": [
+          {
+            "type": "RectTransform",
+            "localPosition": {
+              "x": -70,
+              "y": 0,
+              "z": 0
+            },
+            "anchoredPosition": {
+              "x": -70,
+              "y": 0
+            },
+            "offsetMax": {
+              "x": 7,
+              "y": 355
+            },
+            "offsetMin": {
+              "x": -147,
+              "y": -355
+            },
+            "sizeDelta": {
+              "x": 154,
+              "y": 710
+            }
+          }
+        ]
+      },
+      {
+        "path": "/GoldOfOlympusView/MiddleGroup/MoveRoot/RollArea/Reel_3/Frame1",
+        "components": [
+          {
+            "type": "RectTransform",
+            "offsetMax": {
+              "x": 77,
+              "y": 355
+            },
+            "offsetMin": {
+              "x": -77,
+              "y": -355
+            },
+            "sizeDelta": {
+              "x": 154,
+              "y": 710
+            }
+          }
+        ]
+      },
+      {
+        "path": "/GoldOfOlympusView/MiddleGroup/MoveRoot/RollArea/Reel_4",
+        "components": [
+          {
+            "type": "RectTransform",
+            "localPosition": {
+              "x": 84,
+              "y": 0,
+              "z": 0
+            },
+            "anchoredPosition": {
+              "x": 84,
+              "y": 0
+            },
+            "offsetMax": {
+              "x": 161,
+              "y": 355
+            },
+            "offsetMin": {
+              "x": 7,
+              "y": -355
+            },
+            "sizeDelta": {
+              "x": 154,
+              "y": 710
+            }
+          }
+        ]
+      },
+      {
+        "path": "/GoldOfOlympusView/MiddleGroup/MoveRoot/RollArea/Reel_4/Frame1",
+        "components": [
+          {
+            "type": "RectTransform",
+            "offsetMax": {
+              "x": 77,
+              "y": 355
+            },
+            "offsetMin": {
+              "x": -77,
+              "y": -355
+            },
+            "sizeDelta": {
+              "x": 154,
+              "y": 710
+            }
+          }
+        ]
+      },
+      {
+        "path": "/GoldOfOlympusView/MiddleGroup/MoveRoot/RollArea/Reel_5",
+        "components": [
+          {
+            "type": "RectTransform",
+            "localPosition": {
+              "x": 235,
+              "y": 0,
+              "z": 0
+            },
+            "anchoredPosition": {
+              "x": 235,
+              "y": 0
+            },
+            "offsetMax": {
+              "x": 312,
+              "y": 355
+            },
+            "offsetMin": {
+              "x": 158,
+              "y": -355
+            },
+            "sizeDelta": {
+              "x": 154,
+              "y": 710
+            }
+          }
+        ]
+      },
+      {
+        "path": "/GoldOfOlympusView/MiddleGroup/MoveRoot/RollArea/Reel_5/Frame1",
+        "components": [
+          {
+            "type": "RectTransform",
+            "offsetMax": {
+              "x": 77,
+              "y": 355
+            },
+            "offsetMin": {
+              "x": -77,
+              "y": -355
+            },
+            "sizeDelta": {
+              "x": 154,
+              "y": 710
+            }
+          }
+        ]
+      },
+      {
+        "path": "/GoldOfOlympusView/MiddleGroup/MoveRoot/RollArea/Reel_6",
+        "components": [
+          {
+            "type": "RectTransform",
+            "localPosition": {
+              "x": 386,
+              "y": 0,
+              "z": 0
+            },
+            "anchoredPosition": {
+              "x": 386,
+              "y": 0
+            },
+            "offsetMax": {
+              "x": 463,
+              "y": 355
+            },
+            "offsetMin": {
+              "x": 309,
+              "y": -355
+            },
+            "sizeDelta": {
+              "x": 154,
+              "y": 710
+            }
+          }
+        ]
+      },
+      {
+        "path": "/GoldOfOlympusView/MiddleGroup/MoveRoot/RollArea/Reel_6/Frame1",
+        "components": [
+          {
+            "type": "RectTransform",
+            "offsetMax": {
+              "x": 77,
+              "y": 355
+            },
+            "offsetMin": {
+              "x": -77,
+              "y": -355
+            },
+            "sizeDelta": {
+              "x": 154,
+              "y": 710
+            }
+          }
+        ]
+      },
+      {
+        "path": "/GoldOfOlympusView/MiddleGroup/MoveRoot/Mask",
+        "components": [
+          {
+            "type": "RectTransform",
+            "offsetMax": {
+              "x": 456,
+              "y": 368.5
+            },
+            "offsetMin": {
+              "x": -456,
+              "y": -368.5
+            },
+            "sizeDelta": {
+              "x": 912,
+              "y": 737
+            }
+          },
+          {
+            "type": "Image",
+            "raycastTarget": true,
+            "spriteName": "assets/goldOfOlympus/game/bg/mask.png",
+            "preferredHeight": 737,
+            "preferredWidth": 912,
+            "preserveAspect": false
+          }
+        ]
+      },
+      {
+        "path": "/GoldOfOlympusView/FgGroup/FgComp/BuyComp",
+        "components": [
+          {
+            "type": "RectTransform",
+            "localPosition": {
+              "x": -428,
+              "y": 465,
+              "z": 0
+            },
+            "anchoredPosition": {
+              "x": -428,
+              "y": 465
+            },
+            "offsetMax": {
+              "x": -378,
+              "y": 515
+            },
+            "offsetMin": {
+              "x": -478,
+              "y": 415
+            },
+            "sizeDelta": {
+              "x": 100,
+              "y": 100
+            }
+          }
+        ]
+      },
+      {
+        "path": "/GoldOfOlympusView/FgGroup/FgComp/MultiComp",
+        "components": [
+          {
+            "type": "RectTransform",
+            "localPosition": {
+              "x": -428,
+              "y": 465,
+              "z": 0
+            },
+            "anchoredPosition": {
+              "x": -428,
+              "y": 465
+            },
+            "offsetMax": {
+              "x": -378,
+              "y": 515
+            },
+            "offsetMin": {
+              "x": -478,
+              "y": 415
+            },
+            "sizeDelta": {
+              "x": 100,
+              "y": 100
+            }
+          }
+        ]
+      },
+      {
+        "path": "/GoldOfOlympusView/FgGroup/FgComp/TitleComp0",
+        "components": [
+          {
+            "type": "RectTransform",
+            "localPosition": {
+              "x": 0,
+              "y": 468,
+              "z": 0
+            },
+            "anchoredPosition": {
+              "x": 0,
+              "y": 468
+            },
+            "offsetMax": {
+              "x": 50,
+              "y": 518
+            },
+            "offsetMin": {
+              "x": -50,
+              "y": 418
+            },
+            "sizeDelta": {
+              "x": 100,
+              "y": 100
+            }
+          }
+        ]
+      },
+      {
+        "path": "/GoldOfOlympusView/FgGroup/FgComp/TitleComp1",
+        "components": [
+          {
+            "type": "RectTransform",
+            "localPosition": {
+              "x": 0,
+              "y": 468,
+              "z": 0
+            },
+            "anchoredPosition": {
+              "x": 0,
+              "y": 468
+            },
+            "offsetMax": {
+              "x": 50,
+              "y": 518
+            },
+            "offsetMin": {
+              "x": -50,
+              "y": 418
+            },
+            "sizeDelta": {
+              "x": 100,
+              "y": 100
+            }
+          }
+        ]
+      },
+      {
+        "path": "/GoldOfOlympusView/FgGroup/FgComp/TimesComp",
+        "components": [
+          {
+            "type": "RectTransform",
+            "localPosition": {
+              "x": 435.4,
+              "y": 465,
+              "z": 0
+            },
+            "anchoredPosition": {
+              "x": 435.4,
+              "y": 465
+            },
+            "offsetMax": {
+              "x": 485.4,
+              "y": 515
+            },
+            "offsetMin": {
+              "x": 385.4,
+              "y": 415
+            },
+            "sizeDelta": {
+              "x": 100,
+              "y": 100
+            }
+          }
+        ]
+      },
+      {
+        "path": "/GoldOfOlympusView/FgGroup/FgComp/WinComp",
+        "components": [
+          {
+            "type": "RectTransform",
+            "localPosition": {
+              "x": 260,
+              "y": 747,
+              "z": 0
+            },
+            "anchoredPosition": {
+              "x": 260,
+              "y": 747
+            },
+            "offsetMax": {
+              "x": 310,
+              "y": 797
+            },
+            "offsetMin": {
+              "x": 210,
+              "y": 697
+            },
+            "sizeDelta": {
+              "x": 100,
+              "y": 100
+            }
+          }
+        ]
+      },
+      {
+        "path": "/GoldOfOlympusView/FgGroup/FgComp/WinComp/WinList/Mask",
+        "components": [
+          {
+            "type": "RectTransform",
+            "offsetMax": {
+              "x": 147.658646,
+              "y": 128.888
+            },
+            "offsetMin": {
+              "x": -147.658646,
+              "y": -128.888
+            },
+            "sizeDelta": {
+              "x": 295.3173,
+              "y": 257.776
+            }
+          },
+          {
+            "type": "Image",
+            "raycastTarget": true,
+            "spriteName": "assets/common/images/new_bg_nofc.png",
+            "preferredHeight": 10,
+            "preferredWidth": 10,
+            "preserveAspect": false,
+            "fillType": 1,
+            "border": {
+              "x": 5,
+              "y": 5,
+              "z": 5,
+              "w": 5
+            }
+          }
+        ]
+      },
+      {
+        "path": "/GoldOfOlympusView/FgGroup/FgComp/WinComp/WinList/Frame1",
+        "components": [
+          {
+            "type": "RectTransform",
+            "offsetMax": {
+              "x": 161,
+              "y": 140.5
+            },
+            "offsetMin": {
+              "x": -161,
+              "y": -140.5
+            },
+            "sizeDelta": {
+              "x": 322,
+              "y": 281
+            }
+          },
+          {
+            "type": "Image",
+            "raycastTarget": true,
+            "spriteName": "assets/goldOfOlympus/main/images/panel_frame1.png",
+            "preferredHeight": 278,
+            "preferredWidth": 321,
+            "preserveAspect": false
+          }
+        ]
+      },
+      {
+        "path": "/GoldOfOlympusView/FgGroup/FgComp/Logo",
+        "components": [
+          {
+            "type": "RectTransform",
+            "localPosition": {
+              "x": 0,
+              "y": 468,
+              "z": 0
+            },
+            "anchoredPosition": {
+              "x": 0,
+              "y": 468
+            },
+            "offsetMax": {
+              "x": 184,
+              "y": 530
+            },
+            "offsetMin": {
+              "x": -184,
+              "y": 406
+            },
+            "sizeDelta": {
+              "x": 368,
+              "y": 124
+            }
+          },
+          {
+            "type": "Image",
+            "raycastTarget": true,
+            "spriteName": "assets/goldOfOlympus/main/images/logo.png",
+            "preferredHeight": 124,
+            "preferredWidth": 368,
+            "preserveAspect": false
+          }
+        ]
+      }
+    ]
+  },
+  "animations": {
+    "high1_beizi": {
+      "path": "spine/goldOfOlympus/game/mobile/high1_beizi/high1_beizi.json",
+      "animations": [
+        "in",
+        "png",
+        "win"
+      ],
+      "skins": [
+        "default"
+      ]
+    },
+    "high2_jiezhi": {
+      "path": "spine/goldOfOlympus/game/mobile/high2_jiezhi/high2_jiezhi.json",
+      "animations": [
+        "in",
+        "png",
+        "win"
+      ],
+      "skins": [
+        "default"
+      ]
+    },
+    "high3_shalou": {
+      "path": "spine/goldOfOlympus/game/mobile/high3_shalou/high3_shalou.json",
+      "animations": [
+        "in",
+        "png",
+        "win"
+      ],
+      "skins": [
+        "default"
+      ]
+    },
+    "high4_huangguan": {
+      "path": "spine/goldOfOlympus/game/mobile/high4_huangguan/high4_huangguan.json",
+      "animations": [
+        "in",
+        "png",
+        "win"
+      ],
+      "skins": [
+        "default"
+      ]
+    },
+    "hw_eff_anniu": {
+      "path": "spine/goldOfOlympus/game/mobile/hw_eff_anniu/hw_eff_anniu.json",
+      "animations": [
+        "spin"
+      ],
+      "skins": [
+        "default"
+      ]
+    },
+    "hw_totalwin": {
+      "path": "spine/goldOfOlympus/game/mobile/hw_totalwin/hw_totalwin.json",
+      "animations": [
+        "huoju"
+      ],
+      "skins": [
+        "default"
+      ]
+    },
+    "jieshao": {
+      "path": "spine/goldOfOlympus/game/mobile/jieshao/jieshao.json",
+      "animations": [
+        "yun_loop_hou_jcyx",
+        "yun_loop_qian_jcyx"
+      ],
+      "skins": [
+        "default"
+      ]
+    },
+    "jieshao_b": {
+      "path": "spine/goldOfOlympus/game/mobile/jieshao_b/jieshao_b.json",
+      "animations": [
+        "jieshao_in",
+        "jieshao_loop",
+        "jieshao_out",
+        "yun_loop_back",
+        "yun_loop_front",
+        "yun_loop_zhong"
+      ],
+      "skins": [
+        "default"
+      ]
+    },
+    "low": {
+      "path": "spine/goldOfOlympus/game/mobile/low/low.json",
+      "animations": [
+        "png",
+        "win"
+      ],
+      "skins": [
+        "blue",
+        "green",
+        "red",
+        "yellow",
+        "zi"
+      ]
+    },
+    "redbaoshi": {
+      "path": "spine/goldOfOlympus/game/mobile/redbaoshi/redbaoshi.json",
+      "animations": [
+        "idle",
+        "idle_ruo",
+        "in",
+        "png",
+        "win_beiyong"
+      ],
+      "skins": [
+        "default"
+      ]
+    },
+    "scatter": {
+      "path": "spine/goldOfOlympus/game/mobile/scatter/scatter.json",
+      "animations": [
+        "idle",
+        "in",
+        "png",
+        "qidai",
+        "win"
+      ],
+      "skins": [
+        "default"
+      ]
+    },
+    "smallbaoshi": {
+      "path": "spine/goldOfOlympus/game/mobile/smallbaoshi/smallbaoshi.json",
+      "animations": [
+        "idle",
+        "idle_ruo",
+        "in",
+        "png",
+        "win_beiyong"
+      ],
+      "skins": [
+        "default",
+        "blue",
+        "green",
+        "zi"
+      ]
+    },
+    "zs_anniu": {
+      "path": "spine/goldOfOlympus/game/mobile/zs_anniu/zs_anniu.json",
+      "animations": [
+        "hszz_anniu"
+      ],
+      "skins": [
+        "default"
+      ]
+    },
+    "zs_baoguang": {
+      "path": "spine/goldOfOlympus/game/mobile/zs_baoguang/zs_baoguang.json",
+      "animations": [
+        "zhadan_duobeicheng2",
+        "zhadan_duobeicheng3"
+      ],
+      "skins": [
+        "default"
+      ]
+    },
+    "zs_eff_buy": {
+      "path": "spine/goldOfOlympus/game/mobile/zs_eff_buy/zs_eff_buy.json",
+      "animations": [
+        "goumai"
+      ],
+      "skins": [
+        "default"
+      ]
+    },
+    "zs_eff_duobei": {
+      "path": "spine/goldOfOlympus/game/mobile/zs_eff_duobei/zs_eff_duobei.json",
+      "animations": [
+        "hong",
+        "hong_qiehuan",
+        "lan",
+        "lan_qiehuan",
+        "lv",
+        "lv_qiehuan6",
+        "zi",
+        "zi_qiehuan6"
+      ],
+      "skins": [
+        "default"
+      ]
+    },
+    "zs_eff_sandianzhuanchang": {
+      "path": "spine/goldOfOlympus/game/mobile/zs_eff_sandianzhuanchang/zs_eff_sandianzhuanchang.json",
+      "animations": [
+        "show4",
+        "yinhuazhuanchang"
+      ],
+      "skins": [
+        "default"
+      ]
+    },
+    "zs_eff_totalbj": {
+      "path": "spine/goldOfOlympus/game/mobile/zs_eff_totalbj/zs_eff_totalbj.json",
+      "animations": [
+        "epicwin",
+        "loop"
+      ],
+      "skins": [
+        "default"
+      ]
+    },
+    "zs_effect_saoguang": {
+      "path": "spine/goldOfOlympus/game/mobile/zs_effect_saoguang/zs_effect_saoguang.json",
+      "animations": [
+        "animation"
+      ],
+      "skins": [
+        "default"
+      ]
+    },
+    "zs_freespine": {
+      "path": "spine/goldOfOlympus/game/mobile/zs_freespine/zs_freespine.json",
+      "animations": [
+        "idle",
+        "in",
+        "png"
+      ],
+      "skins": [
+        "default"
+      ]
+    },
+    "zs_game1_jieshao": {
+      "path": "spine/goldOfOlympus/game/mobile/zs_game1_jieshao/zs_game1_jieshao.json",
+      "animations": [
+        "game1_jiemian_in",
+        "game1_jiemian_in_kuang",
+        "game1_jiemian_in_sandian",
+        "game1_jiemian_in_yuan",
+        "game1_jiemian_loop",
+        "game1_jiemian_loop_kuang",
+        "game1_jiemian_loop_sandian",
+        "game1_jiemian_loop_yuan",
+        "game1_jiemian_out",
+        "game1_yun_loop"
+      ],
+      "skins": [
+        "default"
+      ]
+    },
+    "zs_loading": {
+      "path": "spine/goldOfOlympus/game/mobile/zs_loading/zs_loading.json",
+      "animations": [
+        "in",
+        "logo_png",
+        "loop",
+        "out"
+      ],
+      "skins": [
+        "default"
+      ]
+    },
+    "zs_shandian": {
+      "path": "spine/goldOfOlympus/game/mobile/zs_shandian/zs_shandian.json",
+      "animations": [
+        "1_hong",
+        "2_zi",
+        "3_lan",
+        "4_lv"
+      ],
+      "skins": [
+        "default"
+      ]
+    },
+    "zs_total": {
+      "path": "spine/goldOfOlympus/game/mobile/zs_total/zs_total.json",
+      "animations": [
+        "total_changjing_hou",
+        "total_changjing_qian",
+        "xyx_changjing_shandian",
+        "xyx_changjing_yun"
+      ],
+      "skins": [
+        "default"
+      ]
+    },
+    "zs_win": {
+      "path": "spine/goldOfOlympus/game/mobile/zs_win/zs_win.json",
+      "animations": [
+        "dingping1",
+        "dingping2",
+        "dingping3",
+        "dingping4",
+        "in",
+        "in1",
+        "in2",
+        "in3",
+        "in4",
+        "loop",
+        "loop1",
+        "loop2",
+        "loop3",
+        "loop4",
+        "out",
+        "out1",
+        "out2",
+        "out3",
+        "out4"
+      ],
+      "skins": [
+        "default"
+      ]
+    },
+    "zs_xiaochu": {
+      "path": "spine/goldOfOlympus/game/mobile/zs_xiaochu/zs_xiaochu.json",
+      "animations": [
+        "zong"
+      ],
+      "skins": [
+        "default"
+      ]
+    },
+    "zs_zhousi": {
+      "path": "spine/goldOfOlympus/game/mobile/zs_zhousi/zs_zhousi.json",
+      "animations": [
+        "animation",
+        "loop",
+        "show1",
+        "show2",
+        "show3",
+        "show4"
+      ],
+      "skins": [
+        "default",
+        "jin",
+        "qin"
+      ]
+    }
+  },
+  "english_paytable": [
+    {
+      "h2": "GAME INFORMATION"
+    },
+    {
+      "p": "Zeus' power is unmatched. He is the god-king and rules over Olympus, the greatest mountain with opulent temples. The gods live here, surrounded by unimaginable riches. This is not a place for mere mortals. But today is your lucky day. You've been chosen to peak this mountain and be equal to the gods. Take this opportunity and rise to greatness!"
+    },
+    {
+      "h2": "PAYTABLE"
+    },
+    {
+      "payout": [
+        [
+          [
+            "",
+            "assets/goldOfOlympus/images/icon_high4.png",
+            "assets/goldOfOlympus/images/icon_high3.png",
+            "assets/goldOfOlympus/images/icon_high2.png",
+            "assets/goldOfOlympus/images/icon_high1.png"
+          ],
+          [
+            "12-30",
+            50,
+            25,
+            15,
+            12
+          ],
+          [
+            "10-11",
+            25,
+            10,
+            5,
+            2
+          ],
+          [
+            "8-9",
+            10,
+            2.5,
+            2,
+            1.5
+          ]
+        ],
+        [
+          [
+            "",
+            "assets/goldOfOlympus/images/icon_a.png",
+            "assets/goldOfOlympus/images/icon_k.png",
+            "assets/goldOfOlympus/images/icon_q.png",
+            "assets/goldOfOlympus/images/icon_j.png",
+            "assets/goldOfOlympus/images/icon_10.png"
+          ],
+          [
+            "12-30",
+            10,
+            8,
+            5,
+            4,
+            2
+          ],
+          [
+            "10-11",
+            1.5,
+            1.2,
+            1,
+            0.9,
+            0.7
+          ],
+          [
+            "8-9",
+            1,
+            0.8,
+            0.5,
+            0.4,
+            0.3
+          ]
+        ],
+        [
+          [
+            "",
+            "assets/goldOfOlympus/images/icon_scatter.png"
+          ],
+          [
+            "6",
+            100
+          ],
+          [
+            "5",
+            5
+          ],
+          [
+            "4",
+            3
+          ]
+        ]
+      ]
+    },
+    {
+      "p": "4 or more \"Zeus\" Scatter symbols landing on the reels carry and additional payment."
+    },
+    {
+      "p": "The symbol payouts displayed above reflect the currently selected bet level. The theoretical payout for this game is 96.02%. The RTP was calculated by simulating 10,000,000,000 rounds."
+    },
+    {
+      "p": "The maximum win amount is capped at 5000x bet. When the total win of a round reaches this limit, the round immedeiately ends, granting winnings up to the capped amount, and all remaining features are forfeited."
+    },
+    {
+      "h2": "HOW TO WIN"
+    },
+    {
+      "p": "Symbols pay regardless of their position on the reels. The number of identical symbols appearing on the screen determines the value of the win. After a win is registered, all elements participating in the winning combinations except Scatter symbols are removed, and new symbols fall from the top."
+    },
+    {
+      "img": {
+        "src": "assets/goldOfOlympus/images/icon_wrong.png",
+        "width": 220
+      }
+    },
+    {
+      "h2": "MULTIPLIER"
+    },
+    {
+      "img": {
+        "src": "assets/goldOfOlympus/images/icon_multiple.png",
+        "width": 400
+      }
+    },
+    {
+      "p": "“Multiplier” symbol reveals a random multiplier. Multiplier values can be: x2, x3, x4, x5, x6, x8, x10, x12, x15, x20, x25, x50, x100, x250, x500. When the tumbling sequence ends, “Multiplier” symbol multiplies the Total win of this sequence. The multipliers from different \"Multiplier\" symbols are added together. "
+    },
+    {
+      "h2": "ZEUS' POWER"
+    },
+    {
+      "img": {
+        "src": "assets/goldOfOlympus/images/icon_scatter.png",
+        "width": 200
+      }
+    },
+    {
+      "p": "4 or more “Zeus” Scatter symbols trigger the Zeus' Power Bonus Game with 15 Free Spins. "
+    },
+    {
+      "p": "3 or more “Zeus” Scatter symbols triggering during the Bonus Game will award 5 additional Free Spins."
+    },
+    {
+      "p": "During the Bonus Game, all \"Multiplier\" symbols landing on the reels on a winning spin will increase the Total Multiplier. When \"Multiplier\" symbols land on the reels, they multiply the win together with the Total Multiplier. The Total Multiplier is applied to wins only during the Bonus Game and is reset after it concludes."
+    },
+    {
+      "h2": "BUY BONUS"
+    },
+    {
+      "p": "By pressing \"BUY BONUS\" button, players can purchase Bonus games and activate Special Spins. During Special Spins, players are guaranteed to get certain features. Once activated Special Spins remain active until players disable them."
+    },
+    {
+      "p": "The list of Bonus Games and Special Features players can purchase:"
+    },
+    {
+      "p": "Bonus Boost Special Spins increase the chances of winning bonus games by 2 times when active. The RTP of activated Special Spins is 96.08%."
+    },
+    {
+      "p": "Zeus' Power Buy Bonus immediately triggers Zeus' Power Bonus Game. The RTP when buying the Bonus game is 96.03%."
+    }
+  ],
+  "audio": [
+    "resources/goldOfOlympus/main/sounds/bigwin_end.mp3",
+    "resources/goldOfOlympus/main/sounds/music_bigwin.mp3",
+    "resources/goldOfOlympus/main/sounds/music_bigwin2.mp3",
+    "resources/goldOfOlympus/main/sounds/rune_lit.mp3",
+    "resources/goldOfOlympus/sounds/Bet Buttons.mp3",
+    "resources/goldOfOlympus/sounds/click_arrow.mp3",
+    "resources/goldOfOlympus/sounds/click_spin.mp3",
+    "resources/goldOfOlympus/sounds/General button click.mp3",
+    "resources/goldOfOlympus/sounds/introduction_environment.mp3",
+    "resources/goldOfOlympus/sounds/Maintheme.mp3",
+    "resources/goldOfOlympus/sounds/multiple_change.mp3",
+    "resources/goldOfOlympus/sounds/multiple_fly.mp3",
+    "resources/goldOfOlympus/sounds/multiple_win.mp3",
+    "resources/goldOfOlympus/sounds/music_bonus.mp3",
+    "resources/goldOfOlympus/sounds/number_scroll.mp3",
+    "resources/goldOfOlympus/sounds/poseidon_weapon.mp3",
+    "resources/goldOfOlympus/sounds/reel_fall_all.mp3",
+    "resources/goldOfOlympus/sounds/reel_fall_single.mp3",
+    "resources/goldOfOlympus/sounds/Select bonus to buy.mp3",
+    "resources/goldOfOlympus/sounds/startpage_ambient.mp3",
+    "resources/goldOfOlympus/sounds/startpage_enter.mp3",
+    "resources/goldOfOlympus/sounds/startpage_transitions.mp3",
+    "resources/goldOfOlympus/sounds/symbol_appear_multiple_1.mp3",
+    "resources/goldOfOlympus/sounds/symbol_appear_multiple_2.mp3",
+    "resources/goldOfOlympus/sounds/symbol_appear_multiple_3.mp3",
+    "resources/goldOfOlympus/sounds/symbol_appear_multiple_4.mp3",
+    "resources/goldOfOlympus/sounds/symbol_appear_multiple_5.mp3",
+    "resources/goldOfOlympus/sounds/symbol_appear_scatter.mp3",
+    "resources/goldOfOlympus/sounds/symbol_eliminate_1.mp3",
+    "resources/goldOfOlympus/sounds/symbol_eliminate_2.mp3",
+    "resources/goldOfOlympus/sounds/symbol_eliminate_3.mp3",
+    "resources/goldOfOlympus/sounds/symbol_eliminate_4.mp3",
+    "resources/goldOfOlympus/sounds/symbol_eliminate_5.mp3",
+    "resources/goldOfOlympus/sounds/symbol_winning_scatter_base.mp3",
+    "resources/goldOfOlympus/sounds/symbol_winning_scatter_bonus.mp3",
+    "resources/goldOfOlympus/sounds/symbols_win_1.mp3",
+    "resources/goldOfOlympus/sounds/symbols_win_2.mp3",
+    "resources/goldOfOlympus/sounds/symbols_win_3.mp3",
+    "resources/goldOfOlympus/sounds/Totalwin_counter_end.mp3",
+    "resources/goldOfOlympus/sounds/Totalwin_counter_loop.mp3",
+    "resources/goldOfOlympus/sounds/totalwin_enter.mp3",
+    "resources/goldOfOlympus/sounds/totalwin_environment.mp3",
+    "resources/goldOfOlympus/sounds/Turbo off button.mp3",
+    "resources/goldOfOlympus/sounds/Turbo on button.mp3",
+    "resources/goldOfOlympus/sounds/win_change_0.mp3",
+    "resources/goldOfOlympus/sounds/win_change_1.mp3",
+    "resources/goldOfOlympus/sounds/win_change_2.mp3",
+    "resources/goldOfOlympus/sounds/Zeus_Laugh.mp3"
+  ],
+  "unknown": [
+    "Original probability weights and server RNG",
+    "Payout handling for Scatter count above six not separately specified",
+    "Original server end-of-cascade multiplier persistence algorithm"
+  ]
+}

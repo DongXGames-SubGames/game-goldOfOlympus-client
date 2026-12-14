@@ -1,0 +1,329 @@
+{
+  "beforeAuto": {
+    "balance": "10,085.60",
+    "board": {
+      "bottom": 641.9140625,
+      "height": 295.8333435058594,
+      "left": 0,
+      "right": 450,
+      "top": 346.0807189941406,
+      "width": 450,
+      "x": 0,
+      "y": 346.0807189941406
+    },
+    "bundle": [
+      "http://localhost:4186/assets/main-DQgWw2B1.js"
+    ]
+  },
+  "duringAuto": {
+    "auto": "免费旋转6",
+    "balance": "10,298.00",
+    "bet": "投注3.00",
+    "board": {
+      "bottom": 641.9140625,
+      "height": 295.8333435058594,
+      "left": 0,
+      "right": 450,
+      "top": 346.0807189941406,
+      "width": 450,
+      "x": 0,
+      "y": 346.0807189941406
+    },
+    "free": "true"
+  },
+  "afterTenAuto": {
+    "balance": "10,406.60",
+    "bet": "投注3.00",
+    "board": {
+      "bottom": 641.9140625,
+      "height": 295.8333435058594,
+      "left": 0,
+      "right": 450,
+      "top": 346.0807189941406,
+      "width": 450,
+      "x": 0,
+      "y": 346.0807189941406
+    },
+    "gate": "summary"
+  },
+  "history": {
+    "ids": [
+      "goo-1793083557032-1",
+      "goo-1793083541741-1",
+      "goo-1793083525559-1",
+      "goo-1793083512287-1",
+      "goo-1793083498447-1",
+      "goo-1793083483331-1",
+      "goo-1793083469424-1",
+      "goo-1793083454740-1",
+      "goo-1793083440212-1",
+      "goo-1793083425161-1",
+      "goo-1793071044522-560071328",
+      "goo-1793071043448-3590822019",
+      "goo-1793071042741-1663670831",
+      "goo-1793071042070-1388537920",
+      "goo-1793071041390-4191380288",
+      "goo-1793071040255-1908559154",
+      "goo-1793071039271-426868",
+      "goo-1793071038287-3316379198",
+      "goo-1793071037116-3328273095",
+      "goo-1793071035118-2474231467"
+    ],
+    "rows": 20,
+    "stats": "记录 20投注 72.00赢额 370.20"
+  },
+  "replay": {
+    "first": {
+      "images": [
+        "./game/sprites/goldOfOlympus/main/images/bet_bg_1.png",
+        "./game/sprites/goldOfOlympus/main/images/icon_high4.png",
+        "./game/sprites/goldOfOlympus/main/images/icon_q.png",
+        "./game/sprites/goldOfOlympus/main/images/icon_10.png",
+        "./game/sprites/goldOfOlympus/main/images/icon_j.png",
+        "./game/sprites/goldOfOlympus/main/images/bet_bg_1.png",
+        "./game/sprites/goldOfOlympus/main/images/icon_high1.png",
+        "./game/sprites/goldOfOlympus/main/images/icon_j.png",
+        "./game/sprites/goldOfOlympus/main/images/icon_high1.png",
+        "./game/sprites/goldOfOlympus/main/images/icon_high4.png",
+        "./game/sprites/goldOfOlympus/main/images/icon_10.png",
+        "./game/sprites/goldOfOlympus/main/images/icon_10.png",
+        "./game/sprites/goldOfOlympus/main/images/icon_q.png",
+        "./game/sprites/goldOfOlympus/main/images/icon_q.png",
+        "./game/sprites/goldOfOlympus/main/images/icon_high1.png",
+        "./game/sprites/goldOfOlympus/main/images/icon_10.png",
+        "./game/sprites/goldOfOlympus/main/images/icon_high4.png",
+        "./game/sprites/goldOfOlympus/main/images/icon_q.png",
+        "./game/sprites/goldOfOlympus/main/images/icon_high2.png",
+        "./game/sprites/goldOfOlympus/main/images/icon_high1.png",
+        "./game/sprites/goldOfOlympus/main/images/icon_scatter.png",
+        "./game/sprites/goldOfOlympus/main/images/icon_a.png",
+        "./game/sprites/goldOfOlympus/main/images/icon_q.png",
+        "./game/sprites/goldOfOlympus/main/images/icon_high4.png",
+        "./game/sprites/goldOfOlympus/main/images/icon_high4.png",
+        "./game/sprites/goldOfOlympus/main/images/icon_10.png",
+        "./game/sprites/goldOfOlympus/main/images/icon_q.png",
+        "./game/sprites/goldOfOlympus/main/images/icon_q.png",
+        "./game/sprites/goldOfOlympus/main/images/icon_k.png",
+        "./game/sprites/goldOfOlympus/main/images/icon_q.png"
+      ],
+      "text": "‹免费旋转 6 / 21连消 1 / 3›",
+      "winning": 8
+    },
+    "second": {
+      "images": [
+        "./game/sprites/goldOfOlympus/main/images/icon_10.png",
+        "./game/sprites/goldOfOlympus/main/images/bet_bg_1.png",
+        "./game/sprites/goldOfOlympus/main/images/icon_high4.png",
+        "./game/sprites/goldOfOlympus/main/images/icon_10.png",
+        "./game/sprites/goldOfOlympus/main/images/icon_j.png",
+        "./game/sprites/goldOfOlympus/main/images/bet_bg_1.png",
+        "./game/sprites/goldOfOlympus/main/images/icon_high1.png",
+        "./game/sprites/goldOfOlympus/main/images/icon_j.png",
+        "./game/sprites/goldOfOlympus/main/images/icon_high1.png",
+        "./game/sprites/goldOfOlympus/main/images/icon_high4.png",
+        "./game/sprites/goldOfOlympus/main/images/icon_j.png",
+        "./game/sprites/goldOfOlympus/main/images/icon_high1.png",
+        "./game/sprites/goldOfOlympus/main/images/icon_10.png",
+        "./game/sprites/goldOfOlympus/main/images/icon_10.png",
+        "./game/sprites/goldOfOlympus/main/images/icon_high1.png",
+        "./game/sprites/goldOfOlympus/main/images/icon_10.png",
+        "./game/sprites/goldOfOlympus/main/images/icon_10.png",
+        "./game/sprites/goldOfOlympus/main/images/icon_high4.png",
+        "./game/sprites/goldOfOlympus/main/images/icon_high2.png",
+        "./game/sprites/goldOfOlympus/main/images/icon_high1.png",
+        "./game/sprites/goldOfOlympus/main/images/icon_10.png",
+        "./game/sprites/goldOfOlympus/main/images/icon_scatter.png",
+        "./game/sprites/goldOfOlympus/main/images/icon_a.png",
+        "./game/sprites/goldOfOlympus/main/images/icon_high4.png",
+        "./game/sprites/goldOfOlympus/main/images/icon_high4.png",
+        "./game/sprites/goldOfOlympus/main/images/icon_q.png",
+        "./game/sprites/goldOfOlympus/main/images/icon_high2.png",
+        "./game/sprites/goldOfOlympus/main/images/icon_q.png",
+        "./game/sprites/goldOfOlympus/main/images/icon_10.png",
+        "./game/sprites/goldOfOlympus/main/images/icon_k.png"
+      ],
+      "text": "‹免费旋转 6 / 21连消 2 / 3›",
+      "winning": 8
+    }
+  },
+  "rules": {
+    "headings": [
+      "游戏介绍",
+      "赔付表",
+      "中奖方式",
+      "倍率球",
+      "宙斯之力",
+      "购买奖励"
+    ],
+    "missingImages": 0,
+    "tables": 3,
+    "text": "游戏介绍宙斯统治着奥林匹斯山。在神殿中转动符号，通过连续消除、倍率球与免费游戏赢取试玩币。赔付表12-30150.0075.0045.0036.0010-1175.0030.0015.006.008-930.007.506.004.5012-3030.0024.0015.0012.006.0010-114.503.603.002.702.108-93.002.401.501.200.906300.00515.0049.004个或更多宙斯 Scatter 符号额外派彩。赔付金额随当前基础投注变化。本地试玩采用独立演示概率，不代表原厂理论回报率。单回合最高赢额为基础投注的5000倍；达到上限后立即结算并取消余下功能。中奖方式相同符号在棋盘任意位置累计8个或更多即可中奖。除 Scatter 外，中奖符号消除，新符号从上方补入。倍率球倍率球可显示2、3、4、5、6、8、10、12、15、20、25、50、100、250或500倍。连消结束后，将本次新球倍率相加，再乘普通符号的连消赢额；Scatter 派彩单独计算。宙斯之力4个或更多 Scatter 触发15次免费旋转。免费游戏中出现3个或更多 Scatter，追加5次免费旋转。免费游戏中奖局的新倍率球会加入累计倍率。当局有新倍率球时，将合并后的累计倍率用于该局普通连消赢额；没有新球时保留累计倍率但不乘当局赢额。免费游戏结束后累计倍率重置。购买奖励点击“购买奖励”可激活 BONUS RUSH 或购买一次宙斯之力免费游戏。BONUS RUSH 持续开启，直到主动停用；免费游戏期间暂停，结束后恢复。可购买或激活的功能：BONUS RUSH 按基础投注的1.2倍收费；原版说明称触发免费游戏的机会提高至2倍。此试玩使用本地演示模型。宙斯之力按基础投注的100倍收费，立即触发免费游戏。购买需再次确认，取消确认返回购买卡片。规则和赔付表依据原游戏资料；本地随机模型仅供试玩。"
+  },
+  "finalVersion": {
+    "height": 749,
+    "scripts": [
+      "http://localhost:4186/assets/main-BBLVZr-c.js"
+    ],
+    "stage": {
+      "bottom": 748.9957885742188,
+      "height": 748.9957885742188,
+      "left": 7.5,
+      "right": 311.5,
+      "top": 0,
+      "width": 304,
+      "x": 7.5,
+      "y": 0
+    },
+    "width": 319
+  },
+  "finalFree": {
+    "bet": "投注3.00",
+    "board": {
+      "bottom": 641.9140625,
+      "height": 295.8333435058594,
+      "left": 0,
+      "right": 450,
+      "top": 346.0807189941406,
+      "width": 450,
+      "x": 0,
+      "y": 346.0807189941406
+    },
+    "bundle": [
+      "http://localhost:4186/assets/main-BBLVZr-c.js"
+    ],
+    "free": "true",
+    "spinText": "免费旋转0",
+    "stopImages": 0
+  },
+  "finalBundle": [
+    "http://localhost:4186/assets/main-DoFzpELf.js"
+  ],
+  "addFree": {
+    "add": "+5免费旋转",
+    "counter": "19",
+    "free": "true"
+  },
+  "finalSettled": {
+    "balance": "10,604.90",
+    "bundle": [
+      "http://localhost:4186/assets/main-DoFzpELf.js"
+    ],
+    "gate": "summary",
+    "spin": "免费旋转0"
+  },
+  "errors": [],
+  "super": {
+    "amount": "",
+    "coinCanvas": 1,
+    "final": "true",
+    "gems": 8,
+    "tier": "2"
+  },
+  "tiers": [
+    {
+      "coins": 1,
+      "gems": 8,
+      "language": "zh",
+      "tier": "1"
+    },
+    {
+      "coins": 1,
+      "gems": 8,
+      "language": "id",
+      "tier": "3"
+    },
+    {
+      "coins": 1,
+      "gems": 8,
+      "language": "my",
+      "tier": "4"
+    }
+  ],
+  "shortScreen": {
+    "dialog": {
+      "bottom": 344.8479309082031,
+      "height": 224.05496215820312,
+      "left": 18.356481552124023,
+      "right": 286.6435298919678,
+      "top": 120.79296875,
+      "width": 268.28704833984375,
+      "x": 18.356481552124023,
+      "y": 120.79296875
+    },
+    "height": 568,
+    "scrollHeight": 670,
+    "stage": {
+      "bottom": 567.6409301757812,
+      "height": 669.6409301757812,
+      "left": 0,
+      "right": 305,
+      "top": -102,
+      "width": 305,
+      "x": 0,
+      "y": -102
+    },
+    "width": 305
+  },
+  "quick": {
+    "before": "10,604.90",
+    "after": "10,601.30",
+    "final": {
+      "board": {
+        "bottom": 641.9140625,
+        "height": 295.8333435058594,
+        "left": 0,
+        "right": 450,
+        "top": 346.0807189941406,
+        "width": 450,
+        "x": 0,
+        "y": 346.0807189941406
+      },
+      "phase": "idle",
+      "tiles": 30
+    }
+  },
+  "finalMultiplier": {
+    "flights": [
+      {
+        "bottom": 538.813232421875,
+        "height": 0,
+        "left": 319.98553466796875,
+        "right": 319.98553466796875,
+        "top": 538.813232421875,
+        "width": 0,
+        "x": 319.98553466796875,
+        "y": 538.813232421875
+      }
+    ],
+    "heading": "2.10",
+    "phase": "multiplier"
+  },
+  "finalDelivery": {
+    "balance": "10,618.11",
+    "board": {
+      "bottom": 641.9140625,
+      "height": 295.8333435058594,
+      "left": 0,
+      "right": 450,
+      "top": 346.0807189941406,
+      "width": 450,
+      "x": 0,
+      "y": 346.0807189941406
+    },
+    "bundle": [
+      "http://localhost:4186/assets/main-CbEvja4D.js"
+    ],
+    "header": "连消赢额10.50",
+    "phase": "idle",
+    "tiles": 30,
+    "stableBalance": "10,618.40",
+    "errors": []
+  },
+  "evidence_version_notes": {
+    "final_delivery_bundle": "main-CbEvja4D.js",
+    "ten_autoplay_rounds": "main-DQgWw2B1.js",
+    "startup_319": "main-BBLVZr-c.js; later changes only affect game symbol rendering and heading",
+    "repeat_id_regression": "main-TKka_qTO.js; heading subsequently corrected in final bundle",
+    "final_heading_and_full_board": "main-CbEvja4D.js"
+  }
+}

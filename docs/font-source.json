@@ -1,0 +1,7 @@
+{
+  "font": "Noto Sans Myanmar",
+  "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/notosansmyanmar/NotoSansMyanmar%5Bwdth,wght%5D.ttf",
+  "sha256": "7abbbfbe2514105d7ce94937aee3feb2ba89b73a256c8b77b5866bd9b83e32ec",
+  "license": "SIL Open Font License 1.1; public/fonts/OFL-NotoSansMyanmar.txt",
+  "purpose": "Myanmar combining characters and shaping"
+}

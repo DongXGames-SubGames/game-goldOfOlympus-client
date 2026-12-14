@@ -1,0 +1,27 @@
+
+jieshao.png
+size: 1024,1024
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+guang
+  rotate: true
+  xy: 2, 3
+  size: 287, 291
+  orig: 319, 321
+  offset: 16, 16
+  index: -1
+yun1
+  rotate: false
+  xy: 2, 292
+  size: 853, 397
+  orig: 853, 397
+  offset: 0, 0
+  index: -1
+yunc
+  rotate: false
+  xy: 295, 20
+  size: 300, 271
+  orig: 300, 271
+  offset: 0, 0
+  index: -1

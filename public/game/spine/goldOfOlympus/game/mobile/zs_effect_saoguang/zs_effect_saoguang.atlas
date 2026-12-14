@@ -1,0 +1,118 @@
+
+zs_effect_saoguang.png
+size: 1024,512
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+beijingguangv01
+  rotate: true
+  xy: 694, 91
+  size: 179, 90
+  orig: 179, 91
+  offset: 0, 0
+  index: -1
+zhuandongguang/zhuandongguang_0
+  rotate: false
+  xy: 926, 192
+  size: 65, 8
+  orig: 76, 294
+  offset: 7, 5
+  index: -1
+zhuandongguang/zhuandongguang_10
+  rotate: false
+  xy: 422, 9
+  size: 68, 261
+  orig: 76, 294
+  offset: 5, 5
+  index: -1
+zhuandongguang/zhuandongguang_12
+  rotate: false
+  xy: 352, 3
+  size: 68, 267
+  orig: 76, 294
+  offset: 5, 5
+  index: -1
+zhuandongguang/zhuandongguang_14
+  rotate: false
+  xy: 2, 2
+  size: 68, 268
+  orig: 76, 294
+  offset: 5, 5
+  index: -1
+zhuandongguang/zhuandongguang_16
+  rotate: false
+  xy: 72, 2
+  size: 68, 268
+  orig: 76, 294
+  offset: 5, 5
+  index: -1
+zhuandongguang/zhuandongguang_18
+  rotate: false
+  xy: 142, 2
+  size: 68, 268
+  orig: 76, 294
+  offset: 5, 5
+  index: -1
+zhuandongguang/zhuandongguang_2
+  rotate: true
+  xy: 926, 202
+  size: 68, 66
+  orig: 76, 294
+  offset: 5, 5
+  index: -1
+zhuandongguang/zhuandongguang_20
+  rotate: false
+  xy: 212, 2
+  size: 68, 268
+  orig: 76, 294
+  offset: 5, 5
+  index: -1
+zhuandongguang/zhuandongguang_22
+  rotate: false
+  xy: 282, 2
+  size: 68, 268
+  orig: 76, 294
+  offset: 5, 5
+  index: -1
+zhuandongguang/zhuandongguang_24
+  rotate: false
+  xy: 492, 3
+  size: 66, 267
+  orig: 76, 294
+  offset: 6, 5
+  index: -1
+zhuandongguang/zhuandongguang_26
+  rotate: false
+  xy: 560, 5
+  size: 66, 265
+  orig: 76, 294
+  offset: 6, 5
+  index: -1
+zhuandongguang/zhuandongguang_28
+  rotate: false
+  xy: 628, 16
+  size: 64, 254
+  orig: 76, 294
+  offset: 7, 6
+  index: -1
+zhuandongguang/zhuandongguang_4
+  rotate: true
+  xy: 856, 18
+  size: 68, 125
+  orig: 76, 294
+  offset: 5, 5
+  index: -1
+zhuandongguang/zhuandongguang_6
+  rotate: false
+  xy: 856, 88
+  size: 68, 182
+  orig: 76, 294
+  offset: 5, 5
+  index: -1
+zhuandongguang/zhuandongguang_8
+  rotate: false
+  xy: 786, 40
+  size: 68, 230
+  orig: 76, 294
+  offset: 5, 5
+  index: -1

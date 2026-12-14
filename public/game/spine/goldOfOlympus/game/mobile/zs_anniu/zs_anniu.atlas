@@ -1,0 +1,216 @@
+
+zs_anniu.png
+size: 1024,256
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+Spin_00
+  rotate: false
+  xy: 242, 51
+  size: 86, 86
+  orig: 113, 113
+  offset: 13, 14
+  index: -1
+sandian_00
+  rotate: false
+  xy: 968, 12
+  size: 32, 25
+  orig: 67, 67
+  offset: 15, 0
+  index: -1
+sandian_01
+  rotate: false
+  xy: 280, 22
+  size: 32, 27
+  orig: 67, 67
+  offset: 13, 0
+  index: -1
+sandian_02
+  rotate: false
+  xy: 968, 39
+  size: 34, 29
+  orig: 67, 67
+  offset: 20, 0
+  index: -1
+sandian_03
+  rotate: false
+  xy: 875, 27
+  size: 48, 41
+  orig: 67, 67
+  offset: 17, 0
+  index: -1
+sandian_04
+  rotate: true
+  xy: 663, 16
+  size: 52, 67
+  orig: 67, 67
+  offset: 14, 0
+  index: -1
+sandian_05
+  rotate: false
+  xy: 139, 23
+  size: 24, 11
+  orig: 67, 67
+  offset: 18, 56
+  index: -1
+sandian_06
+  rotate: true
+  xy: 396, 7
+  size: 61, 67
+  orig: 67, 67
+  offset: 6, 0
+  index: -1
+sandian_07
+  rotate: false
+  xy: 537, 70
+  size: 66, 67
+  orig: 67, 67
+  offset: 1, 0
+  index: -1
+sandian_08
+  rotate: false
+  xy: 330, 70
+  size: 67, 67
+  orig: 67, 67
+  offset: 0, 0
+  index: -1
+sandian_09
+  rotate: false
+  xy: 465, 7
+  size: 67, 61
+  orig: 67, 67
+  offset: 0, 0
+  index: -1
+sandian_10
+  rotate: true
+  xy: 605, 70
+  size: 67, 66
+  orig: 67, 67
+  offset: 0, 0
+  index: -1
+sandian_11
+  rotate: false
+  xy: 399, 70
+  size: 67, 67
+  orig: 67, 67
+  offset: 0, 0
+  index: -1
+sandian_12
+  rotate: false
+  xy: 330, 4
+  size: 64, 64
+  orig: 67, 67
+  offset: 3, 0
+  index: -1
+sandian_13
+  rotate: true
+  xy: 944, 70
+  size: 67, 64
+  orig: 67, 67
+  offset: 0, 0
+  index: -1
+sandian_14
+  rotate: false
+  xy: 242, 22
+  size: 36, 27
+  orig: 67, 67
+  offset: 0, 37
+  index: -1
+sandian_15
+  rotate: true
+  xy: 1010, 127
+  size: 10, 3
+  orig: 67, 67
+  offset: 25, 61
+  index: -1
+sandian_16
+  rotate: true
+  xy: 1015, 127
+  size: 10, 2
+  orig: 67, 67
+  offset: 24, 65
+  index: -1
+sandianbao_00
+  rotate: false
+  xy: 599, 8
+  size: 62, 60
+  orig: 67, 67
+  offset: 0, 4
+  index: -1
+sandianbao_01
+  rotate: false
+  xy: 673, 70
+  size: 66, 67
+  orig: 67, 67
+  offset: 0, 0
+  index: -1
+sandianbao_02
+  rotate: false
+  xy: 468, 70
+  size: 67, 67
+  orig: 67, 67
+  offset: 0, 0
+  index: -1
+sandianbao_03
+  rotate: false
+  xy: 741, 70
+  size: 66, 67
+  orig: 67, 67
+  offset: 0, 0
+  index: -1
+sandianbao_04
+  rotate: false
+  xy: 809, 71
+  size: 66, 66
+  orig: 67, 67
+  offset: 0, 1
+  index: -1
+sandianbao_05
+  rotate: false
+  xy: 877, 70
+  size: 65, 67
+  orig: 67, 67
+  offset: 2, 0
+  index: -1
+sandianbao_06
+  rotate: false
+  xy: 809, 3
+  size: 64, 66
+  orig: 67, 67
+  offset: 2, 1
+  index: -1
+sandianbao_07
+  rotate: false
+  xy: 732, 6
+  size: 52, 62
+  orig: 67, 67
+  offset: 8, 3
+  index: -1
+tianshishengguang/anniuguangganwenli
+  rotate: false
+  xy: 139, 36
+  size: 101, 101
+  orig: 146, 146
+  offset: 22, 23
+  index: -1
+tianshishengguang/glow_h
+  rotate: false
+  xy: 2, 2
+  size: 135, 135
+  orig: 135, 135
+  offset: 0, 0
+  index: -1
+tianshishengguang/tianshi_guangganlizi
+  rotate: false
+  xy: 534, 5
+  size: 63, 63
+  orig: 135, 135
+  offset: 37, 38
+  index: -1
+tianshishengguang/yezi
+  rotate: false
+  xy: 925, 27
+  size: 41, 41
+  orig: 128, 87
+  offset: 44, 24
+  index: -1

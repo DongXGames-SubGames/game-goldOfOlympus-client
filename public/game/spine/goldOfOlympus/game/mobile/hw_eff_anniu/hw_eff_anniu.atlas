@@ -1,0 +1,55 @@
+
+hw_eff_anniu.png
+size: 512,256
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+Spin_00
+  rotate: true
+  xy: 287, 64
+  size: 106, 104
+  orig: 115, 113
+  offset: 4, 5
+  index: -1
+tianshishengguang/anniuguangganwenli
+  rotate: false
+  xy: 2, 26
+  size: 146, 144
+  orig: 146, 146
+  offset: 0, 2
+  index: -1
+tianshishengguang/glow_h
+  rotate: false
+  xy: 150, 35
+  size: 135, 135
+  orig: 135, 135
+  offset: 0, 0
+  index: -1
+tianshishengguang/tianshi_guangganlizi
+  rotate: false
+  xy: 393, 2
+  size: 78, 78
+  orig: 135, 135
+  offset: 30, 30
+  index: -1
+tianshishengguang/yezi
+  rotate: true
+  xy: 393, 82
+  size: 88, 87
+  orig: 128, 87
+  offset: 20, 0
+  index: -1
+tianshishengguang/yezi1
+  rotate: true
+  xy: 393, 82
+  size: 88, 87
+  orig: 128, 87
+  offset: 20, 0
+  index: -1
+tianshishengguang/yezi2
+  rotate: true
+  xy: 393, 82
+  size: 88, 87
+  orig: 128, 87
+  offset: 20, 0
+  index: -1

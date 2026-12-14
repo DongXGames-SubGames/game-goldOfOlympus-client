@@ -1,0 +1,11 @@
+import {chromium} from '@playwright/test';
+const b=await chromium.launch({headless:true,executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe',args:['--use-angle=swiftshader','--enable-unsafe-swiftshader']});
+try{
+ const ctx=await b.newContext({viewport:{width:401,height:685}}),p=await ctx.newPage(),errors=[];p.on('pageerror',e=>errors.push(e.message));
+ await p.goto('http://localhost:4186/gold-of-olympus.html?lang=zh&test=scenes&seed=1&speed=2',{waitUntil:'networkidle'});await p.getByTestId('start').click({timeout:60000});await p.locator('.source-continue:not([disabled])').click({timeout:60000});await p.locator('.source-feature.intro').waitFor({state:'detached',timeout:60000});await p.locator('.scenes-dialog .language-option').nth(1).click();
+ await p.waitForFunction(()=>{const images=[...document.querySelectorAll('.spin-control img')];return images.length===4&&images.every(e=>e.complete&&e.naturalWidth>0)},null,{timeout:60000});
+ await ctx.setOffline(true);await p.getByTestId('spin').click();await p.locator('.spin-stop').waitFor();await p.waitForTimeout(300);await p.screenshot({path:'work/spin-image-20261105/after.png'});
+ const stop=await p.locator('.spin-stop').evaluate(e=>({width:e.naturalWidth,visible:getComputedStyle(e).display!=='none'}));if(!stop.width||!stop.visible||await p.locator('.spin-arrows').isVisible())throw Error('Offline stop icon missing');
+ await ctx.setOffline(false);await p.locator('.reel-board[data-phase=idle]').waitFor({timeout:120000});await p.locator('.spin-arrows').waitFor();if(await p.locator('.spin-stop').isVisible())throw Error('Stop icon did not hide');console.log(JSON.stringify({stop,idle:true,errors}));
+ await p.goto('http://localhost:4186/gold-of-olympus.html?lang=zh&test=presentation&scene=none&free=1',{waitUntil:'networkidle'});await p.getByTestId('start').click({timeout:60000});await p.locator('.spin-free-label').waitFor();await p.waitForFunction(()=>{const e=document.querySelector('.spin-free-base');return e?.complete&&e.naturalWidth>0},null,{timeout:60000});if(await p.locator('.spin-stop').isVisible()||await p.locator('.spin-arrows').isVisible())throw Error('Wrong free spin icon');if(errors.length)throw Error(errors.join(','));console.log('Free base image decoded; no normal icons overlap');
+}finally{await b.close()}

@@ -1,0 +1,83 @@
+
+redbaoshi.png
+size: 256,1024
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+caih
+  rotate: false
+  xy: 2, 306
+  size: 154, 137
+  orig: 158, 143
+  offset: 2, 3
+  index: -1
+dyy
+  rotate: false
+  xy: 2, 89
+  size: 98, 86
+  orig: 99, 88
+  offset: 0, 1
+  index: -1
+glow
+  rotate: false
+  xy: 2, 445
+  size: 175, 172
+  orig: 179, 179
+  offset: 4, 0
+  index: -1
+guang
+  rotate: true
+  xy: 2, 619
+  size: 178, 179
+  orig: 192, 193
+  offset: 7, 7
+  index: -1
+qq
+  rotate: false
+  xy: 2, 799
+  size: 183, 184
+  orig: 183, 184
+  offset: 0, 0
+  index: -1
+red
+  rotate: false
+  xy: 102, 91
+  size: 83, 84
+  orig: 83, 84
+  offset: 0, 0
+  index: -1
+suihee
+  rotate: false
+  xy: 132, 178
+  size: 50, 85
+  orig: 50, 85
+  offset: 0, 0
+  index: -1
+suihee2
+  rotate: true
+  xy: 25, 40
+  size: 50, 85
+  orig: 50, 85
+  offset: 0, 0
+  index: -1
+xing
+  rotate: false
+  xy: 2, 177
+  size: 128, 127
+  orig: 162, 162
+  offset: 18, 16
+  index: -1
+you
+  rotate: true
+  xy: 80, 4
+  size: 47, 79
+  orig: 47, 79
+  offset: 0, 0
+  index: -1
+zuo
+  rotate: true
+  xy: 105, 30
+  size: 47, 79
+  orig: 47, 79
+  offset: 0, 0
+  index: -1

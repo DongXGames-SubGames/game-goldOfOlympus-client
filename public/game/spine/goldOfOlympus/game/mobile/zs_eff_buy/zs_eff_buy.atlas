@@ -1,0 +1,118 @@
+
+zs_eff_buy.png
+size: 1024,256
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+glow_00
+  rotate: false
+  xy: 2, 68
+  size: 99, 100
+  orig: 130, 130
+  offset: 15, 13
+  index: -1
+liudong_00
+  rotate: true
+  xy: 669, 63
+  size: 105, 60
+  orig: 130, 78
+  offset: 13, 10
+  index: -1
+liudong_02
+  rotate: true
+  xy: 731, 63
+  size: 105, 60
+  orig: 130, 78
+  offset: 13, 10
+  index: -1
+liudong_04
+  rotate: true
+  xy: 793, 63
+  size: 105, 60
+  orig: 130, 78
+  offset: 13, 10
+  index: -1
+liudong_06
+  rotate: true
+  xy: 855, 63
+  size: 105, 60
+  orig: 130, 78
+  offset: 13, 10
+  index: -1
+liudong_08
+  rotate: true
+  xy: 355, 63
+  size: 105, 61
+  orig: 130, 78
+  offset: 13, 9
+  index: -1
+liudong_10
+  rotate: true
+  xy: 418, 63
+  size: 105, 61
+  orig: 130, 78
+  offset: 13, 9
+  index: -1
+liudong_12
+  rotate: true
+  xy: 103, 62
+  size: 106, 61
+  orig: 130, 78
+  offset: 12, 9
+  index: -1
+liudong_14
+  rotate: true
+  xy: 166, 62
+  size: 106, 61
+  orig: 130, 78
+  offset: 12, 9
+  index: -1
+liudong_16
+  rotate: true
+  xy: 229, 62
+  size: 106, 61
+  orig: 130, 78
+  offset: 12, 9
+  index: -1
+liudong_18
+  rotate: true
+  xy: 292, 62
+  size: 106, 61
+  orig: 130, 78
+  offset: 12, 9
+  index: -1
+liudong_20
+  rotate: true
+  xy: 481, 63
+  size: 105, 61
+  orig: 130, 78
+  offset: 12, 9
+  index: -1
+liudong_22
+  rotate: true
+  xy: 544, 63
+  size: 105, 61
+  orig: 130, 78
+  offset: 12, 9
+  index: -1
+liudong_24
+  rotate: true
+  xy: 917, 63
+  size: 105, 60
+  orig: 130, 78
+  offset: 12, 10
+  index: -1
+liudong_26
+  rotate: true
+  xy: 607, 62
+  size: 106, 60
+  orig: 130, 78
+  offset: 12, 10
+  index: -1
+liudong_28
+  rotate: false
+  xy: 355, 2
+  size: 106, 59
+  orig: 130, 78
+  offset: 12, 10
+  index: -1

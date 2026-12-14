@@ -1,0 +1,110 @@
+{
+  "date": "2026-10-26",
+  "source_version_file": "verification-version-replica-20261026.json",
+  "production_js": [
+    "main-vfSFMh2-.js"
+  ],
+  "local_only": true,
+  "logic_tests": 12,
+  "logic_failures": 0,
+  "assets": 187,
+  "spine_sets": 20,
+  "manual_no_win": {
+    "before": "10000.00",
+    "after": "9998.00"
+  },
+  "ten_autoplay_no_wins": {
+    "before": "9998.00",
+    "after": "9978.00"
+  },
+  "multiplier": {
+    "raw_win": "1.40",
+    "multiplier": 5,
+    "total": "7.00",
+    "balance": "9983.00"
+  },
+  "purchase_refresh_recovery": {
+    "cost": "200.00",
+    "balance_after_debit": "9783.00",
+    "balance_after_reload": "9783.00",
+    "balance_after_resume": "9783.00",
+    "win": "32.40",
+    "final_balance": "9815.40",
+    "history_count": 13,
+    "purchase_entries": 1
+  },
+  "final_full_free_auto_continue": {
+    "before": "9815.40",
+    "cost": "2.00",
+    "win": "282.80",
+    "after": "10096.20",
+    "remaining": 0,
+    "collected": true
+  },
+  "visual_fixtures": {
+    "viewport": [
+      450,
+      988
+    ],
+    "free_intro": 15,
+    "super_win": "58.80",
+    "summary": "105.50",
+    "epic_win": "150.00",
+    "big_tier": 1,
+    "mega_tier": 3,
+    "fixtures_do_not_debit": true
+  },
+  "summary_cue_final_css": {
+    "free_ancestor": true,
+    "opacity": 1,
+    "label": "领取"
+  },
+  "responsive": [
+    [
+      1280,
+      720
+    ],
+    [
+      450,
+      988
+    ],
+    [
+      390,
+      844
+    ],
+    [
+      320,
+      568
+    ]
+  ],
+  "languages_inspected_this_iteration": [
+    "zh",
+    "id",
+    "mm"
+  ],
+  "layout_control_top_before_after_history": [
+    589.429443359375,
+    589.429443359375
+  ],
+  "errors": 0,
+  "retained_warning": "Pixi Spine dependency calls deprecated utils.rgb2hex; build also reports bundle >500kB.",
+  "final_source_and_build_hashes_unchanged": true,
+  "notes": [
+    "Full flow exercised on main-BeS4g_dN.js; final change only narrows scoped summary cue selector. Final bundle main-vfSFMh2-.js rechecked for cue, award fixtures and normal entry.",
+    "One tool wait ended before summary appeared; next actual state confirmed summary 282.80 without product errors.",
+    "No real server/wallet, native phone performance or frame-by-frame/audio-source identity claim."
+  ],
+  "user_localhost_balance_preserved": "10010.80",
+  "final_normal_entry": {
+    "phase": "idle",
+    "overlay": false,
+    "url": "http://localhost:4186/gold-of-olympus.html"
+  },
+  "portable_preview_http": {
+    "entry": 200,
+    "javascript": 200,
+    "image": 200,
+    "bind": "127.0.0.1",
+    "port": 4190
+  }
+}

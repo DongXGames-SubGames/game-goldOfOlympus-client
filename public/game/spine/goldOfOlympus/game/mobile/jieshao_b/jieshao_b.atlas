@@ -1,0 +1,125 @@
+
+jieshao_b.png
+size: 1024,1024
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+an
+  rotate: false
+  xy: 212, 27
+  size: 61, 47
+  orig: 61, 47
+  offset: 0, 0
+  index: -1
+guang
+  rotate: true
+  xy: 408, 4
+  size: 75, 76
+  orig: 75, 76
+  offset: 0, 0
+  index: -1
+qipan
+  rotate: false
+  xy: 2, 311
+  size: 758, 704
+  orig: 758, 704
+  offset: 0, 0
+  index: -1
+y1
+  rotate: false
+  xy: 574, 78
+  size: 158, 90
+  orig: 158, 90
+  offset: 0, 0
+  index: -1
+y2
+  rotate: false
+  xy: 408, 81
+  size: 164, 88
+  orig: 164, 88
+  offset: 0, 0
+  index: -1
+y3
+  rotate: false
+  xy: 735, 28
+  size: 123, 90
+  orig: 123, 90
+  offset: 0, 0
+  index: -1
+y4
+  rotate: false
+  xy: 2, 75
+  size: 201, 94
+  orig: 201, 94
+  offset: 0, 0
+  index: -1
+yun1
+  rotate: false
+  xy: 205, 75
+  size: 201, 94
+  orig: 201, 94
+  offset: 0, 0
+  index: -1
+yun2
+  rotate: false
+  xy: 860, 29
+  size: 123, 90
+  orig: 123, 90
+  offset: 0, 0
+  index: -1
+yuna
+  rotate: false
+  xy: 147, 22
+  size: 63, 51
+  orig: 63, 51
+  offset: 0, 0
+  index: -1
+yunb
+  rotate: false
+  xy: 275, 29
+  size: 40, 44
+  orig: 40, 44
+  offset: 0, 0
+  index: -1
+yunc
+  rotate: false
+  xy: 2, 9
+  size: 71, 64
+  orig: 71, 64
+  offset: 0, 0
+  index: -1
+yune
+  rotate: false
+  xy: 74, 9
+  size: 71, 64
+  orig: 71, 64
+  offset: 0, 0
+  index: -1
+zhu1
+  rotate: false
+  xy: 762, 120
+  size: 244, 446
+  orig: 244, 447
+  offset: 0, 0
+  index: -1
+zhu2
+  rotate: false
+  xy: 762, 568
+  size: 244, 447
+  orig: 244, 447
+  offset: 0, 0
+  index: -1
+zhu3
+  rotate: true
+  xy: 2, 170
+  size: 139, 356
+  orig: 139, 356
+  offset: 0, 0
+  index: -1
+zhu4
+  rotate: true
+  xy: 360, 170
+  size: 139, 356
+  orig: 139, 356
+  offset: 0, 0
+  index: -1

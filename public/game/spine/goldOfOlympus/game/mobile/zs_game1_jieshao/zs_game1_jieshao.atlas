@@ -1,0 +1,202 @@
+
+zs_game1_jieshao.png
+size: 1024,1024
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+an
+  rotate: false
+  xy: 2, 2
+  size: 395, 338
+  orig: 447, 338
+  offset: 0, 0
+  index: -1
+guang
+  rotate: false
+  xy: 613, 5
+  size: 28, 28
+  orig: 28, 28
+  offset: 0, 0
+  index: -1
+in
+  rotate: false
+  xy: 550, 42
+  size: 86, 67
+  orig: 86, 67
+  offset: 0, 0
+  index: -1
+in_00
+  rotate: false
+  xy: 867, 53
+  size: 38, 32
+  orig: 38, 32
+  offset: 0, 0
+  index: -1
+men
+  rotate: false
+  xy: 2, 342
+  size: 970, 644
+  orig: 970, 644
+  offset: 0, 0
+  index: -1
+sandian/sandian_01
+  rotate: false
+  xy: 746, 227
+  size: 38, 54
+  orig: 77, 77
+  offset: 4, 23
+  index: -1
+sandian/sandian_02
+  rotate: false
+  xy: 834, 10
+  size: 31, 40
+  orig: 77, 77
+  offset: 4, 33
+  index: -1
+sandian/sandian_03
+  rotate: false
+  xy: 867, 17
+  size: 27, 33
+  orig: 77, 77
+  offset: 8, 40
+  index: -1
+sandian/sandian_04
+  rotate: false
+  xy: 604, 197
+  size: 67, 75
+  orig: 77, 77
+  offset: 7, 2
+  index: -1
+sandian/sandian_05
+  rotate: false
+  xy: 673, 269
+  size: 70, 71
+  orig: 77, 77
+  offset: 5, 1
+  index: -1
+sandian/sandian_06
+  rotate: false
+  xy: 792, 52
+  size: 60, 41
+  orig: 77, 77
+  offset: 7, 4
+  index: -1
+sandian/sandian_07
+  rotate: false
+  xy: 792, 15
+  size: 40, 35
+  orig: 77, 77
+  offset: 13, 10
+  index: -1
+sandian/sandian_08
+  rotate: false
+  xy: 673, 200
+  size: 71, 67
+  orig: 77, 77
+  offset: 6, 0
+  index: -1
+sandian/sandian_09
+  rotate: false
+  xy: 711, 143
+  size: 51, 55
+  orig: 77, 77
+  offset: 7, 0
+  index: -1
+sandian/sandian_10
+  rotate: false
+  xy: 764, 173
+  size: 38, 52
+  orig: 77, 77
+  offset: 8, 0
+  index: -1
+sandian/sandian_11
+  rotate: false
+  xy: 638, 111
+  size: 71, 72
+  orig: 77, 77
+  offset: 6, 2
+  index: -1
+sandian/sandian_12
+  rotate: false
+  xy: 707, 52
+  size: 77, 57
+  orig: 77, 77
+  offset: 0, 16
+  index: -1
+sandian/sandian_13
+  rotate: false
+  xy: 745, 283
+  size: 43, 57
+  orig: 77, 77
+  offset: 33, 20
+  index: -1
+sandian/sandian_14
+  rotate: false
+  xy: 638, 34
+  size: 67, 75
+  orig: 77, 77
+  offset: 5, 2
+  index: -1
+sandian/sandian_15
+  rotate: false
+  xy: 550, 12
+  size: 61, 28
+  orig: 77, 77
+  offset: 5, 7
+  index: -1
+sandian/sandian_16
+  rotate: false
+  xy: 643, 8
+  size: 25, 24
+  orig: 77, 77
+  offset: 7, 8
+  index: -1
+yun1
+  rotate: false
+  xy: 529, 274
+  size: 118, 66
+  orig: 118, 66
+  offset: 0, 0
+  index: -1
+yun2
+  rotate: false
+  xy: 707, 11
+  size: 82, 39
+  orig: 82, 39
+  offset: 0, 0
+  index: -1
+yun3
+  rotate: false
+  xy: 399, 28
+  size: 149, 77
+  orig: 149, 77
+  offset: 0, 0
+  index: -1
+yuna
+  rotate: false
+  xy: 529, 193
+  size: 73, 80
+  orig: 73, 80
+  offset: 0, 0
+  index: -1
+yunb
+  rotate: false
+  xy: 529, 112
+  size: 73, 80
+  orig: 73, 80
+  offset: 0, 0
+  index: -1
+yunc
+  rotate: false
+  xy: 399, 224
+  size: 128, 116
+  orig: 128, 116
+  offset: 0, 0
+  index: -1
+yune
+  rotate: false
+  xy: 399, 106
+  size: 128, 116
+  orig: 128, 116
+  offset: 0, 0
+  index: -1

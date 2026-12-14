@@ -1,0 +1,10 @@
+node_modules/
+.pnpm-store/
+build/
+.cache/
+work/
+test-results/
+playwright-report/
+*.local
+__pycache__/
+*.py[cod]

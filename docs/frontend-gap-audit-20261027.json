@@ -1,0 +1,1895 @@
+{
+  "meta": {
+    "date": "2026-10-27",
+    "project": "D:\\Game\\Gold Of Olympus",
+    "resource": "D:\\Game\\136_Gold_Of_Olympus_资源包",
+    "video": "D:\\Game\\Gold Of Olympus.mp4",
+    "branch": "main",
+    "head": "无提交，已有本地新增文件",
+    "production_js": "main-7EQvsfE8.js",
+    "audit_items": 25,
+    "core_gaps": 24,
+    "not_restored": 3,
+    "partial": 21,
+    "demo_boundary": 1,
+    "source_modules_referenced": 17,
+    "mobile_spines": 27,
+    "imported_mobile_spines": 20,
+    "not_imported_spines": [
+      "jieshao",
+      "redbaoshi",
+      "smallbaoshi",
+      "zs_baoguang",
+      "zs_eff_sandianzhuanchang",
+      "zs_effect_saoguang",
+      "zs_freespine"
+    ],
+    "imported_but_no_active_call": [
+      "zs_anniu"
+    ],
+    "source_of_completeness_counts": "资源包完整性检查.json",
+    "runtime_unmodified": true
+  },
+  "items": [
+    {
+      "id": "A01",
+      "priority": "P1",
+      "status": "未还原",
+      "title": "自动免费结束的8秒收取续转",
+      "original": "EndView.autoClose在自动模式安排8秒后收取，随后恢复剩余自动次数。",
+      "current": "FeatureOverlay仅免费介绍和大奖有自动退出分支；summary一直等待点击领取。",
+      "impact": "自动转动被总赢页阻断，必须人工操作。",
+      "video_ids": [
+        "T031",
+        "F025"
+      ],
+      "acceptance": "自动触发免费→所有免费结束→不点击，约8秒后收取并继续原自动次数；手动购买的收取策略单独验证。",
+      "source_refs": [
+        {
+          "path": "D:\\Game\\136_Gold_Of_Olympus_资源包\\code\\modules\\97631_EndView.js",
+          "label": "code/modules/97631_EndView.js",
+          "line": 92,
+          "needle": "autoClose()",
+          "excerpt": "    autoClose() {",
+          "sha256": "ef981bdd4e12181d38b4172ee43b4596718d45cc9b6e933d5d8ffcb1af8f49b2"
+        },
+        {
+          "path": "D:\\Game\\136_Gold_Of_Olympus_资源包\\code\\modules\\23898_GameControl.js",
+          "label": "code/modules/23898_GameControl.js",
+          "line": 352,
+          "needle": "resumeAutoSpin()",
+          "excerpt": "    resumeAutoSpin() {",
+          "sha256": "7ae6216778e5031b70d83472a6800326aa70b6ed01a8996cf6a33e8c9029f28c"
+        }
+      ],
+      "local_refs": [
+        {
+          "path": "D:\\Game\\Gold Of Olympus\\src\\shared\\FeatureOverlay.vue",
+          "label": "src/shared/FeatureOverlay.vue",
+          "line": 60,
+          "needle": "props.kind==='bigwin'&&!props.hold",
+          "excerpt": "    if(props.kind==='bigwin'&&!props.hold&&finished.value&&time-finishAt>=1&&!closing.value){closing.value=true;closeAt=time;spines[0]?.state.setAnimation(0,`out${tier.value}`,false);}",
+          "sha256": "35316c73ee92a4e8ae838af16e3be137ec8a3d9b31634249b7dc7d90c0edb817"
+        },
+        {
+          "path": "D:\\Game\\Gold Of Olympus\\src\\game\\Game.vue",
+          "label": "src/game/Game.vue",
+          "line": 218,
+          "needle": "await waitGate('summary'",
+          "excerpt": "ns.some(spin=>spin.free)){audio.play('totalwin_enter');await waitGate('summary',round.totalWin);}",
+          "sha256": "e38baa6c22b2281ddb75f60c7651a1b0ed67b423f8ae91feed25e1086a891e9d"
+        }
+      ],
+      "video": [
+        {
+          "id": "T031",
+          "start": 376,
+          "end": 384,
+          "time": "06:16–06:24",
+          "title": "总赢456点05与自动续转"
+        },
+        {
+          "id": "F025",
+          "start": 376,
+          "end": 388,
+          "time": "06:16–06:28",
+          "title": "免费收取后自动继续"
+        }
+      ],
+      "evidence_level": "源码/实现静态对照；视频对应片段复核"
+    },
+    {
+      "id": "A02",
+      "priority": "P1",
+      "status": "部分还原",
+      "title": "自动次数及默认值",
+      "original": "配置为10/25/50/75/100/500/1000，默认索引0即10；录屏中可见七个选项。",
+      "current": "只有10/25/50/100/500，初始选中25，缺75及1000。",
+      "impact": "直接可见的选项缺失和初值差异。",
+      "video_ids": [
+        "T021",
+        "T023"
+      ],
+      "acceptance": "显示七档、默认10，实际次数递减与停止一致。",
+      "source_refs": [
+        {
+          "path": "D:\\Game\\136_Gold_Of_Olympus_资源包\\code\\modules\\44125_ChessValue_changeViewFirstClose.js",
+          "label": "code/modules/44125_ChessValue_changeViewFirstClose.js",
+          "line": 166,
+          "needle": "roundsValue: [10, 25, 50, 75",
+          "excerpt": "        roundsValue: [10, 25, 50, 75, 100, 500, 1e3],",
+          "sha256": "dd5cc6f5b762df8ce55dde58958b58a33fd4a0e16ce3703ff14e4e0e13c2ca38"
+        }
+      ],
+      "local_refs": [
+        {
+          "path": "D:\\Game\\Gold Of Olympus\\src\\game\\Game.vue",
+          "label": "src/game/Game.vue",
+          "line": 46,
+          "needle": "autoCount=ref(25)",
+          "excerpt": "const autoRemaining=ref(0), autoCount=ref(25), stopOnFeature=ref(false);",
+          "sha256": "e38baa6c22b2281ddb75f60c7651a1b0ed67b423f8ae91feed25e1086a891e9d"
+        },
+        {
+          "path": "D:\\Game\\Gold Of Olympus\\src\\game\\Game.vue",
+          "label": "src/game/Game.vue",
+          "line": 326,
+          "needle": "[10,25,50,100,500]",
+          "excerpt": "s')}}</p><div class=\"auto-options\"><button v-for=\"n in [10,25,50,100,500]\" :key=\"n\" :class=\"{'selected':autoCount===n}\" @click=\"autoCount=n\">{{n}}</button></div><label class=\"checkbox-row\"><input type=\"checkbox\" v-model=\"stopOnFeature\">{{t('stopFeature')}}</label><template v-if=\"autoAdvanced\"><label class=\"auto-limit\"><span>{{t('lo",
+          "sha256": "e38baa6c22b2281ddb75f60c7651a1b0ed67b423f8ae91feed25e1086a891e9d"
+        }
+      ],
+      "video": [
+        {
+          "id": "T021",
+          "start": 168,
+          "end": 173,
+          "time": "02:48–02:53",
+          "title": "自动旋转设置初次打开"
+        },
+        {
+          "id": "T023",
+          "start": 178,
+          "end": 182,
+          "time": "02:58–03:02",
+          "title": "自动次数选择与启动"
+        }
+      ],
+      "evidence_level": "源码/实现静态对照；视频对应片段复核"
+    },
+    {
+      "id": "A03",
+      "priority": "P2",
+      "status": "部分还原",
+      "title": "高级自动的金额模式、预设及开始校验",
+      "original": "原版有20/50/100倍、无限制、自定义绝对金额；通过losshasbet/winhasbet区分金额与倍数，亏损上限不高于单注费用时开始前拦截。",
+      "current": "两个输入框统一按基础投注倍数解释，仅做非负数校验；无绝对金额/预设切换，也无上述开始前拦截。",
+      "impact": "高级设置语义和提示流程不一致；不能把存在两个输入框算作完整还原。",
+      "video_ids": [],
+      "acceptance": "分别验证倍数、绝对金额、无限制、自定义输入和开始前无扣款拦截；录屏没有高级展开完整样本，按源码验收。",
+      "source_refs": [
+        {
+          "path": "D:\\Game\\136_Gold_Of_Olympus_资源包\\code\\modules\\44125_ChessValue_changeViewFirstClose.js",
+          "label": "code/modules/44125_ChessValue_changeViewFirstClose.js",
+          "line": 167,
+          "needle": "losslimitValue: [20, 50, 100",
+          "excerpt": "        losslimitValue: [20, 50, 100, 0, 0],",
+          "sha256": "dd5cc6f5b762df8ce55dde58958b58a33fd4a0e16ce3703ff14e4e0e13c2ca38"
+        },
+        {
+          "path": "D:\\Game\\136_Gold_Of_Olympus_资源包\\code\\modules\\70480_NewControllerPanel_AutoSpinState_SpinMode.js",
+          "label": "code/modules/70480_NewControllerPanel_AutoSpinState_SpinMode.js",
+          "line": 469,
+          "needle": "creatInput(",
+          "excerpt": "    creatInput(t, e, i, s) {",
+          "sha256": "7bf0888bcd4c84d73d8857b68639b44b60a20ae9f0823ab5935e7066be34ed7b"
+        },
+        {
+          "path": "D:\\Game\\136_Gold_Of_Olympus_资源包\\code\\modules\\23898_GameControl.js",
+          "label": "code/modules/23898_GameControl.js",
+          "line": 300,
+          "needle": "checkAutoSpinAdvancedConfig(",
+          "excerpt": "    checkAutoSpinAdvancedConfig(t) {",
+          "sha256": "7ae6216778e5031b70d83472a6800326aa70b6ed01a8996cf6a33e8c9029f28c"
+        }
+      ],
+      "local_refs": [
+        {
+          "path": "D:\\Game\\Gold Of Olympus\\src\\game\\Game.vue",
+          "label": "src/game/Game.vue",
+          "line": 245,
+          "needle": "function startAuto()",
+          "excerpt": "function startAuto(){if(![autoLoss.value,autoWin.value].every(v=>Number.isFinite(v)&&v>=0)){notify(t('invalidValue'));return;}modal.value='';autoOpeningBalance=state.value.balance;autoBaseBet=state.value.bet;autoRemaining.value=autoCount.value;void startRound();}",
+          "sha256": "e38baa6c22b2281ddb75f60c7651a1b0ed67b423f8ae91feed25e1086a891e9d"
+        },
+        {
+          "path": "D:\\Game\\Gold Of Olympus\\src\\game\\autoplay.ts",
+          "label": "src/game/autoplay.ts",
+          "line": 1,
+          "needle": "export function",
+          "excerpt": "export function autoplayStopReason(openingBalance: number, balance: number, roundWin: number, bet: number, lossMultiple: number, winMultiple: number): 'loss'|'win'|null {",
+          "sha256": "9384be2b21cd2e5f6984ce5b28db7f45f970019b1da6503f1b309eb703e673aa"
+        }
+      ],
+      "video": [],
+      "evidence_level": "源码/实现静态对照；视频未确认该完整分支"
+    },
+    {
+      "id": "A04",
+      "priority": "P1",
+      "status": "部分还原",
+      "title": "Rush停用按钮、免费暂停恢复及激活状态",
+      "original": "原底栏激活后点击直接停用；进入免费暂停Rush，退出恢复，并有激活淡入提示、红色按钮/圈和投注颜色状态。",
+      "current": "两个购买入口始终打开卡片；停用要进入卡片再点；state.rush贯穿免费，cost仍计算1.2倍，缺激活专属演出。",
+      "impact": "停用路径及免费中的投注展示不同；这里指前端状态差异，不声称免费实际多扣费。",
+      "video_ids": [
+        "F017",
+        "F007"
+      ],
+      "acceptance": "激活/停用/进入免费/退出免费四种状态核对按钮、投注、提示和恢复；免费不扣费保护保持。",
+      "source_refs": [
+        {
+          "path": "D:\\Game\\136_Gold_Of_Olympus_资源包\\code\\modules\\70480_NewControllerPanel_AutoSpinState_SpinMode.js",
+          "label": "code/modules/70480_NewControllerPanel_AutoSpinState_SpinMode.js",
+          "line": 140,
+          "needle": "onClickBuyBonus()",
+          "excerpt": "    onClickBuyBonus() {",
+          "sha256": "7bf0888bcd4c84d73d8857b68639b44b60a20ae9f0823ab5935e7066be34ed7b"
+        },
+        {
+          "path": "D:\\Game\\136_Gold_Of_Olympus_资源包\\code\\modules\\23898_GameControl.js",
+          "label": "code/modules/23898_GameControl.js",
+          "line": 189,
+          "needle": "pauseActivateBonus()",
+          "excerpt": "    pauseActivateBonus() {",
+          "sha256": "7ae6216778e5031b70d83472a6800326aa70b6ed01a8996cf6a33e8c9029f28c"
+        },
+        {
+          "path": "D:\\Game\\136_Gold_Of_Olympus_资源包\\code\\modules\\85384_GameControllerPanel.js",
+          "label": "code/modules/85384_GameControllerPanel.js",
+          "line": 44,
+          "needle": "onSetActivateBonus(",
+          "excerpt": "    onSetActivateBonus(t) {",
+          "sha256": "81d01e8cd5432a6d0169451298ffefb18b05d38686359ef0f300613e263d5b72"
+        }
+      ],
+      "local_refs": [
+        {
+          "path": "D:\\Game\\Gold Of Olympus\\src\\game\\Game.vue",
+          "label": "src/game/Game.vue",
+          "line": 58,
+          "needle": "const cost=computed",
+          "excerpt": "const cost=computed(()=>Math.round(state.value.bet*(state.value.rush?1.2:1)));",
+          "sha256": "e38baa6c22b2281ddb75f60c7651a1b0ed67b423f8ae91feed25e1086a891e9d"
+        },
+        {
+          "path": "D:\\Game\\Gold Of Olympus\\src\\game\\Game.vue",
+          "label": "src/game/Game.vue",
+          "line": 246,
+          "needle": "function activateRush()",
+          "excerpt": "function activateRush(){try{const next={...state.value,rush:!state.value.rush};persist(next);state.value=next;closeModal();}catch{notify(t('savedError'));}}",
+          "sha256": "e38baa6c22b2281ddb75f60c7651a1b0ed67b423f8ae91feed25e1086a891e9d"
+        },
+        {
+          "path": "D:\\Game\\Gold Of Olympus\\src\\game\\Game.vue",
+          "label": "src/game/Game.vue",
+          "line": 298,
+          "needle": "class=\"round-control bonus-control\"",
+          "excerpt": "              <button class=\"round-control bonus-control\" :disabled=\"busy||needsRecovery\" @click=\"openModal('buy')\" :aria-label=\"t('buyBonus')\"><span>{{t('buy')}}<br>{{t('bonus')}}</span></button>",
+          "sha256": "e38baa6c22b2281ddb75f60c7651a1b0ed67b423f8ae91feed25e1086a891e9d"
+        }
+      ],
+      "video": [
+        {
+          "id": "F017",
+          "start": 20,
+          "end": 28,
+          "time": "00:20–00:28",
+          "title": "BonusRush激活操作"
+        },
+        {
+          "id": "F007",
+          "start": 43,
+          "end": 57,
+          "time": "00:43–00:57",
+          "title": "免费首颗绿球_累计从零到5"
+        }
+      ],
+      "evidence_level": "源码/实现静态对照；视频对应片段复核"
+    },
+    {
+      "id": "A05",
+      "priority": "P1",
+      "status": "部分还原",
+      "title": "按阶段处理快停与极速",
+      "original": "原有skipStartRoll/quickStop/skipTrigger阶段控制，普通Turbo速度2，通用模型另有SuperTurbo2.5；重复快停有提示分支。",
+      "current": "统一skipCurrent缩短所有delay；单一turbo按2.5缩短，无阶段化快停和重复提示。",
+      "impact": "停牌节奏、交互反馈及允许快停窗口不同。",
+      "video_ids": [
+        "F023",
+        "F024"
+      ],
+      "acceptance": "按起转/落停/中奖/倍率/免费分阶段验证快停及禁用；SuperTurbo是否对当前产品开放入口需另核，不能只凭通用方法要求新增按钮。",
+      "source_refs": [
+        {
+          "path": "D:\\Game\\136_Gold_Of_Olympus_资源包\\code\\modules\\14724_GoldOfOlympusView_zIndex_visible.js",
+          "label": "code/modules/14724_GoldOfOlympusView_zIndex_visible.js",
+          "line": 1163,
+          "needle": "quickStop()",
+          "excerpt": "    quickStop() {",
+          "sha256": "4dca50cc70138fb9f444a7c19783f75fd3df3fb5206f608138b73a86f15b7106"
+        },
+        {
+          "path": "D:\\Game\\136_Gold_Of_Olympus_资源包\\code\\modules\\14724_GoldOfOlympusView_zIndex_visible.js",
+          "label": "code/modules/14724_GoldOfOlympusView_zIndex_visible.js",
+          "line": 1193,
+          "needle": "skipStartRoll()",
+          "excerpt": "    skipStartRoll() {",
+          "sha256": "4dca50cc70138fb9f444a7c19783f75fd3df3fb5206f608138b73a86f15b7106"
+        },
+        {
+          "path": "D:\\Game\\136_Gold_Of_Olympus_资源包\\code\\modules\\23898_GameControl.js",
+          "label": "code/modules/23898_GameControl.js",
+          "line": 401,
+          "needle": "getTurboLevel()",
+          "excerpt": "    getTurboLevel() {",
+          "sha256": "7ae6216778e5031b70d83472a6800326aa70b6ed01a8996cf6a33e8c9029f28c"
+        }
+      ],
+      "local_refs": [
+        {
+          "path": "D:\\Game\\Gold Of Olympus\\src\\game\\Game.vue",
+          "label": "src/game/Game.vue",
+          "line": 77,
+          "needle": "function delay(",
+          "excerpt": "function delay(ms:number) {",
+          "sha256": "e38baa6c22b2281ddb75f60c7651a1b0ed67b423f8ae91feed25e1086a891e9d"
+        },
+        {
+          "path": "D:\\Game\\Gold Of Olympus\\src\\game\\Game.vue",
+          "label": "src/game/Game.vue",
+          "line": 243,
+          "needle": "function spinAction()",
+          "excerpt": "function spinAction(){if(busy.value){autoRemaining.value=0;skipCurrent=true;return;}if(autoRemaining.value>0){autoRemaining.value=0;clearTimeout(autoTimer);return;}void startRound();}",
+          "sha256": "e38baa6c22b2281ddb75f60c7651a1b0ed67b423f8ae91feed25e1086a891e9d"
+        }
+      ],
+      "video": [
+        {
+          "id": "F023",
+          "start": 172,
+          "end": 179,
+          "time": "02:52–02:59",
+          "title": "投注增减与极速切换"
+        },
+        {
+          "id": "F024",
+          "start": 178,
+          "end": 188,
+          "time": "02:58–03:08",
+          "title": "500次自动启动与首轮"
+        }
+      ],
+      "evidence_level": "源码/实现静态对照；视频对应片段复核"
+    },
+    {
+      "id": "A06",
+      "priority": "P1",
+      "status": "部分还原",
+      "title": "逐符号出盘、落停与补落时序",
+      "original": "GoldOfOlympusBingoPanel按符号/行列错峰出盘、弹性落停、补落和quickStop处理。",
+      "current": "CSS整列移出、统一等待780ms、按列70ms切盘及统一symbol-drop；补落是DOM位置过渡。",
+      "impact": "普通一转最常见的运动、弹跳和节奏并非原效果。",
+      "video_ids": [
+        "F001",
+        "F002"
+      ],
+      "acceptance": "固定同盘面、同正常/Turbo状态逐帧比出盘、空盘、落停、弹跳和每轮补落，不靠总体时长近似。",
+      "source_refs": [
+        {
+          "path": "D:\\Game\\136_Gold_Of_Olympus_资源包\\code\\modules\\87491_GoldOfOlympusBingoPanel_position_alpha.js",
+          "label": "code/modules/87491_GoldOfOlympusBingoPanel_position_alpha.js",
+          "line": 63,
+          "needle": "startRoll(t, e)",
+          "excerpt": "    startRoll(t, e) {",
+          "sha256": "0448a8a8dc8adfc5180d783f9f3059a8527405eb89c2e8f0935e4f7f3846c628"
+        },
+        {
+          "path": "D:\\Game\\136_Gold_Of_Olympus_资源包\\code\\modules\\87491_GoldOfOlympusBingoPanel_position_alpha.js",
+          "label": "code/modules/87491_GoldOfOlympusBingoPanel_position_alpha.js",
+          "line": 152,
+          "needle": "stopRollIn(t, e)",
+          "excerpt": "    stopRollIn(t, e) {",
+          "sha256": "0448a8a8dc8adfc5180d783f9f3059a8527405eb89c2e8f0935e4f7f3846c628"
+        },
+        {
+          "path": "D:\\Game\\136_Gold_Of_Olympus_资源包\\code\\modules\\87491_GoldOfOlympusBingoPanel_position_alpha.js",
+          "label": "code/modules/87491_GoldOfOlympusBingoPanel_position_alpha.js",
+          "line": 192,
+          "needle": "addReplanish(t)",
+          "excerpt": "    addReplanish(t) {",
+          "sha256": "0448a8a8dc8adfc5180d783f9f3059a8527405eb89c2e8f0935e4f7f3846c628"
+        }
+      ],
+      "local_refs": [
+        {
+          "path": "D:\\Game\\Gold Of Olympus\\src\\game\\Game.vue",
+          "label": "src/game/Game.vue",
+          "line": 147,
+          "needle": "await delay(780)",
+          "excerpt": "  await delay(780);",
+          "sha256": "e38baa6c22b2281ddb75f60c7651a1b0ed67b423f8ae91feed25e1086a891e9d"
+        },
+        {
+          "path": "D:\\Game\\Gold Of Olympus\\src\\app\\source-presentation.css",
+          "label": "src/app/source-presentation.css",
+          "line": 14,
+          "needle": ".tile.dropping",
+          "excerpt": ".tile.dropping{animation:symbol-drop var(--drop-time,.42s) cubic-bezier(.12,.55,.35,1) both}",
+          "sha256": "5dd47f9f3bf1f61b3bd4e33c1817a8c915177369ecb59a541addcd526017c418"
+        }
+      ],
+      "video": [
+        {
+          "id": "F001",
+          "start": 182,
+          "end": 192,
+          "time": "03:02–03:12",
+          "title": "普通起转_空盘_逐列落停"
+        },
+        {
+          "id": "F002",
+          "start": 193,
+          "end": 201,
+          "time": "03:13–03:21",
+          "title": "普通符号中奖_消除_补落"
+        }
+      ],
+      "evidence_level": "源码/实现静态对照；视频对应片段复核"
+    },
+    {
+      "id": "A07",
+      "priority": "P1",
+      "status": "部分还原",
+      "title": "符号落地/待机与倍率球原生骨骼",
+      "original": "普通高值符号in→png，Scatter in→idle，倍率球smallbaoshi/redbaoshi有in/idle/idle_ruo及皮肤；使用numBet位图数字。",
+      "current": "棋盘平时是静态PNG；仅中奖临时播放win，倍率球是静态底图和CSS文字。",
+      "impact": "宝石、Scatter与倍率球缺少原版动态质感及落地反馈。",
+      "video_ids": [
+        "F001",
+        "F007"
+      ],
+      "acceptance": "接原落地/待机分支、合法球值各颜色与原字体；动画文件存在不等于每个动画都是当前入口实际使用。",
+      "source_refs": [
+        {
+          "path": "D:\\Game\\136_Gold_Of_Olympus_资源包\\code\\modules\\14724_GoldOfOlympusView_zIndex_visible.js",
+          "label": "code/modules/14724_GoldOfOlympusView_zIndex_visible.js",
+          "line": 134,
+          "needle": "onReelReset(t)",
+          "excerpt": "    onReelReset(t) {",
+          "sha256": "4dca50cc70138fb9f444a7c19783f75fd3df3fb5206f608138b73a86f15b7106"
+        },
+        {
+          "path": "D:\\Game\\136_Gold_Of_Olympus_资源包\\code\\modules\\14724_GoldOfOlympusView_zIndex_visible.js",
+          "label": "code/modules/14724_GoldOfOlympusView_zIndex_visible.js",
+          "line": 163,
+          "needle": "onReelRefresh(t)",
+          "excerpt": "    onReelRefresh(t) {",
+          "sha256": "4dca50cc70138fb9f444a7c19783f75fd3df3fb5206f608138b73a86f15b7106"
+        }
+      ],
+      "local_refs": [
+        {
+          "path": "D:\\Game\\Gold Of Olympus\\src\\game\\Game.vue",
+          "label": "src/game/Game.vue",
+          "line": 287,
+          "needle": "class=\"tile\"",
+          "excerpt": "     <button v-for=\"(tile,r) in column\" :key=\"tile.id\" class=\"tile\" :class=\"{'winner':isWinning(tile.id),'spine-active':spineWinIds.includes(tile.id),'dropping':droppingIds.includes(tile.id),'removed':removed.includes(tile.id),'ball':tile.symbol===10,'collecting':tile.symbol===10&&phase==='multiplier'}\" :style=\"{'--row':r}\" :",
+          "sha256": "e38baa6c22b2281ddb75f60c7651a1b0ed67b423f8ae91feed25e1086a891e9d"
+        },
+        {
+          "path": "D:\\Game\\Gold Of Olympus\\src\\game\\Game.vue",
+          "label": "src/game/Game.vue",
+          "line": 60,
+          "needle": "const multiplierArt=",
+          "excerpt": "const multiplierArt=(n:number)=>art(`bet_bg_${n>=100?4:n>=20?3:n>=10?2:1}`);",
+          "sha256": "e38baa6c22b2281ddb75f60c7651a1b0ed67b423f8ae91feed25e1086a891e9d"
+        }
+      ],
+      "video": [
+        {
+          "id": "F001",
+          "start": 182,
+          "end": 192,
+          "time": "03:02–03:12",
+          "title": "普通起转_空盘_逐列落停"
+        },
+        {
+          "id": "F007",
+          "start": 43,
+          "end": 57,
+          "time": "00:43–00:57",
+          "title": "免费首颗绿球_累计从零到5"
+        }
+      ],
+      "evidence_level": "源码/实现静态对照；视频对应片段复核"
+    },
+    {
+      "id": "A08",
+      "priority": "P1",
+      "status": "部分还原",
+      "title": "倍率落下预告、扫光和宙斯事件联动",
+      "original": "发现倍率后在落停前排playGodAnim(4)、zs_effect_saoguang和god_1/god_2；角色动作按事件触发。",
+      "current": "有角色与闪电，但普通中奖统一actorWin；球收完后按数值大小选show1–4，缺原扫光和落下预告。",
+      "impact": "同样看到宙斯/闪电，不代表触发时机和动作含义相同。",
+      "video_ids": [
+        "F004",
+        "F006"
+      ],
+      "acceptance": "以07:08等角色/倍率样本核对预告→落球→动作→声音的顺序。",
+      "source_refs": [
+        {
+          "path": "D:\\Game\\136_Gold_Of_Olympus_资源包\\code\\modules\\14724_GoldOfOlympusView_zIndex_visible.js",
+          "label": "code/modules/14724_GoldOfOlympusView_zIndex_visible.js",
+          "line": 230,
+          "needle": "stopRoll(t, e)",
+          "excerpt": "    stopRoll(t, e) {",
+          "sha256": "4dca50cc70138fb9f444a7c19783f75fd3df3fb5206f608138b73a86f15b7106"
+        },
+        {
+          "path": "D:\\Game\\136_Gold_Of_Olympus_资源包\\code\\modules\\14724_GoldOfOlympusView_zIndex_visible.js",
+          "label": "code/modules/14724_GoldOfOlympusView_zIndex_visible.js",
+          "line": 36,
+          "needle": "zs_effect_saoguang.json",
+          "excerpt": "nderFactory.create(c.SpineAsset, this.ctrl.getResPath(\"zs_effect_saoguang.json\", \"game/spines\"), t), this._frameSpine.pivot.x = -78, this._frameSpine.visible = !1);",
+          "sha256": "4dca50cc70138fb9f444a7c19783f75fd3df3fb5206f608138b73a86f15b7106"
+        },
+        {
+          "path": "D:\\Game\\136_Gold_Of_Olympus_资源包\\code\\modules\\94659_SceneComp_visible_sortableChildren.js",
+          "label": "code/modules/94659_SceneComp_visible_sortableChildren.js",
+          "line": 175,
+          "needle": "playGodAnim(t)",
+          "excerpt": "    playGodAnim(t) {",
+          "sha256": "046336aa2bfbbd21dba260cb9e963bcb6653995e6ba5de9c2f65baf9a7b3554f"
+        }
+      ],
+      "local_refs": [
+        {
+          "path": "D:\\Game\\Gold Of Olympus\\src\\game\\Game.vue",
+          "label": "src/game/Game.vue",
+          "line": 172,
+          "needle": "scene?.actorWin();",
+          "excerpt": "  audio.play(`symbols_win_${Math.min(3,stepIndex+1)}`);scene?.actorWin();",
+          "sha256": "e38baa6c22b2281ddb75f60c7651a1b0ed67b423f8ae91feed25e1086a891e9d"
+        },
+        {
+          "path": "D:\\Game\\Gold Of Olympus\\src\\game\\Game.vue",
+          "label": "src/game/Game.vue",
+          "line": 195,
+          "needle": "scene?.actorWin(spin.multiplierAdded",
+          "excerpt": "ee);await scene?.showActor(spin.free,multiplier.value);scene?.actorWin(spin.multiplierAdded>=100?4:spin.multiplierAdded>=20?3:spin.multiplierAdded>=10?2:1);audio.play('multiple_change');await delay(350);audio.play('multiple_win');",
+          "sha256": "e38baa6c22b2281ddb75f60c7651a1b0ed67b423f8ae91feed25e1086a891e9d"
+        }
+      ],
+      "video": [
+        {
+          "id": "F004",
+          "start": 428,
+          "end": 436,
+          "time": "07:08–07:16",
+          "title": "普通模式角色闪电与落停"
+        },
+        {
+          "id": "F006",
+          "start": 1042,
+          "end": 1054,
+          "time": "17:22–17:34",
+          "title": "普通紫色倍率球与收集"
+        }
+      ],
+      "evidence_level": "源码/实现静态对照；视频对应片段复核"
+    },
+    {
+      "id": "A09",
+      "priority": "P1",
+      "status": "部分还原",
+      "title": "中奖浮分、暗化、逐格消除与震动",
+      "original": "每个中奖组在几何中心显示浮分，非中奖暗化；每个被消除格生成zs_xiaochu，并有shock2/waveSymbol和滚数。",
+      "current": "无盘面分组浮分；静态边框高亮，消除特效每个pay只在首个符号位置播放一次，其他格用CSS缩小消失。",
+      "impact": "连消画面的关键层次和特效覆盖缺失。",
+      "video_ids": [
+        "F002",
+        "F005",
+        "F007"
+      ],
+      "acceptance": "一组8+格和多组同时中奖，逐格对照浮分位置、暗化、消除覆盖和补落起始点。",
+      "source_refs": [
+        {
+          "path": "D:\\Game\\136_Gold_Of_Olympus_资源包\\code\\modules\\14724_GoldOfOlympusView_zIndex_visible.js",
+          "label": "code/modules/14724_GoldOfOlympusView_zIndex_visible.js",
+          "line": 505,
+          "needle": "showWin()",
+          "excerpt": "    showWin() {",
+          "sha256": "4dca50cc70138fb9f444a7c19783f75fd3df3fb5206f608138b73a86f15b7106"
+        },
+        {
+          "path": "D:\\Game\\136_Gold_Of_Olympus_资源包\\code\\modules\\14724_GoldOfOlympusView_zIndex_visible.js",
+          "label": "code/modules/14724_GoldOfOlympusView_zIndex_visible.js",
+          "line": 613,
+          "needle": "removeMatched()",
+          "excerpt": "    removeMatched() {",
+          "sha256": "4dca50cc70138fb9f444a7c19783f75fd3df3fb5206f608138b73a86f15b7106"
+        }
+      ],
+      "local_refs": [
+        {
+          "path": "D:\\Game\\Gold Of Olympus\\src\\game\\Game.vue",
+          "label": "src/game/Game.vue",
+          "line": 186,
+          "needle": "for(const pay of step.pays)",
+          "excerpt": "    for(const pay of step.pays){const tile=board.value.flat().find(v=>v.id===pay.ids[0]);if(tile){const c=board.value.findIndex(col=>col.some(v=>v.id===tile.id));const r=board.value[c]!.findIndex(v=>v.id===tile.id);void scene?.effect('zs_xiaochu','zong',162+c*154,boardTop.value+71+r*142,0.5",
+          "sha256": "e38baa6c22b2281ddb75f60c7651a1b0ed67b423f8ae91feed25e1086a891e9d"
+        },
+        {
+          "path": "D:\\Game\\Gold Of Olympus\\src\\app\\game.css",
+          "label": "src/app/game.css",
+          "line": 9,
+          "needle": ".winning-outline",
+          "excerpt": "ex:2;animation:winning-pulse .65s ease-in-out infinite}.winning-outline{position:absolute;inset:1px;border:5px solid #fff4b0;box-shadow:0 0 13px #ffd045,inset 0 0 20px #f5b24d;background:#ffd97618;border-radius:10px;z-index:-1}.tile.removed{animation:disappear .33s ease-in both}.tile.collecting{animation:ball-collect .8s ease-in-",
+          "sha256": "19fc9d0f36d718d7c44bea841acc4747a978cae7dcbcb05ccfaa814709d9e56e"
+        }
+      ],
+      "video": [
+        {
+          "id": "F002",
+          "start": 193,
+          "end": 201,
+          "time": "03:13–03:21",
+          "title": "普通符号中奖_消除_补落"
+        },
+        {
+          "id": "F005",
+          "start": 642,
+          "end": 652,
+          "time": "10:42–10:52",
+          "title": "普通多组中奖与派彩累加"
+        },
+        {
+          "id": "F007",
+          "start": 43,
+          "end": 57,
+          "time": "00:43–00:57",
+          "title": "免费首颗绿球_累计从零到5"
+        }
+      ],
+      "evidence_level": "源码/实现静态对照；视频对应片段复核"
+    },
+    {
+      "id": "A10",
+      "priority": "P1",
+      "status": "部分还原",
+      "title": "右上中奖表累计、滚入和翻动",
+      "original": "SceneComp跨连消追加WinListItem，弹入、超出滚动并可上下翻；普通/免费有对应背景。",
+      "current": "pays每步被替换为step.pays，仅显示最后一步，容器裁切且没有上下按钮。",
+      "impact": "之前轮次的中奖记录丢失，列表无法翻看。",
+      "video_ids": [
+        "F008",
+        "F009"
+      ],
+      "acceptance": "多轮连消累计保留记录，超出可见数量后箭头可翻，开始下一局才清空。",
+      "source_refs": [
+        {
+          "path": "D:\\Game\\136_Gold_Of_Olympus_资源包\\code\\modules\\94659_SceneComp_visible_sortableChildren.js",
+          "label": "code/modules/94659_SceneComp_visible_sortableChildren.js",
+          "line": 59,
+          "needle": "updateWinList()",
+          "excerpt": "    updateWinList() {",
+          "sha256": "046336aa2bfbbd21dba260cb9e963bcb6653995e6ba5de9c2f65baf9a7b3554f"
+        },
+        {
+          "path": "D:\\Game\\136_Gold_Of_Olympus_资源包\\code\\modules\\94659_SceneComp_visible_sortableChildren.js",
+          "label": "code/modules/94659_SceneComp_visible_sortableChildren.js",
+          "line": 101,
+          "needle": "scrollList(t)",
+          "excerpt": "    scrollList(t) {",
+          "sha256": "046336aa2bfbbd21dba260cb9e963bcb6653995e6ba5de9c2f65baf9a7b3554f"
+        }
+      ],
+      "local_refs": [
+        {
+          "path": "D:\\Game\\Gold Of Olympus\\src\\game\\Game.vue",
+          "label": "src/game/Game.vue",
+          "line": 170,
+          "needle": "pays.value=step.pays",
+          "excerpt": "    phase.value='win';pays.value=step.pays;winning.value=step.pays.flatMap(p=>p.ids);",
+          "sha256": "e38baa6c22b2281ddb75f60c7651a1b0ed67b423f8ae91feed25e1086a891e9d"
+        },
+        {
+          "path": "D:\\Game\\Gold Of Olympus\\src\\game\\Game.vue",
+          "label": "src/game/Game.vue",
+          "line": 281,
+          "needle": "class=\"win-panel\"",
+          "excerpt": "          <div class=\"win-panel\"><img :src=\"art(freeMode?'panel_frame1':'panel_frame0')\" alt=\"\"><div class=\"win-panel-content\"><div v-for=\"pay in pays\" :key=\"pay.symbol\" class=\"pay-line\"><img :src=\"symbolArt(pay.symbol)\" alt=\"\"><b>{{pay.count}}×</b><strong>{{money(pay.amount)}}</strong></div",
+          "sha256": "e38baa6c22b2281ddb75f60c7651a1b0ed67b423f8ae91feed25e1086a891e9d"
+        }
+      ],
+      "video": [
+        {
+          "id": "F008",
+          "start": 58,
+          "end": 66,
+          "time": "00:58–01:06",
+          "title": "免费已有倍率但无新球"
+        },
+        {
+          "id": "F009",
+          "start": 65,
+          "end": 81,
+          "time": "01:05–01:21",
+          "title": "新球叠加旧倍率并进入SUPER_WIN"
+        }
+      ],
+      "evidence_level": "源码/实现静态对照；视频对应片段复核"
+    },
+    {
+      "id": "A11",
+      "priority": "P1",
+      "status": "部分还原",
+      "title": "倍率逐颗收集、算式位置和爆光",
+      "original": "原代码把旧累计及每颗球的数字错峰飞到中央连消算式，逐项相加，再合并总额，最后更新左累计；zs_baoguang播放两种算式爆光。",
+      "current": "整颗球同时飞向左上累计栏，直接显示完整算式并更新结果；没有中央逐项相加、旧倍率飞行及zs_baoguang。",
+      "impact": "飞行终点和计算演出流程均与源码不同。",
+      "video_ids": [
+        "F009",
+        "F013"
+      ],
+      "acceptance": "用旧5+新2、两颗以上球固定场景，检查旧累计→中央、逐颗相加→乘算→左HUD。",
+      "source_refs": [
+        {
+          "path": "D:\\Game\\136_Gold_Of_Olympus_资源包\\code\\modules\\14724_GoldOfOlympusView_zIndex_visible.js",
+          "label": "code/modules/14724_GoldOfOlympusView_zIndex_visible.js",
+          "line": 659,
+          "needle": "showMulti()",
+          "excerpt": "    showMulti() {",
+          "sha256": "4dca50cc70138fb9f444a7c19783f75fd3df3fb5206f608138b73a86f15b7106"
+        },
+        {
+          "path": "D:\\Game\\136_Gold_Of_Olympus_资源包\\code\\modules\\14724_GoldOfOlympusView_zIndex_visible.js",
+          "label": "code/modules/14724_GoldOfOlympusView_zIndex_visible.js",
+          "line": 702,
+          "needle": "zhadan_duobeicheng3",
+          "excerpt": "eEffSpine2.visible = !0, this._titleEffSpine2.play(0, \"zhadan_duobeicheng3\", !1, () => {",
+          "sha256": "4dca50cc70138fb9f444a7c19783f75fd3df3fb5206f608138b73a86f15b7106"
+        },
+        {
+          "path": "D:\\Game\\136_Gold_Of_Olympus_资源包\\code\\modules\\14724_GoldOfOlympusView_zIndex_visible.js",
+          "label": "code/modules/14724_GoldOfOlympusView_zIndex_visible.js",
+          "line": 791,
+          "needle": "zhadan_duobeicheng2",
+          "excerpt": "tleEffSpine.visible = !0, this._titleEffSpine.play(0, \"zhadan_duobeicheng2\", !1, () => {",
+          "sha256": "4dca50cc70138fb9f444a7c19783f75fd3df3fb5206f608138b73a86f15b7106"
+        }
+      ],
+      "local_refs": [
+        {
+          "path": "D:\\Game\\Gold Of Olympus\\src\\game\\Game.vue",
+          "label": "src/game/Game.vue",
+          "line": 193,
+          "needle": "flights.value=balls.map",
+          "excerpt": "    flights.value=balls.map(ball=>{const c=board.value.findIndex(col=>col.some(t=>t.id===ball.id)),r=board.value[c]!.findIndex(t=>t.id===ball.id);return{id:ball.id,n:ball.multiplier!,x:[162,320,470,624,775,926][c]!,y:boardTop.value+71+r*142};});",
+          "sha256": "e38baa6c22b2281ddb75f60c7651a1b0ed67b423f8ae91feed25e1086a891e9d"
+        },
+        {
+          "path": "D:\\Game\\Gold Of Olympus\\src\\game\\Game.vue",
+          "label": "src/game/Game.vue",
+          "line": 309,
+          "needle": "'--dx':`${110-ball.x}px`",
+          "excerpt": " :style=\"{left:`${ball.x-115}px`,top:`${ball.y-115}px`,'--dx':`${110-ball.x}px`,'--dy':`${logicalHeight/2-480-ball.y}px`,'--flight-time':`${850/(turbo?2.5:1)/testSpeed}ms`}\"><img :src=\"multiplierArt(ball.n)\" alt=\"\"><b>×{{ball.n}}</b></div></div>",
+          "sha256": "e38baa6c22b2281ddb75f60c7651a1b0ed67b423f8ae91feed25e1086a891e9d"
+        },
+        {
+          "path": "D:\\Game\\Gold Of Olympus\\src\\app\\source-presentation.css",
+          "label": "src/app/source-presentation.css",
+          "line": 21,
+          "needle": "@keyframes multiplier-fly",
+          "excerpt": "@keyframes multiplier-fly{0%{transform:translate(0,0) scale(1)}30%{filter:brightness(1.7)}100%{transform:translate(var(--dx),var(--dy)) scale(.25);opacity:.1}}",
+          "sha256": "5dd47f9f3bf1f61b3bd4e33c1817a8c915177369ecb59a541addcd526017c418"
+        }
+      ],
+      "video": [
+        {
+          "id": "F009",
+          "start": 65,
+          "end": 81,
+          "time": "01:05–01:21",
+          "title": "新球叠加旧倍率并进入SUPER_WIN"
+        },
+        {
+          "id": "F013",
+          "start": 340,
+          "end": 353,
+          "time": "05:40–05:53",
+          "title": "免费已有倍率叠加新球"
+        }
+      ],
+      "evidence_level": "源码/实现静态对照；视频对应片段复核"
+    },
+    {
+      "id": "A12",
+      "priority": "P1",
+      "status": "未还原",
+      "title": "普通/免费主场景的常驻动态层",
+      "original": "普通主场景运行jieshao前后云；免费场景运行zs_total云/闪电层，并有右上框微浮动。",
+      "current": "主游戏背景是静态bg_base/bg_game1；zs_total只用于总结页，jieshao未导入，中奖框固定。",
+      "impact": "主场景的云、天气和轻微动效缺失。",
+      "video_ids": [
+        "T003",
+        "F007",
+        "F008"
+      ],
+      "acceptance": "普通待机、免费待机持续观察同尺寸云层/闪电/前后层遮挡与框体轻动。",
+      "source_refs": [
+        {
+          "path": "D:\\Game\\136_Gold_Of_Olympus_资源包\\code\\modules\\94659_SceneComp_visible_sortableChildren.js",
+          "label": "code/modules/94659_SceneComp_visible_sortableChildren.js",
+          "line": 360,
+          "needle": "backGame(t)",
+          "excerpt": "    backGame(t) {",
+          "sha256": "046336aa2bfbbd21dba260cb9e963bcb6653995e6ba5de9c2f65baf9a7b3554f"
+        },
+        {
+          "path": "D:\\Game\\136_Gold_Of_Olympus_资源包\\code\\modules\\94659_SceneComp_visible_sortableChildren.js",
+          "label": "code/modules/94659_SceneComp_visible_sortableChildren.js",
+          "line": 339,
+          "needle": "winListCompAnim()",
+          "excerpt": "    winListCompAnim() {",
+          "sha256": "046336aa2bfbbd21dba260cb9e963bcb6653995e6ba5de9c2f65baf9a7b3554f"
+        }
+      ],
+      "local_refs": [
+        {
+          "path": "D:\\Game\\Gold Of Olympus\\src\\game\\Game.vue",
+          "label": "src/game/Game.vue",
+          "line": 278,
+          "needle": "class=\"scene-background\"",
+          "excerpt": "          <img class=\"scene-background\" :src=\"background(freeMode?'bg_game1':'bg_base')\" alt=\"\">",
+          "sha256": "e38baa6c22b2281ddb75f60c7651a1b0ed67b423f8ae91feed25e1086a891e9d"
+        },
+        {
+          "path": "D:\\Game\\Gold Of Olympus\\src\\shared\\FeatureOverlay.vue",
+          "label": "src/shared/FeatureOverlay.vue",
+          "line": 31,
+          "needle": "name:'zs_total'",
+          "excerpt": "    {name:'zs_total',animation:'total_changjing_hou',loop:true},",
+          "sha256": "35316c73ee92a4e8ae838af16e3be137ec8a3d9b31634249b7dc7d90c0edb817"
+        }
+      ],
+      "video": [
+        {
+          "id": "T003",
+          "start": 15,
+          "end": 20,
+          "time": "00:15–00:20",
+          "title": "普通主界面待机"
+        },
+        {
+          "id": "F007",
+          "start": 43,
+          "end": 57,
+          "time": "00:43–00:57",
+          "title": "免费首颗绿球_累计从零到5"
+        },
+        {
+          "id": "F008",
+          "start": 58,
+          "end": 66,
+          "time": "00:58–01:06",
+          "title": "免费已有倍率但无新球"
+        }
+      ],
+      "evidence_level": "源码/实现静态对照；视频对应片段复核"
+    },
+    {
+      "id": "A13",
+      "priority": "P1",
+      "status": "部分还原",
+      "title": "免费触发转场、场景缩放与退场",
+      "original": "触发前角色show3并播zs_eff_sandianzhuanchang.show4；场景有蒙版放大、棋盘/背景分层缩放和返回动画。",
+      "current": "免费弹板已有，但底层场景直接切freeMode；没有独立转场骨骼及实际棋盘/背景的原分层缩放返回。",
+      "impact": "面板相似，前后场景衔接仍明显简化。",
+      "video_ids": [
+        "T007",
+        "T008",
+        "F016"
+      ],
+      "acceptance": "整条触发→闪电/角色→介绍→棋盘展开→免费结束→普通恢复逐状态核对。",
+      "source_refs": [
+        {
+          "path": "D:\\Game\\136_Gold_Of_Olympus_资源包\\code\\modules\\14724_GoldOfOlympusView_zIndex_visible.js",
+          "label": "code/modules/14724_GoldOfOlympusView_zIndex_visible.js",
+          "line": 907,
+          "needle": "showChangeView()",
+          "excerpt": "    showChangeView() {",
+          "sha256": "4dca50cc70138fb9f444a7c19783f75fd3df3fb5206f608138b73a86f15b7106"
+        },
+        {
+          "path": "D:\\Game\\136_Gold_Of_Olympus_资源包\\code\\modules\\94659_SceneComp_visible_sortableChildren.js",
+          "label": "code/modules/94659_SceneComp_visible_sortableChildren.js",
+          "line": 194,
+          "needle": "zoomscene(t)",
+          "excerpt": "    zoomscene(t) {",
+          "sha256": "046336aa2bfbbd21dba260cb9e963bcb6653995e6ba5de9c2f65baf9a7b3554f"
+        }
+      ],
+      "local_refs": [
+        {
+          "path": "D:\\Game\\Gold Of Olympus\\src\\game\\Game.vue",
+          "label": "src/game/Game.vue",
+          "line": 206,
+          "needle": "freeMode.value=true;multiplier.value=0",
+          "excerpt": "    if(!spin.free){freeMode.value=true;multiplier.value=0;await scene?.showActor(true);await scene?.showHud(0,true);audio.musicTrack(true);await waitGate('free',0,spin.awarded);}",
+          "sha256": "e38baa6c22b2281ddb75f60c7651a1b0ed67b423f8ae91feed25e1086a891e9d"
+        },
+        {
+          "path": "D:\\Game\\Gold Of Olympus\\src\\shared\\FeatureOverlay.vue",
+          "label": "src/shared/FeatureOverlay.vue",
+          "line": 66,
+          "needle": "const zoom=1+3.8",
+          "excerpt": "      const zoom=1+3.8*(.5-.5*Math.cos(Math.min(1,age/2)*Math.PI));",
+          "sha256": "35316c73ee92a4e8ae838af16e3be137ec8a3d9b31634249b7dc7d90c0edb817"
+        }
+      ],
+      "video": [
+        {
+          "id": "T007",
+          "start": 32,
+          "end": 35,
+          "time": "00:32–00:35",
+          "title": "购买触发盘面与Scatter派彩"
+        },
+        {
+          "id": "T008",
+          "start": 35,
+          "end": 43,
+          "time": "00:35–00:43",
+          "title": "第1轮免费介绍与场景切换"
+        },
+        {
+          "id": "F016",
+          "start": 104,
+          "end": 123,
+          "time": "01:44–02:03",
+          "title": "免费最后一局_总赢滚数_返回"
+        }
+      ],
+      "evidence_level": "源码/实现静态对照；视频对应片段复核"
+    },
+    {
+      "id": "A14",
+      "priority": "P1",
+      "status": "未还原",
+      "title": "追加5次免费的原始演出",
+      "original": "3+Scatter追加时运行zs_freespine.in→idle，专用Bg/Num淡入淡出，约2.9秒处理。",
+      "current": "规则会加5，画面只notify(added)并等待650ms，未导入zs_freespine。",
+      "impact": "实现了次数结果，没有还原专属反馈演出。",
+      "video_ids": [],
+      "acceptance": "用合法免费3Scatter夹具验证次数前后、Spine/文字/背景时序；现视频未确认独立完整重触发样本，源码可直接指导实现。",
+      "source_refs": [
+        {
+          "path": "D:\\Game\\136_Gold_Of_Olympus_资源包\\code\\modules\\14724_GoldOfOlympusView_zIndex_visible.js",
+          "label": "code/modules/14724_GoldOfOlympusView_zIndex_visible.js",
+          "line": 842,
+          "needle": "addFreeTimes()",
+          "excerpt": "    addFreeTimes() {",
+          "sha256": "4dca50cc70138fb9f444a7c19783f75fd3df3fb5206f608138b73a86f15b7106"
+        },
+        {
+          "path": "D:\\Game\\136_Gold_Of_Olympus_资源包\\code\\modules\\94659_SceneComp_visible_sortableChildren.js",
+          "label": "code/modules/94659_SceneComp_visible_sortableChildren.js",
+          "line": 178,
+          "needle": "showAddFreeTimes()",
+          "excerpt": "    showAddFreeTimes() {",
+          "sha256": "046336aa2bfbbd21dba260cb9e963bcb6653995e6ba5de9c2f65baf9a7b3554f"
+        }
+      ],
+      "local_refs": [
+        {
+          "path": "D:\\Game\\Gold Of Olympus\\src\\game\\Game.vue",
+          "label": "src/game/Game.vue",
+          "line": 207,
+          "needle": "else{notify(t('added'));await delay(650);}",
+          "excerpt": "    else{notify(t('added'));await delay(650);}",
+          "sha256": "e38baa6c22b2281ddb75f60c7651a1b0ed67b423f8ae91feed25e1086a891e9d"
+        }
+      ],
+      "video": [],
+      "evidence_level": "源码/实现静态对照；视频未确认该完整分支"
+    },
+    {
+      "id": "A15",
+      "priority": "P1",
+      "status": "部分还原",
+      "title": "菜单/底栏原版控件与状态",
+      "original": "视频菜单是底部灰黑抽屉、独立音效音乐开关；主按钮有普通/停止/自动/免费/快速停止等独立图态与原缩放。",
+      "current": "通用居中紫金对话框、Lucide图标、文字开关；Auto用Ⓐ字符，主按钮部分图态和按钮动画由CSS/SVG代替。",
+      "impact": "常用菜单的结构、颜色、位置、按压和禁用状态尚未复刻。",
+      "video_ids": [
+        "F019",
+        "T016"
+      ],
+      "acceptance": "按菜单展开/关闭、音乐音效、旋转/停止/自动/免费等同状态对照；本地试玩/重置等新增项作为明确扩展保留。",
+      "source_refs": [
+        {
+          "path": "D:\\Game\\136_Gold_Of_Olympus_资源包\\code\\modules\\70480_NewControllerPanel_AutoSpinState_SpinMode.js",
+          "label": "code/modules/70480_NewControllerPanel_AutoSpinState_SpinMode.js",
+          "line": 402,
+          "needle": "setMenuPanel(t)",
+          "excerpt": "    setMenuPanel(t) {",
+          "sha256": "7bf0888bcd4c84d73d8857b68639b44b60a20ae9f0823ab5935e7066be34ed7b"
+        },
+        {
+          "path": "D:\\Game\\136_Gold_Of_Olympus_资源包\\code\\modules\\70480_NewControllerPanel_AutoSpinState_SpinMode.js",
+          "label": "code/modules/70480_NewControllerPanel_AutoSpinState_SpinMode.js",
+          "line": 410,
+          "needle": "rotateSpinIcon()",
+          "excerpt": "    rotateSpinIcon() {",
+          "sha256": "7bf0888bcd4c84d73d8857b68639b44b60a20ae9f0823ab5935e7066be34ed7b"
+        },
+        {
+          "path": "D:\\Game\\136_Gold_Of_Olympus_资源包\\code\\modules\\85384_GameControllerPanel.js",
+          "label": "code/modules/85384_GameControllerPanel.js",
+          "line": 27,
+          "needle": "adaptTransform()",
+          "excerpt": "    adaptTransform() {",
+          "sha256": "81d01e8cd5432a6d0169451298ffefb18b05d38686359ef0f300613e263d5b72"
+        }
+      ],
+      "local_refs": [
+        {
+          "path": "D:\\Game\\Gold Of Olympus\\src\\game\\Game.vue",
+          "label": "src/game/Game.vue",
+          "line": 321,
+          "needle": "modal==='menu'",
+          "excerpt": "              <template v-if=\"modal==='menu'\">",
+          "sha256": "e38baa6c22b2281ddb75f60c7651a1b0ed67b423f8ae91feed25e1086a891e9d"
+        },
+        {
+          "path": "D:\\Game\\Gold Of Olympus\\src\\game\\Game.vue",
+          "label": "src/game/Game.vue",
+          "line": 301,
+          "needle": "<span>Ⓐ</span>",
+          "excerpt": "?stopAuto():openModal('auto')\" :aria-label=\"t('auto')\"><span>Ⓐ</span></button>",
+          "sha256": "e38baa6c22b2281ddb75f60c7651a1b0ed67b423f8ae91feed25e1086a891e9d"
+        },
+        {
+          "path": "D:\\Game\\Gold Of Olympus\\src\\app\\game.css",
+          "label": "src/app/game.css",
+          "line": 13,
+          "needle": ".dialog",
+          "excerpt": "-items:center;justify-content:center;padding:70px 55px}.dialog{width:950px;max-height:100%;display:flex;flex-direction:column;background:linear-gradient(145deg,#2d203e,#171023 65%);border:4px solid #c0a064;border-radius:28px;box-shadow:0 25px 100px #000c;overflow:hidden;color:#f2ead6}.dialog-header{height:135px;flex-shri",
+          "sha256": "19fc9d0f36d718d7c44bea841acc4747a978cae7dcbcb05ccfaa814709d9e56e"
+        }
+      ],
+      "video": [
+        {
+          "id": "F019",
+          "start": 129,
+          "end": 134,
+          "time": "02:09–02:14",
+          "title": "菜单_音效_音乐入口"
+        },
+        {
+          "id": "T016",
+          "start": 129,
+          "end": 134,
+          "time": "02:09–02:14",
+          "title": "菜单与声音音乐开关入口"
+        }
+      ],
+      "evidence_level": "源码/实现静态对照；视频对应片段复核"
+    },
+    {
+      "id": "A16",
+      "priority": "P1",
+      "status": "部分还原",
+      "title": "购买/确认面板的原布局和同屏投注",
+      "original": "原灰黑卡片、红Rush/黄购买按钮，购买面板底部直接调投注并有150ms长按连调；关闭可恢复进入前投注。",
+      "current": "紫金卡片、不同图标与按钮；购买面板没有调投注，要退出另开投注弹窗；无长按连调/关闭还原路径。",
+      "impact": "购买流程虽能完成，交互结构和视觉均不同。",
+      "video_ids": [
+        "F017",
+        "F018",
+        "T004"
+      ],
+      "acceptance": "核对原购买和确认两层结构、红黄按钮、投注即时联动、长按、取消和关闭返回。",
+      "source_refs": [
+        {
+          "path": "D:\\Game\\136_Gold_Of_Olympus_资源包\\code\\modules\\26298_BuyBonusPanel_visible.js",
+          "label": "code/modules/26298_BuyBonusPanel_visible.js",
+          "line": 118,
+          "needle": "betBtnDown(t)",
+          "excerpt": "    betBtnDown(t) {",
+          "sha256": "8dcd3cb8d49c247bc28ecd0242494bf329f7e84c9e67dbc6d294248960d648fa"
+        },
+        {
+          "path": "D:\\Game\\136_Gold_Of_Olympus_资源包\\code\\modules\\26298_BuyBonusPanel_visible.js",
+          "label": "code/modules/26298_BuyBonusPanel_visible.js",
+          "line": 105,
+          "needle": "onClose()",
+          "excerpt": "    onClose() {",
+          "sha256": "8dcd3cb8d49c247bc28ecd0242494bf329f7e84c9e67dbc6d294248960d648fa"
+        },
+        {
+          "path": "D:\\Game\\136_Gold_Of_Olympus_资源包\\code\\modules\\26298_BuyBonusPanel_visible.js",
+          "label": "code/modules/26298_BuyBonusPanel_visible.js",
+          "line": 144,
+          "needle": "confirmBuy()",
+          "excerpt": "    confirmBuy() {",
+          "sha256": "8dcd3cb8d49c247bc28ecd0242494bf329f7e84c9e67dbc6d294248960d648fa"
+        }
+      ],
+      "local_refs": [
+        {
+          "path": "D:\\Game\\Gold Of Olympus\\src\\game\\Game.vue",
+          "label": "src/game/Game.vue",
+          "line": 327,
+          "needle": "modal==='buy'",
+          "excerpt": "              <template v-else-if=\"modal==='buy'\"><div class=\"purchase-card\"><img :src=\"art('change_icon0')\" alt=\"\"><h3>{{t('rush')}}</h3><p>{{t('rushDescription')}}</p><strong>{{money(Math.round(state.bet*1.2))}}</strong><button class=\"gold-button\" @click=\"state.rush?activateRush():modal='rushConfirm'\">{{t",
+          "sha256": "e38baa6c22b2281ddb75f60c7651a1b0ed67b423f8ae91feed25e1086a891e9d"
+        },
+        {
+          "path": "D:\\Game\\Gold Of Olympus\\src\\game\\Game.vue",
+          "label": "src/game/Game.vue",
+          "line": 134,
+          "needle": "function adjustBet(",
+          "excerpt": "function adjustBet(direction:number){const i=BETS.indexOf(state.value.bet);const n=BETS[Math.max(0,Math.min(BETS.length-1,i+direction))];if(n!==undefined)setBet(n);}",
+          "sha256": "e38baa6c22b2281ddb75f60c7651a1b0ed67b423f8ae91feed25e1086a891e9d"
+        }
+      ],
+      "video": [
+        {
+          "id": "F017",
+          "start": 20,
+          "end": 28,
+          "time": "00:20–00:28",
+          "title": "BonusRush激活操作"
+        },
+        {
+          "id": "F018",
+          "start": 29,
+          "end": 36,
+          "time": "00:29–00:36",
+          "title": "100倍购买免费操作"
+        },
+        {
+          "id": "T004",
+          "start": 20,
+          "end": 25,
+          "time": "00:20–00:25",
+          "title": "BonusRush购买页与激活确认"
+        }
+      ],
+      "evidence_level": "源码/实现静态对照；视频对应片段复核"
+    },
+    {
+      "id": "A17",
+      "priority": "P2",
+      "status": "部分还原",
+      "title": "启动后的介绍轮播与Logo/火炬变换",
+      "original": "原介绍3.5秒自动换页，可左右切换，图卡0.8秒位移；logo_png缩放到0.46，四火炬分时/分比例入场。",
+      "current": "有神殿、云、Logo、两页文字和圆点，但没有自动轮播/左右滑动；Logo播放loop，火炬统一比例。",
+      "impact": "原素材已接，但版式、图卡内容和入场节奏仍不同。",
+      "video_ids": [
+        "T002"
+      ],
+      "acceptance": "同入场阶段核对Logo状态、挂点、火炬比例、自动换页和箭头。启动白块已修复，不再算本项缺口。",
+      "source_refs": [
+        {
+          "path": "D:\\Game\\136_Gold_Of_Olympus_资源包\\code\\modules\\38693_ChangePanel_sortableChildren_interactive.js",
+          "label": "code/modules/38693_ChangePanel_sortableChildren_interactive.js",
+          "line": 215,
+          "needle": "showScene0()",
+          "excerpt": "    showScene0() {",
+          "sha256": "5efa1c73e716dc796417b0f2cd558761e66022f632d4e6a3d24999ba32f3e61e"
+        },
+        {
+          "path": "D:\\Game\\136_Gold_Of_Olympus_资源包\\code\\modules\\38693_ChangePanel_sortableChildren_interactive.js",
+          "label": "code/modules/38693_ChangePanel_sortableChildren_interactive.js",
+          "line": 139,
+          "needle": "changeContent(",
+          "excerpt": "    changeContent(t = \"right\") {",
+          "sha256": "5efa1c73e716dc796417b0f2cd558761e66022f632d4e6a3d24999ba32f3e61e"
+        }
+      ],
+      "local_refs": [
+        {
+          "path": "D:\\Game\\Gold Of Olympus\\src\\shared\\FeatureOverlay.vue",
+          "label": "src/shared/FeatureOverlay.vue",
+          "line": 25,
+          "needle": "name:'zs_loading',animation:'loop'",
+          "excerpt": "    {name:'zs_loading',animation:'loop',loop:true},",
+          "sha256": "35316c73ee92a4e8ae838af16e3be137ec8a3d9b31634249b7dc7d90c0edb817"
+        },
+        {
+          "path": "D:\\Game\\Gold Of Olympus\\src\\shared\\FeatureOverlay.vue",
+          "label": "src/shared/FeatureOverlay.vue",
+          "line": 105,
+          "needle": "page=0",
+          "excerpt": "      <nav><button @click=\"page=0\" :class=\"{active:page===0}\" :aria-label=\"t('freeSpins')\"></button><button @click=\"page=1\" :class=\"{active:page===1}\" :aria-label=\"t('multiplier')\"></button></nav>",
+          "sha256": "35316c73ee92a4e8ae838af16e3be137ec8a3d9b31634249b7dc7d90c0edb817"
+        }
+      ],
+      "video": [
+        {
+          "id": "T002",
+          "start": 8,
+          "end": 15,
+          "time": "00:08–00:15",
+          "title": "神殿入场与介绍轮播"
+        }
+      ],
+      "evidence_level": "源码/实现静态对照；视频对应片段复核"
+    },
+    {
+      "id": "A18",
+      "priority": "P2",
+      "status": "部分还原",
+      "title": "免费介绍的原文案及文字版式",
+      "original": "原有transitionTitle/Content专用词条，讲述宙斯雷暴与更多倍率；文字按骨骼挂点、原字号/渐变/阴影排版。",
+      "current": "三层原Spine、骨骼跟随及4秒自动/放大退出已做，但正文复用了ruleBonus，版式、字号和渐变为手写近似。",
+      "impact": "不能把面板骨骼相同等同于整页原样还原。",
+      "video_ids": [
+        "T008"
+      ],
+      "acceptance": "保留已实现三层及挂点；用原官方en/id词条和同语言截图核对，中文/缅甸语翻译单独校审。",
+      "source_refs": [
+        {
+          "path": "D:\\Game\\136_Gold_Of_Olympus_资源包\\code\\modules\\38693_ChangePanel_sortableChildren_interactive.js",
+          "label": "code/modules/38693_ChangePanel_sortableChildren_interactive.js",
+          "line": 20,
+          "needle": "languageChanged()",
+          "excerpt": "    languageChanged() {",
+          "sha256": "5efa1c73e716dc796417b0f2cd558761e66022f632d4e6a3d24999ba32f3e61e"
+        },
+        {
+          "path": "D:\\Game\\136_Gold_Of_Olympus_资源包\\code\\modules\\38693_ChangePanel_sortableChildren_interactive.js",
+          "label": "code/modules/38693_ChangePanel_sortableChildren_interactive.js",
+          "line": 36,
+          "needle": "playOpenAnim()",
+          "excerpt": "    playOpenAnim() {",
+          "sha256": "5efa1c73e716dc796417b0f2cd558761e66022f632d4e6a3d24999ba32f3e61e"
+        }
+      ],
+      "local_refs": [
+        {
+          "path": "D:\\Game\\Gold Of Olympus\\src\\shared\\FeatureOverlay.vue",
+          "label": "src/shared/FeatureOverlay.vue",
+          "line": 100,
+          "needle": "t('ruleBonus')",
+          "excerpt": "      <p>{{t('ruleBonus')}}</p><small>{{t('tapContinue')}}</small>",
+          "sha256": "35316c73ee92a4e8ae838af16e3be137ec8a3d9b31634249b7dc7d90c0edb817"
+        },
+        {
+          "path": "D:\\Game\\Gold Of Olympus\\src\\shared\\FeatureOverlay.vue",
+          "label": "src/shared/FeatureOverlay.vue",
+          "line": 118,
+          "needle": ".source-free-copy",
+          "excerpt": "y-fg{z-index:1}.summary>.native-spine-canvas{z-index:2}.source-free-copy{position:absolute;left:0;top:0;width:0;height:0;opacity:0;pointer-events:none;text-align:center;filter:drop-shadow(0 3px 3px #132537)}.source-free-copy h2{position:absolute;left:-350px;top:-309px;width:700px;height:108px;margin:0;display:flex;align-items:cent",
+          "sha256": "35316c73ee92a4e8ae838af16e3be137ec8a3d9b31634249b7dc7d90c0edb817"
+        }
+      ],
+      "video": [
+        {
+          "id": "T008",
+          "start": 35,
+          "end": 43,
+          "time": "00:35–00:43",
+          "title": "第1轮免费介绍与场景切换"
+        }
+      ],
+      "evidence_level": "源码/实现静态对照；视频对应片段复核"
+    },
+    {
+      "id": "A19",
+      "priority": "P2",
+      "status": "部分还原",
+      "title": "大奖粒子、碎片、数字脉动和退场",
+      "original": "四档原骨骼/位图/阈值之外，还有三组原粒子发射器、按档位密度、固定碎片布局、数字呼吸/冲击、底层模糊和1秒淡出。",
+      "current": "四档骨骼、阈值、滚数时长、定屏和位图已接；金币是26张CSS循环下落，缺原粒子参数、碎片布局与数字/场景细节，退场近似。",
+      "impact": "主要徽章很接近，但持续表现并非原粒子/时序。",
+      "video_ids": [
+        "F009",
+        "F010",
+        "F027"
+      ],
+      "acceptance": "优先按BIG/SUPER视频核对粒子、碎片与停屏；MEGA/EPIC按源码验收，视频缺明确样本。",
+      "source_refs": [
+        {
+          "path": "D:\\Game\\136_Gold_Of_Olympus_资源包\\code\\modules\\62848_BigWinPanel_position.js",
+          "label": "code/modules/62848_BigWinPanel_position.js",
+          "line": 132,
+          "needle": "addParticle()",
+          "excerpt": "    addParticle() {",
+          "sha256": "ea2251b97d875e1dd3ec3bf01702553268f913f3959fb1b5dbed94624b8fc28b"
+        },
+        {
+          "path": "D:\\Game\\136_Gold_Of_Olympus_资源包\\code\\modules\\62848_BigWinPanel_position.js",
+          "label": "code/modules/62848_BigWinPanel_position.js",
+          "line": 151,
+          "needle": "jet(t)",
+          "excerpt": "    jet(t) {",
+          "sha256": "ea2251b97d875e1dd3ec3bf01702553268f913f3959fb1b5dbed94624b8fc28b"
+        },
+        {
+          "path": "D:\\Game\\136_Gold_Of_Olympus_资源包\\code\\modules\\48347_BigWinView.js",
+          "label": "code/modules/48347_BigWinView.js",
+          "line": 41,
+          "needle": "onPlayAnimation(t)",
+          "excerpt": "    onPlayAnimation(t) {",
+          "sha256": "cfceca0715fe6041a029e9ca59f015e21e6b03a563c4c0f178e50c1da5022939"
+        },
+        {
+          "path": "D:\\Game\\136_Gold_Of_Olympus_资源包\\code\\modules\\14724_GoldOfOlympusView_zIndex_visible.js",
+          "label": "code/modules/14724_GoldOfOlympusView_zIndex_visible.js",
+          "line": 872,
+          "needle": "blurGameScene()",
+          "excerpt": "    blurGameScene() {",
+          "sha256": "4dca50cc70138fb9f444a7c19783f75fd3df3fb5206f608138b73a86f15b7106"
+        }
+      ],
+      "local_refs": [
+        {
+          "path": "D:\\Game\\Gold Of Olympus\\src\\shared\\FeatureOverlay.vue",
+          "label": "src/shared/FeatureOverlay.vue",
+          "line": 111,
+          "needle": "v-for=\"n in 26\"",
+          "excerpt": "     <div class=\"source-coins\" aria-hidden=\"true\"><img v-for=\"n in 26\" :key=\"n\" :src=\"art(n%8===0?`${kind==='bigwin'?['','big','super','mega','epic'][tier]:'big'}${n%3}`:`bigwin_gold${n%5}`)\" :style=\"{'--x':`${(n*137)%1080}px`,'--drift':`${n%2?110:-100}px`,'--duration':`${2.6+(n%7)*.3}s`,'--delay':`${-(n%11)*.4}s`,'--size':`${65",
+          "sha256": "35316c73ee92a4e8ae838af16e3be137ec8a3d9b31634249b7dc7d90c0edb817"
+        },
+        {
+          "path": "D:\\Game\\Gold Of Olympus\\src\\shared\\FeatureOverlay.vue",
+          "label": "src/shared/FeatureOverlay.vue",
+          "line": 118,
+          "needle": "@keyframes gold-rain",
+          "excerpt": "ng .source-win-number{opacity:0;transition:opacity .5s}@keyframes gold-rain{to{transform:translate(var(--drift),2600px) rotate(500deg)}}@keyframes intro-copy{from{opacity:0}to{opacity:1}}@media(prefers-reduced-motion:reduce){.source-coins img{animation:none;display:none}}",
+          "sha256": "35316c73ee92a4e8ae838af16e3be137ec8a3d9b31634249b7dc7d90c0edb817"
+        }
+      ],
+      "video": [
+        {
+          "id": "F009",
+          "start": 65,
+          "end": 81,
+          "time": "01:05–01:21",
+          "title": "新球叠加旧倍率并进入SUPER_WIN"
+        },
+        {
+          "id": "F010",
+          "start": 94,
+          "end": 105,
+          "time": "01:34–01:45",
+          "title": "BIG_WIN入场滚数退出"
+        },
+        {
+          "id": "F027",
+          "start": 1184,
+          "end": 1198,
+          "time": "19:44–19:58",
+          "title": "末段BIG_WIN完整展示"
+        }
+      ],
+      "evidence_level": "源码/实现静态对照；视频对应片段复核"
+    },
+    {
+      "id": "A20",
+      "priority": "P2",
+      "status": "部分还原",
+      "title": "总赢页微动、数字弹性及联动退场",
+      "original": "总赢两秒滚数、缩放弹入、最终弹跳、List碎片轻摆；退出联动普通场景，整体淡出与音乐渐变。",
+      "current": "原场景/前后云、火炬、光效/标题/位图/两秒滚数已接，但碎片改通用金币雨，数字缺原弹性和List微摆，退出主要淡数字后移除。",
+      "impact": "静态构图接近，动效和场景恢复细节仍简化。",
+      "video_ids": [
+        "T014",
+        "F016"
+      ],
+      "acceptance": "对照总赢0→最终值、定屏/首次点击、最后收取和普通场景恢复；自动8秒分支另见A01。",
+      "source_refs": [
+        {
+          "path": "D:\\Game\\136_Gold_Of_Olympus_资源包\\code\\modules\\92181_EndPanel.js",
+          "label": "code/modules/92181_EndPanel.js",
+          "line": 32,
+          "needle": "onPostShowHandler()",
+          "excerpt": "    onPostShowHandler() {",
+          "sha256": "8067fa2037ea0f392d5c476ed1a4700e92bf4bbddc085cf7562f1e40ab7339f1"
+        },
+        {
+          "path": "D:\\Game\\136_Gold_Of_Olympus_资源包\\code\\modules\\97631_EndView.js",
+          "label": "code/modules/97631_EndView.js",
+          "line": 47,
+          "needle": "onPlayAnimation(t)",
+          "excerpt": "    onPlayAnimation(t) {",
+          "sha256": "ef981bdd4e12181d38b4172ee43b4596718d45cc9b6e933d5d8ffcb1af8f49b2"
+        }
+      ],
+      "local_refs": [
+        {
+          "path": "D:\\Game\\Gold Of Olympus\\src\\shared\\FeatureOverlay.vue",
+          "label": "src/shared/FeatureOverlay.vue",
+          "line": 58,
+          "needle": "props.kind==='summary'?2",
+          "excerpt": "    if(!finished.value){const duration=props.kind==='summary'?2:bigWinDuration(props.amount,props.bet);const fraction=Math.min(1,time/Math.max(.1,duration));displayed.value=Math.round(props.amount*(props.kind==='summary'?Math.sin(fraction*Math.PI/2):fraction));if(fraction===1)finishCounter(spines);}",
+          "sha256": "35316c73ee92a4e8ae838af16e3be137ec8a3d9b31634249b7dc7d90c0edb817"
+        },
+        {
+          "path": "D:\\Game\\Gold Of Olympus\\src\\shared\\FeatureOverlay.vue",
+          "label": "src/shared/FeatureOverlay.vue",
+          "line": 118,
+          "needle": ".source-feature.closing .source-win-number",
+          "excerpt": "o-copy{opacity:0;animation:none;transition:opacity .4s}.source-feature.closing .source-win-number{opacity:0;transition:opacity .5s}@keyframes gold-rain{to{transform:translate(var(--drift),2600px) rotate(500deg)}}@keyframes intro-copy{from{opacity:0}to{opacity:1}}@media(prefers-reduced-motion:reduce){.source-coins img{animation:none;display:none}}",
+          "sha256": "35316c73ee92a4e8ae838af16e3be137ec8a3d9b31634249b7dc7d90c0edb817"
+        }
+      ],
+      "video": [
+        {
+          "id": "T014",
+          "start": 115,
+          "end": 121,
+          "time": "01:55–02:01",
+          "title": "总赢105点50与收取"
+        },
+        {
+          "id": "F016",
+          "start": 104,
+          "end": 123,
+          "time": "01:44–02:03",
+          "title": "免费最后一局_总赢滚数_返回"
+        }
+      ],
+      "evidence_level": "源码/实现静态对照；视频对应片段复核"
+    },
+    {
+      "id": "A21",
+      "priority": "边界",
+      "status": "试玩边界",
+      "title": "前端余额/赢额逐局更新节奏",
+      "original": "原前端接收每局结果，在各阶段更新balance/totalFreeSpinScore，并对赢额做0.4秒滚数和弹跳；视频免费中余额逐局变化。",
+      "current": "本地预生成整轮并仅最终settle一次，免费过程余额停留在扣款后值，顶部/底部多数数字直接赋值。",
+      "impact": "与原显示节奏不同，但这是已确认本地试玩账本模型的取舍，不能据此断言多扣/少派奖。",
+      "video_ids": [
+        "F007",
+        "F008"
+      ],
+      "acceptance": "后续可在不破坏pending/幂等保护的前提下设计逐局展示余额；权威结算仍服从合法结果，不凭动画重算钱。",
+      "source_refs": [
+        {
+          "path": "D:\\Game\\136_Gold_Of_Olympus_资源包\\code\\modules\\70480_NewControllerPanel_AutoSpinState_SpinMode.js",
+          "label": "code/modules/70480_NewControllerPanel_AutoSpinState_SpinMode.js",
+          "line": 298,
+          "needle": "setWinNum(t, e)",
+          "excerpt": "    setWinNum(t, e) {",
+          "sha256": "7bf0888bcd4c84d73d8857b68639b44b60a20ae9f0823ab5935e7066be34ed7b"
+        },
+        {
+          "path": "D:\\Game\\136_Gold_Of_Olympus_资源包\\code\\modules\\70480_NewControllerPanel_AutoSpinState_SpinMode.js",
+          "label": "code/modules/70480_NewControllerPanel_AutoSpinState_SpinMode.js",
+          "line": 293,
+          "needle": "setBalanceNum(t, e)",
+          "excerpt": "    setBalanceNum(t, e) {",
+          "sha256": "7bf0888bcd4c84d73d8857b68639b44b60a20ae9f0823ab5935e7066be34ed7b"
+        }
+      ],
+      "local_refs": [
+        {
+          "path": "D:\\Game\\Gold Of Olympus\\src\\game\\Game.vue",
+          "label": "src/game/Game.vue",
+          "line": 216,
+          "needle": "state.value=settle(",
+          "excerpt": "    state.value=settle(state.value,round.id);",
+          "sha256": "e38baa6c22b2281ddb75f60c7651a1b0ed67b423f8ae91feed25e1086a891e9d"
+        },
+        {
+          "path": "D:\\Game\\Gold Of Olympus\\src\\game\\ledger.ts",
+          "label": "src/game/ledger.ts",
+          "line": 29,
+          "needle": "export function settle(",
+          "excerpt": "export function settle(state: State, id: string, storage: Pick<Storage, 'setItem'> = localStorage): State {",
+          "sha256": "7514dc2c8edb8a913f869c9062ed8e8179d6c474e95f6ecf4bf9429b70a02ccb"
+        }
+      ],
+      "video": [
+        {
+          "id": "F007",
+          "start": 43,
+          "end": 57,
+          "time": "00:43–00:57",
+          "title": "免费首颗绿球_累计从零到5"
+        },
+        {
+          "id": "F008",
+          "start": 58,
+          "end": 66,
+          "time": "00:58–01:06",
+          "title": "免费已有倍率但无新球"
+        }
+      ],
+      "evidence_level": "源码/实现静态对照；视频对应片段复核"
+    },
+    {
+      "id": "A22",
+      "priority": "P2",
+      "status": "部分还原",
+      "title": "历史列表、明细分步与回放入口",
+      "original": "原列表有日期/时间、交易ID、投注、收益、页汇总；明细按parentId/subId切步及每步mesh，支持回放入口。",
+      "current": "只保留本地20个完整回合的时间、花费、总赢；明细每个Spin只显示最后step盘面，无逐级联切步、原页汇总/导航或回放入口。",
+      "impact": "有历史页，但原前端历史结构和展示没有还原；真实历史/回放服务另外属于接口边界。",
+      "video_ids": [
+        "T018",
+        "F021"
+      ],
+      "acceptance": "先用本地结果补齐原表格、日期/交易/总计与级联分步UI；真实查询和回放URL接入另列。",
+      "source_refs": [
+        {
+          "path": "D:\\Game\\136_Gold_Of_Olympus_资源包\\code\\modules\\19490_createDarkPopup_HistoryPanel.js",
+          "label": "code/modules/19490_createDarkPopup_HistoryPanel.js",
+          "line": 90,
+          "needle": "rowDataRefresh()",
+          "excerpt": "    rowDataRefresh() {",
+          "sha256": "78368c130e2dd14c360ac7bfd193b1e8a95294aeb45b47445dc0b8cabcef53db"
+        },
+        {
+          "path": "D:\\Game\\136_Gold_Of_Olympus_资源包\\code\\modules\\19490_createDarkPopup_HistoryPanel.js",
+          "label": "code/modules/19490_createDarkPopup_HistoryPanel.js",
+          "line": 153,
+          "needle": "updateHistoryRound()",
+          "excerpt": "    updateHistoryRound() {",
+          "sha256": "78368c130e2dd14c360ac7bfd193b1e8a95294aeb45b47445dc0b8cabcef53db"
+        },
+        {
+          "path": "D:\\Game\\136_Gold_Of_Olympus_资源包\\code\\modules\\34324_GameHistoryPanel.js",
+          "label": "code/modules/34324_GameHistoryPanel.js",
+          "line": 20,
+          "needle": "updateHistoryDetailUI()",
+          "excerpt": "    updateHistoryDetailUI() {",
+          "sha256": "a9580ff010087038400f5309501ebac6cd0cb5d98aa3dc0d6a9751b214809e68"
+        }
+      ],
+      "local_refs": [
+        {
+          "path": "D:\\Game\\Gold Of Olympus\\src\\game\\Game.vue",
+          "label": "src/game/Game.vue",
+          "line": 332,
+          "needle": "modal==='history'",
+          "excerpt": "              <template v-else-if=\"modal==='history'\"><p v-if=\"!state.history.length\" class=\"empty-history\">{{t('noHistory')}}</p><div v-else class=\"history-list\"><button v-for=\"item in state.history\" :key=\"item.round.id\" @click=\"selectedHistory=item;modal='historyDetail'\"><span><b>{{new Date(item.round.created",
+          "sha256": "e38baa6c22b2281ddb75f60c7651a1b0ed67b423f8ae91feed25e1086a891e9d"
+        },
+        {
+          "path": "D:\\Game\\Gold Of Olympus\\src\\game\\Game.vue",
+          "label": "src/game/Game.vue",
+          "line": 333,
+          "needle": "spin.steps[spin.steps.length-1]",
+          "excerpt": "an></h3><div class=\"mini-board\"><div v-for=\"(col,c) in spin.steps[spin.steps.length-1]!.board\" :key=\"c\"><div v-for=\"tile in col\" :key=\"tile.id\"><img :src=\"tile.symbol===10?multiplierArt(tile.multiplier!):symbolArt(tile.symbol)\" alt=\"\"><b v-if=\"tile.symbol===10\">×{{tile.multiplier}}</b></div></div></div><p>{{t('multiplier')}} ×{{spin.multiplier}",
+          "sha256": "e38baa6c22b2281ddb75f60c7651a1b0ed67b423f8ae91feed25e1086a891e9d"
+        },
+        {
+          "path": "D:\\Game\\Gold Of Olympus\\src\\game\\ledger.ts",
+          "label": "src/game/ledger.ts",
+          "line": 18,
+          "needle": ".slice(0,20)",
+          "excerpt": "Round(h.round) && Number.isSafeInteger(h.balanceAfter)).slice(0,20);",
+          "sha256": "7514dc2c8edb8a913f869c9062ed8e8179d6c474e95f6ecf4bf9429b70a02ccb"
+        }
+      ],
+      "video": [
+        {
+          "id": "T018",
+          "start": 149,
+          "end": 159,
+          "time": "02:29–02:39",
+          "title": "历史记录列表与滚动"
+        },
+        {
+          "id": "F021",
+          "start": 148,
+          "end": 160,
+          "time": "02:28–02:40",
+          "title": "历史列表浏览与关闭"
+        }
+      ],
+      "evidence_level": "源码/实现静态对照；视频对应片段复核"
+    },
+    {
+      "id": "A23",
+      "priority": "P2",
+      "status": "部分还原",
+      "title": "赔付表与完整规则内容/版式",
+      "original": "原en的payTableTextArr有23个富文本节点，含信息、赔付、如何中奖、倍率、宙斯之力、购买等，配图和布局由原PayTablePanel渲染。",
+      "current": "赔率档位已按原表，但规则只留6条摘要和九类赔率格；没有复用完整官方规则页结构与图片。",
+      "impact": "赔率正确不代表规则页完整，购买/倍率等解释和阅读体验仍差异明显。",
+      "video_ids": [
+        "F020",
+        "T017"
+      ],
+      "acceptance": "按原章节逐项对照内容、图片与滚动；原厂RTP只作为来源资料，不能宣称本地试玩达到同一RTP。",
+      "source_refs": [
+        {
+          "path": "D:\\Game\\136_Gold_Of_Olympus_资源包\\code\\modules\\21908_PayTablePanel_align_interactive.js",
+          "label": "code/modules/21908_PayTablePanel_align_interactive.js",
+          "line": 22,
+          "needle": "init(",
+          "excerpt": "    init(t, e, i) {",
+          "sha256": "573887e349c00cf2379124ad3d8fbb447cd5c19c9a954d59857a9047ee89be7b"
+        },
+        {
+          "path": "D:\\Game\\136_Gold_Of_Olympus_资源包\\code\\modules\\60714_GamePayTablePanel.js",
+          "label": "code/modules/60714_GamePayTablePanel.js",
+          "line": 11,
+          "needle": "init(",
+          "excerpt": "    init(t, e, i) {",
+          "sha256": "0ac82d05fdc7b7799b77debf022eddd0e4f3f329d362954e7e3f746949dde07b"
+        }
+      ],
+      "local_refs": [
+        {
+          "path": "D:\\Game\\Gold Of Olympus\\src\\game\\Game.vue",
+          "label": "src/game/Game.vue",
+          "line": 330,
+          "needle": "modal==='paytable'",
+          "excerpt": "              <template v-else-if=\"modal==='paytable'\"><p class=\"muted-text\">{{t('payout')}}</p><div class=\"payout-grid\"><div v-for=\"(pay,i) in PAYTABLE\" :key=\"i\" class=\"payout-item\"><img :src=\"symbolArt(i)\" alt=\"\"><p>8–9 <b>×{{pay[0]}}</b></p><p>10–11 <b>×{{pay[1]}}</b></p><p>12–30 <b>×{{pay[2]}}</b></p></div><",
+          "sha256": "e38baa6c22b2281ddb75f60c7651a1b0ed67b423f8ae91feed25e1086a891e9d"
+        },
+        {
+          "path": "D:\\Game\\Gold Of Olympus\\src\\game\\Game.vue",
+          "label": "src/game/Game.vue",
+          "line": 331,
+          "needle": "['ruleAny','ruleMulti','ruleFree'",
+          "excerpt": " Olympus\"><h3>{{t('zeusPower')}}</h3><p v-for=\"key in (['ruleAny','ruleMulti','ruleFree','ruleBonus','ruleMax','ruleDemo'] as Key[])\" :key=\"key\">{{t(key)}}</p><div class=\"rules-multipliers\"><img :src=\"art('icon_multiple')\" alt=\"\"><p>×2 · ×3 · ×4 · ×5 · ×6 · ×8 · ×10 · ×12 · ×15 · ×20 · ×25 · ×50 · ×100 · ×250 · ×500</p></div></template>",
+          "sha256": "e38baa6c22b2281ddb75f60c7651a1b0ed67b423f8ae91feed25e1086a891e9d"
+        }
+      ],
+      "video": [
+        {
+          "id": "F020",
+          "start": 134,
+          "end": 150,
+          "time": "02:14–02:30",
+          "title": "规则和赔付表浏览"
+        },
+        {
+          "id": "T017",
+          "start": 134,
+          "end": 149,
+          "time": "02:14–02:29",
+          "title": "赔付表与规则滚动"
+        }
+      ],
+      "evidence_level": "源码/实现静态对照；视频对应片段复核"
+    },
+    {
+      "id": "A24",
+      "priority": "P2",
+      "status": "部分还原",
+      "title": "主盘面四组提示及免费专属提示",
+      "original": "普通/免费各4组含符号图的提示，按update帧周期1秒交叉淡入，含4Scatter触发/3Scatter追加等。",
+      "current": "普通只在idle时每5秒切两个纯文本提示，免费未中奖时固定Logo，没有原四组与交叉淡入。",
+      "impact": "顶部中央信息内容及循环状态未还原。",
+      "video_ids": [
+        "T003",
+        "F017",
+        "F008"
+      ],
+      "acceptance": "普通/免费各完整循环一遍，核对图文组合、持续状态与中奖后恢复。",
+      "source_refs": [
+        {
+          "path": "D:\\Game\\136_Gold_Of_Olympus_资源包\\code\\modules\\94659_SceneComp_visible_sortableChildren.js",
+          "label": "code/modules/94659_SceneComp_visible_sortableChildren.js",
+          "line": 123,
+          "needle": "switchTitleTxt()",
+          "excerpt": "    switchTitleTxt() {",
+          "sha256": "046336aa2bfbbd21dba260cb9e963bcb6653995e6ba5de9c2f65baf9a7b3554f"
+        },
+        {
+          "path": "D:\\Game\\136_Gold_Of_Olympus_资源包\\code\\modules\\94659_SceneComp_visible_sortableChildren.js",
+          "label": "code/modules/94659_SceneComp_visible_sortableChildren.js",
+          "line": 42,
+          "needle": "languageChanged()",
+          "excerpt": "    languageChanged() {",
+          "sha256": "046336aa2bfbbd21dba260cb9e963bcb6653995e6ba5de9c2f65baf9a7b3554f"
+        }
+      ],
+      "local_refs": [
+        {
+          "path": "D:\\Game\\Gold Of Olympus\\src\\game\\Game.vue",
+          "label": "src/game/Game.vue",
+          "line": 267,
+          "needle": "hintTimer=setInterval",
+          "excerpt": "  hintTimer=setInterval(()=>{if(!busy.value&&!document.hidden)idleHint.value=!idleHint.value;},5000);",
+          "sha256": "e38baa6c22b2281ddb75f60c7651a1b0ed67b423f8ae91feed25e1086a891e9d"
+        },
+        {
+          "path": "D:\\Game\\Gold Of Olympus\\src\\game\\Game.vue",
+          "label": "src/game/Game.vue",
+          "line": 283,
+          "needle": "class=\"board-heading\"",
+          "excerpt": "          <div class=\"board-heading\"><template v-if=\"phase==='multiplier'\"><span>{{money(tumble)}} × {{appliedMultiplier}}</span><strong>{{money(multipliedWin)}}</strong></template><template v-else-if=\"tumble>0\"><span>{{t('tumbleWin')}}</span><strong>{{money(tumble)}}</strong></template><templat",
+          "sha256": "e38baa6c22b2281ddb75f60c7651a1b0ed67b423f8ae91feed25e1086a891e9d"
+        }
+      ],
+      "video": [
+        {
+          "id": "T003",
+          "start": 15,
+          "end": 20,
+          "time": "00:15–00:20",
+          "title": "普通主界面待机"
+        },
+        {
+          "id": "F017",
+          "start": 20,
+          "end": 28,
+          "time": "00:20–00:28",
+          "title": "BonusRush激活操作"
+        },
+        {
+          "id": "F008",
+          "start": 58,
+          "end": 66,
+          "time": "00:58–01:06",
+          "title": "免费已有倍率但无新球"
+        }
+      ],
+      "evidence_level": "源码/实现静态对照；视频对应片段复核"
+    },
+    {
+      "id": "A25",
+      "priority": "P2",
+      "status": "部分还原",
+      "title": "音效事件、分档及音乐交叉淡变",
+      "original": "源码明确调用中奖滚数number_scroll、win_change_0/1/2、两种角色预告声、介绍箭头和购买确认声；大奖先播music_bigwin再按时长交叉到music_bigwin2。",
+      "current": "已接主要音乐/落停/连消等，但上述部分事件未挂接；落球声音档位按当前自定阈值；大奖按档位二选一音乐，切换多为立即pause/play。",
+      "impact": "已经复制48个MP3，不代表原声触发点、分档、音量/淡变均还原。",
+      "video_ids": [
+        "F001",
+        "F009",
+        "F017",
+        "T002"
+      ],
+      "acceptance": "逐事件对照源配置与调用时点；本轮未逐声源听辨，不把静态映射说成混音已逐声匹配。",
+      "source_refs": [
+        {
+          "path": "D:\\Game\\136_Gold_Of_Olympus_资源包\\code\\modules\\44125_ChessValue_changeViewFirstClose.js",
+          "label": "code/modules/44125_ChessValue_changeViewFirstClose.js",
+          "line": 204,
+          "needle": "gameSoundsConfig",
+          "excerpt": "      }, this.gameSoundsConfig = {",
+          "sha256": "dd5cc6f5b762df8ce55dde58958b58a33fd4a0e16ce3703ff14e4e0e13c2ca38"
+        },
+        {
+          "path": "D:\\Game\\136_Gold_Of_Olympus_资源包\\code\\modules\\14724_GoldOfOlympusView_zIndex_visible.js",
+          "label": "code/modules/14724_GoldOfOlympusView_zIndex_visible.js",
+          "line": 552,
+          "needle": "winNumber_scroll",
+          "excerpt": "             let t = this.ctrl.config.gameSoundsConfig.winNumber_scroll;",
+          "sha256": "4dca50cc70138fb9f444a7c19783f75fd3df3fb5206f608138b73a86f15b7106"
+        },
+        {
+          "path": "D:\\Game\\136_Gold_Of_Olympus_资源包\\code\\modules\\85384_GameControllerPanel.js",
+          "label": "code/modules/85384_GameControllerPanel.js",
+          "line": 85,
+          "needle": "setWinNum(t, e)",
+          "excerpt": "    setWinNum(t, e) {",
+          "sha256": "81d01e8cd5432a6d0169451298ffefb18b05d38686359ef0f300613e263d5b72"
+        },
+        {
+          "path": "D:\\Game\\136_Gold_Of_Olympus_资源包\\code\\modules\\48347_BigWinView.js",
+          "label": "code/modules/48347_BigWinView.js",
+          "line": 75,
+          "needle": "playBigWinLoop()",
+          "excerpt": "    playBigWinLoop() {",
+          "sha256": "cfceca0715fe6041a029e9ca59f015e21e6b03a563c4c0f178e50c1da5022939"
+        }
+      ],
+      "local_refs": [
+        {
+          "path": "D:\\Game\\Gold Of Olympus\\src\\audio\\audio.ts",
+          "label": "src/audio/audio.ts",
+          "line": 26,
+          "needle": "featureTrack(kind",
+          "excerpt": "  featureTrack(kind:string,tier=1){",
+          "sha256": "96020d17cf2b8379eb547a1717353afab7fc801853536faf51850875f69de4ff"
+        },
+        {
+          "path": "D:\\Game\\Gold Of Olympus\\src\\game\\Game.vue",
+          "label": "src/game/Game.vue",
+          "line": 159,
+          "needle": "symbol_appear_multiple_",
+          "excerpt": "    if(balls.length)audio.play(`symbol_appear_multiple_${Math.min(3,balls[0]!.multiplier!>=20?3:balls[0]!.multiplier!>=10?2:1)}`,.4);",
+          "sha256": "e38baa6c22b2281ddb75f60c7651a1b0ed67b423f8ae91feed25e1086a891e9d"
+        }
+      ],
+      "video": [
+        {
+          "id": "F001",
+          "start": 182,
+          "end": 192,
+          "time": "03:02–03:12",
+          "title": "普通起转_空盘_逐列落停"
+        },
+        {
+          "id": "F009",
+          "start": 65,
+          "end": 81,
+          "time": "01:05–01:21",
+          "title": "新球叠加旧倍率并进入SUPER_WIN"
+        },
+        {
+          "id": "F017",
+          "start": 20,
+          "end": 28,
+          "time": "00:20–00:28",
+          "title": "BonusRush激活操作"
+        },
+        {
+          "id": "T002",
+          "start": 8,
+          "end": 15,
+          "time": "00:08–00:15",
+          "title": "神殿入场与介绍轮播"
+        }
+      ],
+      "evidence_level": "源码/实现静态对照；视频对应片段复核"
+    }
+  ],
+  "scope_boundaries": [
+    {
+      "id": "S01",
+      "title": "桌面原生横屏/PC布局",
+      "status": "未实现，扩展范围",
+      "detail": "原版有pc/mobile及1920×1080横版布局、角色和控件重排；当前始终为竖版列加环境背景。视频只有竖版，若本次只验竖屏不应混算核心缺陷。",
+      "evidence": "66008_Game.onWindowResize；14724_GoldOfOlympusView.onChangeSize；src/game/Game.vue.resize"
+    },
+    {
+      "id": "S02",
+      "title": "真实接口驱动的前端状态与回放",
+      "status": "本地试玩边界",
+      "detail": "当前DemoAdapter只生成本地Round，未接原C2S/S2C Spin、级联补落、历史/回放、会话错误和重连数据链路。已明确只做试玩，不能把真实钱包/登录未接当作本轮必须修复；有源码的错误UI仍可另做模拟验收。",
+      "evidence": "23898_GameControl、71333协议模块；src/game/adapter.ts"
+    },
+    {
+      "id": "S03",
+      "title": "全部原语言/货币和平台侧栏",
+      "status": "不作为当前核心缺口",
+      "detail": "原包有10种原游戏语言及货币/URL配置。当前4语言是既定范围；同范围en/id官方词条未完整复用属于A18/A23。录屏左侧平台浮窗与活动栏属于外层壳，不能不加区分地纳入子游戏复刻。",
+      "evidence": "animation-data/goldOfOlympus/langs；25407_mergeOptions；视频02:01–02:09"
+    }
+  ],
+  "verification_limits": [
+    "正式清单192/192、721发布模块和56组Spine来自包内完整性报告，本轮并未重做全站下载或721模块AST等价校验。主要结论来自直接业务模块、27组移动骨骼清单、现有运行代码与指定视频样本。",
+    "bonus_enter.mp3与Reduce_freespin.mp3在当前目录全盘按名称检索仍未找到；属原代码额外引用缺口。不能把这两文件或65条历史404扩大为“主体素材不完整”，更不能作为大部分未还原项的理由。",
+    "免费追加5次、MEGA/EPIC、高级自动完整展开、异常恢复等缺明确视频完整样本；有原源码的分支可以实现，但不能声称已经与视频逐帧一致。最后一次免费剩10次即录屏结束。",
+    "本轮不修改游戏行为、不下注、不重置存档；只打开菜单/自动/购买面板。实际面板检查在450×988，当前build main-7EQvsfE8.js；未进行本轮全量动效/音频逐帧听审。",
+    "25个核对项是审计条目：3个专属分支/动态层未还原、21项部分还原、1项明确试玩边界。不是25个独立BUG，也不能换算为“还原百分比”。"
+  ],
+  "already_present": [
+    "启动页白色角色遮罩已修复；当前初始盘面、6×5及符号映射/赔率档位、Scatter独立派彩、倍率基本规则不能笼统列为未实现。",
+    "15免费、+5次数逻辑、购买100倍与Rush1.2倍、本地账本pending/幂等、自动基本运行已有；此次列的是对应差分，不否认其基础能力。",
+    "免费介绍三层Spine及骨骼跟随、四档大奖阈值/主Spine/numWin位图、总赢云/火炬/光效和滚数已有，仍需补的是详列的原行为。"
+  ],
+  "runtime_baseline": {
+    "src/main.ts": "7c25f63cdcfcd0e223b6da8e9036781683c3faa122535c09d91c79403a138502",
+    "src/app/game.css": "19fc9d0f36d718d7c44bea841acc4747a978cae7dcbcb05ccfaa814709d9e56e",
+    "src/app/source-presentation.css": "5dd47f9f3bf1f61b3bd4e33c1817a8c915177369ecb59a541addcd526017c418",
+    "src/audio/audio.ts": "96020d17cf2b8379eb547a1717353afab7fc801853536faf51850875f69de4ff",
+    "src/game/adapter.ts": "936d853b1d56f7a7a69cfc98ec22453dca1716abcfa2fdce470fdca29c493a09",
+    "src/game/autoplay.ts": "9384be2b21cd2e5f6984ce5b28db7f45f970019b1da6503f1b309eb703e673aa",
+    "src/game/Game.vue": "e38baa6c22b2281ddb75f60c7651a1b0ed67b423f8ae91feed25e1086a891e9d",
+    "src/game/ledger.ts": "7514dc2c8edb8a913f869c9062ed8e8179d6c474e95f6ecf4bf9429b70a02ccb",
+    "src/game/presentation.ts": "15cc253b71a8fa0337489cfb4b6a747d9ab58e3465790ddc982acf0e479ea5a3",
+    "src/game/rules.ts": "7e5642a0b9195b73cd280356f1bb001a671217c06e02befca31237a79c9dd58d",
+    "src/locales/i18n.ts": "226e170bdd331ff5e98b5203005752434494bdc8ed24a5ad2405486f74b7bde8",
+    "src/shared/assets.ts": "8ff83485531431e3b5914677d5cdd6d93221f080846c643745e49a21ca9d41c6",
+    "src/shared/FeatureOverlay.vue": "35316c73ee92a4e8ae838af16e3be137ec8a3d9b31634249b7dc7d90c0edb817",
+    "src/shared/MoneyArt.vue": "c745b17d403cd8f3ac419f31f767992c50469fdf9a5f75d57afc5298515d8918",
+    "src/shared/spine.ts": "00e6d86aa56ff36c07efdc99ba7f8f5738eeaf9ea59a6a0e2b7eb7eaa8510978",
+    "src/shared/SpineCanvas.vue": "70261bcf688bf779d0f5f77e1243d36df4187684c6c64008f13a72465cc0609c"
+  }
+}

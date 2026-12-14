@@ -1,0 +1,129 @@
+{
+  "source": "C:\\Users\\fdsgh\\Desktop\\游戏产考2.mp4",
+  "sha256": "1f95c15e7bff33d5eaaf3f540027a6ed776caa3fdde8565ce7379a5f56799e66",
+  "duration": 366.43,
+  "width": 466,
+  "height": 806,
+  "note": "时间为功能观察窗口，非每一动作的精确帧边界；音效是原源码事件映射，不表示已逐声源听辨。",
+  "segments": [
+    {
+      "start": 0,
+      "end": 6,
+      "title": "介绍页退出、普通盘面建立",
+      "images": "jieshao_b / zs_zhousi / bg_base / frame0",
+      "sounds": "startpage_enter / Maintheme"
+    },
+    {
+      "start": 6,
+      "end": 18,
+      "title": "手动转动、连续中奖与补落",
+      "images": "high1–4 / low / zs_xiaochu",
+      "sounds": "reel_fall_single / symbols_win / symbol_eliminate"
+    },
+    {
+      "start": 18,
+      "end": 24,
+      "title": "购买面板打开与关闭",
+      "images": "BuyBonusView / icon_scatter / 灰色卡片",
+      "sounds": "General button click"
+    },
+    {
+      "start": 24,
+      "end": 36,
+      "title": "普通待机、顶部提示",
+      "images": "logo / panel_frame0",
+      "sounds": "Maintheme"
+    },
+    {
+      "start": 36,
+      "end": 44,
+      "title": "自动旋转设置、极速切换",
+      "images": "NewControllerView / spin_base",
+      "sounds": "Turbo on button"
+    },
+    {
+      "start": 44,
+      "end": 63,
+      "title": "极速普通转动、消除与落入",
+      "images": "low / high / zs_xiaochu",
+      "sounds": "reel_fall_all / symbol_eliminate"
+    },
+    {
+      "start": 63,
+      "end": 70,
+      "title": "菜单与500次自动设置",
+      "images": "new_ic_list / new_ic_sound / new_ic_music",
+      "sounds": "General button click"
+    },
+    {
+      "start": 70,
+      "end": 166,
+      "title": "自动旋转、次数递减、多段连消",
+      "images": "spin_auto / zs_xiaochu / numWin",
+      "sounds": "symbols_win / number_scroll"
+    },
+    {
+      "start": 166,
+      "end": 180,
+      "title": "普通倍率球与最终乘算",
+      "images": "smallbaoshi / zs_zhousi / numBet",
+      "sounds": "multiple_fly / multiple_change / multiple_win"
+    },
+    {
+      "start": 180,
+      "end": 191,
+      "title": "Scatter触发、15次免费介绍与转场",
+      "images": "scatter / zs_game1_jieshao",
+      "sounds": "symbol_winning_scatter_base / introduction_environment"
+    },
+    {
+      "start": 191,
+      "end": 233,
+      "title": "第一轮免费、倍率累计与余次归零",
+      "images": "bg_game1 / frame1 / zs_eff_duobei",
+      "sounds": "music_bonus / multiple_change"
+    },
+    {
+      "start": 233,
+      "end": 240,
+      "title": "总赢11.90与返回普通场景",
+      "images": "zs_total / hw_totalwin / bg_totalwin / numWin",
+      "sounds": "totalwin_enter / totalwin_counter_end"
+    },
+    {
+      "start": 240,
+      "end": 254,
+      "title": "自动恢复、再触发免费",
+      "images": "scatter / spin_auto",
+      "sounds": "reel_fall_all / symbol_winning_scatter_base"
+    },
+    {
+      "start": 254,
+      "end": 261,
+      "title": "第二次免费介绍与蓝色场景进入",
+      "images": "zs_game1_jieshao / bg_game1",
+      "sounds": "introduction_environment / music_bonus"
+    },
+    {
+      "start": 261,
+      "end": 320,
+      "title": "第二轮免费、多次连消、累计倍率",
+      "images": "smallbaoshi / zs_eff_duobei / low",
+      "sounds": "multiple_fly / symbols_win"
+    },
+    {
+      "start": 320,
+      "end": 326,
+      "title": "总赢19.30及返回普通",
+      "images": "zs_total / numWin",
+      "sounds": "totalwin_enter / totalwin_counter_end"
+    },
+    {
+      "start": 326,
+      "end": 366.43,
+      "title": "恢复自动、普通连续转动至录屏结束",
+      "images": "spin_auto / low / high",
+      "sounds": "Maintheme / reel_fall_all"
+    }
+  ]
+}

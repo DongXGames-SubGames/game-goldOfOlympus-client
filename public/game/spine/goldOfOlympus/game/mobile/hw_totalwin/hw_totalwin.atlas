@@ -1,0 +1,195 @@
+
+hw_totalwin.png
+size: 1024,512
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+ranshao/penhuoransha_huoguang
+  rotate: false
+  xy: 2, 105
+  size: 290, 298
+  orig: 307, 311
+  offset: 11, 13
+  index: -1
+ranshao/penhuoranshao_00000_00000
+  rotate: true
+  xy: 435, 2
+  size: 87, 104
+  orig: 120, 186
+  offset: 21, 58
+  index: -1
+ranshao/penhuoranshao_00000_00001
+  rotate: true
+  xy: 219, 2
+  size: 87, 106
+  orig: 120, 186
+  offset: 21, 58
+  index: -1
+ranshao/penhuoranshao_00000_00002
+  rotate: true
+  xy: 111, 15
+  size: 88, 106
+  orig: 120, 186
+  offset: 21, 58
+  index: -1
+ranshao/penhuoranshao_00000_00003
+  rotate: true
+  xy: 2, 15
+  size: 88, 107
+  orig: 120, 186
+  offset: 21, 58
+  index: -1
+ranshao/penhuoranshao_00000_00004
+  rotate: false
+  xy: 489, 292
+  size: 88, 111
+  orig: 120, 186
+  offset: 21, 58
+  index: -1
+ranshao/penhuoranshao_00000_00005
+  rotate: false
+  xy: 924, 181
+  size: 88, 109
+  orig: 120, 186
+  offset: 21, 58
+  index: -1
+ranshao/penhuoranshao_00000_00006
+  rotate: false
+  xy: 579, 292
+  size: 88, 111
+  orig: 120, 186
+  offset: 21, 58
+  index: -1
+ranshao/penhuoranshao_00000_00007
+  rotate: false
+  xy: 384, 181
+  size: 88, 110
+  orig: 120, 186
+  offset: 21, 58
+  index: -1
+ranshao/penhuoranshao_00000_00008
+  rotate: false
+  xy: 669, 292
+  size: 88, 111
+  orig: 120, 186
+  offset: 21, 58
+  index: -1
+ranshao/penhuoranshao_00000_00009
+  rotate: false
+  xy: 474, 180
+  size: 88, 110
+  orig: 120, 186
+  offset: 21, 58
+  index: -1
+ranshao/penhuoranshao_00000_00010
+  rotate: false
+  xy: 564, 180
+  size: 88, 110
+  orig: 120, 186
+  offset: 21, 58
+  index: -1
+ranshao/penhuoranshao_00000_00011
+  rotate: false
+  xy: 759, 292
+  size: 88, 111
+  orig: 120, 186
+  offset: 21, 58
+  index: -1
+ranshao/penhuoranshao_00000_00012
+  rotate: false
+  xy: 849, 292
+  size: 88, 111
+  orig: 120, 186
+  offset: 21, 58
+  index: -1
+ranshao/penhuoranshao_00000_00013
+  rotate: false
+  xy: 294, 188
+  size: 88, 111
+  orig: 120, 186
+  offset: 21, 58
+  index: -1
+ranshao/penhuoranshao_00000_00014
+  rotate: true
+  xy: 406, 91
+  size: 87, 111
+  orig: 120, 186
+  offset: 22, 58
+  index: -1
+ranshao/penhuoranshao_00000_00015
+  rotate: true
+  xy: 519, 91
+  size: 87, 111
+  orig: 120, 186
+  offset: 22, 58
+  index: -1
+ranshao/penhuoranshao_00000_00016
+  rotate: false
+  xy: 654, 180
+  size: 88, 110
+  orig: 120, 186
+  offset: 21, 58
+  index: -1
+ranshao/penhuoranshao_00000_00017
+  rotate: false
+  xy: 744, 180
+  size: 88, 110
+  orig: 120, 186
+  offset: 21, 58
+  index: -1
+ranshao/penhuoranshao_00000_00018
+  rotate: true
+  xy: 632, 91
+  size: 87, 111
+  orig: 120, 186
+  offset: 22, 58
+  index: -1
+ranshao/penhuoranshao_00000_00019
+  rotate: true
+  xy: 745, 91
+  size: 87, 111
+  orig: 120, 186
+  offset: 22, 58
+  index: -1
+ranshao/penhuoranshao_00000_00020
+  rotate: true
+  xy: 858, 91
+  size: 87, 111
+  orig: 120, 186
+  offset: 22, 58
+  index: -1
+ranshao/penhuoranshao_00000_00021
+  rotate: false
+  xy: 834, 180
+  size: 88, 110
+  orig: 120, 186
+  offset: 22, 58
+  index: -1
+ranshao/penhuoranshao_00000_00022
+  rotate: false
+  xy: 398, 293
+  size: 89, 110
+  orig: 120, 186
+  offset: 21, 58
+  index: -1
+ranshao/penhuoranshao_00000_00023
+  rotate: true
+  xy: 294, 91
+  size: 88, 110
+  orig: 120, 186
+  offset: 21, 58
+  index: -1
+ranshao/penhuoranshao_00000_00024
+  rotate: true
+  xy: 327, 2
+  size: 87, 106
+  orig: 120, 186
+  offset: 21, 58
+  index: -1
+tianshishengguang/lizi/tianshi_guangganlizi
+  rotate: false
+  xy: 294, 301
+  size: 102, 102
+  orig: 180, 180
+  offset: 39, 39
+  index: -1
