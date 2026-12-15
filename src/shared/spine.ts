@@ -1,8 +1,22 @@
-import { BaseTexture, Container, Renderer, Graphics } from 'pixi.js';
+import { BLEND_MODES, BaseTexture, Container, Renderer, Graphics, type IRendererOptions } from 'pixi.js';
 import { TextureAtlas } from '@pixi-spine/base';
 import { AtlasAttachmentLoader, SkeletonJson, Spine, type SkeletonData } from '@pixi-spine/runtime-3.8';
 import { asset, decodeImage } from './assets';
 import { hudTone } from '../game/presentation';
+
+// This transparent canvas sits above the DOM. Accumulate light in RGB only:
+// the black parts of an additive atlas must not occlude the scene beneath it.
+export function createLightRenderer(options: Partial<IRendererOptions>) {
+  const renderer = new Renderer(options);
+  const lights = {
+    contextChange(gl: WebGLRenderingContext) {
+      renderer.state['blendModes'][BLEND_MODES.ADD] = [gl.ONE, gl.ONE, gl.ZERO, gl.ONE];
+    },
+  };
+  lights.contextChange(renderer.gl);
+  renderer.runners.contextChange.add(lights);
+  return renderer;
+}
 
 const skeletons = new Map<string, SkeletonData>();
 const ownedTextures = new Set<BaseTexture>();

@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { onMounted,onBeforeUnmount,ref,watch } from 'vue';
-import { Container,Renderer } from 'pixi.js';
+import { Container,type Renderer } from 'pixi.js';
 import { Spine } from '@pixi-spine/runtime-3.8';
-import { loadSpine } from './spine';
+import { createLightRenderer,loadSpine } from './spine';
 import type { Board,Tile } from '../game/rules';
 const props=defineProps<{board:Board;rolling:boolean[];winning:string[];removed:string[];speed:number;quick:boolean;hasWin:boolean}>();
 const emit=defineEmits<{ready:[];error:[error:unknown]}>();
@@ -68,7 +68,7 @@ function tick(now:number){
   renderer?.render(root);raf=requestAnimationFrame(tick);
 }
 function visibility(){last=0;if(document.hidden){cancelAnimationFrame(raf);raf=0;}else if(!raf)raf=requestAnimationFrame(tick);}
-onMounted(()=>{renderer=new Renderer({view:canvas.value,width:1080,height:710,backgroundAlpha:0,antialias:true,powerPreference:'low-power'});document.addEventListener('visibilitychange',visibility);void reconcile().catch(e=>emit('error',e));raf=requestAnimationFrame(tick);});
+onMounted(()=>{renderer=createLightRenderer({view:canvas.value,width:1080,height:710,backgroundAlpha:0,antialias:true,powerPreference:'low-power'});document.addEventListener('visibilitychange',visibility);void reconcile().catch(e=>emit('error',e));raf=requestAnimationFrame(tick);});
 onBeforeUnmount(()=>{disposed=true;revision++;cancelAnimationFrame(raf);document.removeEventListener('visibilitychange',visibility);root.destroy({children:true,texture:false,baseTexture:false});renderer?.destroy(false);});
 </script>
 <template><canvas ref="canvas" class="native-board" aria-hidden="true"></canvas></template>
