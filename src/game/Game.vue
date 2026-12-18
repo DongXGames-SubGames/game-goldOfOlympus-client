@@ -1,8 +1,12 @@
 <script setup lang="ts">
+import PanelShell from '../panels/PanelShell.vue';
+import MenuPanel from '../panels/MenuPanel.vue';
+import PurchasePanel from '../panels/PurchasePanel.vue';
+import AutoPanel from '../panels/AutoPanel.vue';
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import { Menu, Volume2, VolumeX, Zap, X, Minus, Plus, History as HistoryIcon, Info, Check, Play, Home, Languages, ChevronLeft, RotateCcw, Settings, Music2, Square } from 'lucide-vue-next';
-import { asset, art, background, symbolArt, SYMBOL_ART, decodeImage } from '../shared/assets';
-import { SceneSpines, loadSpine } from '../shared/spine';
+import { asset, art, background, symbolArt } from '../shared/assets';
+import { SceneSpines } from '../shared/spine';
 import { GameAudio } from '../audio/audio';
 import { locale, t, setLocale, languages, type Key } from '../locales/i18n';
 import { BETS, PAYTABLE, type Board, type Round, type Scenario, type Spin, type Pay } from './rules';
@@ -12,7 +16,12 @@ import { AUTO_COUNTS, limitCents, validateAutoLimits, autoplayAmountStop, summar
 import { bigWinTier } from './presentation';
 import FeatureOverlay from '../shared/FeatureOverlay.vue';
 import SpineCanvas from '../shared/SpineCanvas.vue';
-import BoardCanvas from '../shared/BoardCanvas.vue';
+import { useViewport } from '../app/viewport'
+import { useOpening } from '../opening/useOpening'
+import StartupScene from '../opening/StartupScene.vue'
+import Controls from '../controls/Controls.vue'
+import ReelBoard from '../reels/ReelBoard.vue'
+import WinList from '../awards/WinList.vue'
 import MultiplierArt from '../shared/MultiplierArt.vue';
 import { copy } from '../locales/source-copy';
 import SourceRules from '../shared/SourceRules.vue';
@@ -20,11 +29,10 @@ import RollingAmount from '../shared/RollingAmount.vue';
 
 const canvas = ref<HTMLCanvasElement>();
 const stageElement = ref<HTMLElement>();
-const scale = ref(0.4), logicalHeight = ref(2340);
-const shellStyle = computed(() => ({width:`${1080*scale.value}px`,height:`${logicalHeight.value*scale.value}px` }));
-const stageStyle = computed(() => ({height:`${logicalHeight.value}px`,transform:`scale(${scale.value})`, '--center':`${logicalHeight.value/2}px`, '--drop-time':`${433/(turbo.value?2:1)/testSpeed}ms`,'--motion-speed':`${testSpeed*(turbo.value?2:1)}`}));
+const { layout, logicalHeight, logicalWidth, landscape, stageStyle } = useViewport()
+const { ready, loadError, progress, showingBrand, preload: loadOpening } = useOpening()
 const page = ref<'title'|'game'>('title');
-const progress=ref(0), ready=ref(false), loadError=ref(false);
+
 const freeMode=ref(false), freeRemaining=ref(0), multiplier=ref(0), tumble=ref(0), totalWin=ref(0), currentWin=ref(0), captionWin=ref(0);
 const busy=ref(false), phase=ref('idle'), rolling=ref([false,false,false,false,false,false]);
 // Original published module 44125, config.mesh, row-major 1-based symbols.
@@ -43,9 +51,7 @@ const modal=ref(''), previousFocus: {current:HTMLElement|null}={current:null};
 type GateType='intro'|'free'|'summary'|'bigwin';
 const gate=ref<{type:GateType; amount:number; count:number;bet:number}|null>(null);
 const feature=ref<InstanceType<typeof FeatureOverlay>>();
-const spinFlash=ref(false);
-const buttonLayers=[{name:'zs_anniu',animation:'hszz_anniu',loop:false}];
-const idleHint=ref(false);
+const spinSequence=ref(0)
 let hintTimer:ReturnType<typeof setInterval>|undefined;
 let resolveGate: (()=>void)|undefined;
 const state=ref<State>(freshState());
@@ -53,7 +59,7 @@ const needsRecovery=computed(()=>!!state.value.pending);
 const autoRemaining=ref(0), autoCount=ref(10), stopOnFeature=ref(false);
 const autoAdvanced=ref(false),autoLoss=ref('0'),autoWin=ref('0'),lossMode=ref<LimitMode>('multiple'),winMode=ref<LimitMode>('multiple'),autoError=ref('');
 let autoOpeningBalance=0,autoLossCents=0,autoWinCents=0;
-const nativeBoardReady=ref(false),winList=ref<HTMLElement>(),payOffset=ref(0),floatPays=ref<Array<{id:string;amount:number;x:number;y:number}>>([]),collectedIds=ref<string[]>([]);
+const payOffset=ref(0),floatPays=ref<Array<{id:string;amount:number;x:number;y:number}>>([]),collectedIds=ref<string[]>([]);
 const quickStopping=ref(false);
 const creditedProgress=ref(0),balancePulse=ref(false),formulaFinal=ref(false),sceneTransition=ref(''),addFree=ref(0),hintIndex=ref(0);
 const buyEntryBet=ref<number|null>(null),historySpin=ref(0),historyStep=ref(0);
@@ -78,20 +84,11 @@ let generation=0,forecastCount=0;
 const cost=computed(()=>Math.round(state.value.bet*(rushActive.value?1.2:1)));
 const money=(value:number)=>new Intl.NumberFormat(locale.value==='mm'?'my-MM':locale.value==='id'?'id-ID':locale.value==='zh'?'zh-CN':'en-US',{minimumFractionDigits:2,maximumFractionDigits:2,numberingSystem:'latn'}).format(value/100);
 const multiplierArt=(n:number)=>art(`bet_bg_${n>=100?4:n>=20?3:n>=10?2:1}`);
-const isWinning=(id:string)=>winning.value.includes(id);
+
 const modalTitle=computed(()=>t(({menu:'menu',bet:'bet',auto:'auto',buy:'buyBonus',buyConfirm:'zeusPower',rushConfirm:'rush',paytable:'paytable',rules:'rules',history:'history',historyDetail:'details',language:'language',about:'demo',reset:'reset',scenes:'scenes',error:'settings'} as Record<string,Key>)[modal.value]??'menu'));
-const boardTop=computed(()=>logicalHeight.value/2-355);
-function resize() {
-  // Keep the full width on portrait recordings down to the observed 466×806
-  // aspect ratio. Shorter screens retain a minimum stage height so controls
-  // remain separate from the board, with scrolling at narrow phone widths.
-  const width=document.documentElement.clientWidth || window.innerWidth;
-  const portraitHeight=1850;
-  const h=Math.max(window.innerHeight,Math.min(width,320)*portraitHeight/1080);
-  scale.value=Math.min(width/1080,h/portraitHeight);
-  logicalHeight.value=h/scale.value;
-  scene?.resize(logicalHeight.value);
-}
+// Coordinates inside the temple never change, including during a rotation.
+const boardTop=-355
+watch(layout, value => scene?.resize(value))
 function notify(message:string) { clearTimeout(toastTimer);toast.value=message;toastTimer=setTimeout(()=>toast.value='',3200); }
 function delay(ms:number) {
   const duration=ms/(turbo.value?2:1)/testSpeed;
@@ -107,22 +104,21 @@ function delay(ms:number) {
     requestAnimationFrame(tick);
   });
 }
-async function preload() {
-  if(!canvas.value)return;
-  loadError.value=false;ready.value=false;progress.value=0;
-  try{
-    scene??=new SceneSpines(canvas.value);scene.speed=testSpeed;scene.resize(logicalHeight.value);
-    const urls=[background('bg_base'),background('bg_game1'),background('frame0'),background('frame1'),background('bg_totalwin'),background('fg_totalwin'),art('logo'),art('spin_base'),art('spin_icon'),art('spin_stop'),art('spin_free'),art('icon_multiple'),art('panel_frame0'),...SYMBOL_ART.map(art),...[1,2,3,4].map(i=>art(`bet_bg_${i}`))];
-    const tasks:Array<()=>Promise<unknown>>=urls.map(url=>()=>decodeImage(url));
-    tasks.push(()=>loadSpine('zs_zhousi'),()=>scene!.showOpening(),()=>loadSpine('zs_xiaochu'),()=>loadSpine('zs_shandian'),...['high4_huangguan','high3_shalou','high2_jiezhi','high1_beizi','low','scatter','zs_game1_jieshao','zs_win','zs_total','hw_totalwin','zs_eff_totalbj','zs_eff_duobei','zs_eff_buy','hw_eff_anniu','zs_anniu','jieshao_b','jieshao','redbaoshi','smallbaoshi','zs_baoguang','zs_eff_sandianzhuanchang','zs_effect_saoguang','zs_freespine'].map(name=>()=>loadSpine(name)),()=>decodeImage(asset('resources/goldOfOlympus/main/fonts/numWin.png')));
-    let index=0,done=0;
-    const results=await Promise.allSettled(Array.from({length:3},async()=>{while(index<tasks.length){await tasks[index++]!();progress.value=Math.round(++done/tasks.length*100);}}));
-    const failed=results.find(result=>result.status==='rejected');
-    if(failed?.status==='rejected')throw failed.reason;
-    if(!disposed)ready.value=true;
-  }catch(error){console.error('Game resource loading failed',error);loadError.value=true;}
+function preload(){
+  void loadOpening(()=>{
+    scene??=new SceneSpines(canvas.value!)
+    scene.speed=testSpeed
+    scene.resize(layout.value)
+    return scene
+  })
 }
-async function enter() {
+let entering=false
+async function enter(){
+  if(!ready.value || entering || page.value!=='title' || modal.value)return
+  entering=true
+  try { await enterGame() } finally { entering=false }
+}
+async function enterGame() {
   if(!ready.value)return;
   audio.unlock();audio.play('startpage_enter');
   try{await scene?.showActor(false);}catch(error){console.error(error);notify(t('loadingError'));return;}
@@ -171,12 +167,12 @@ function waitGate(type:GateType,amount:number,count=0,bet=state.value.bet){retur
 function continueGate(){feature.value?.activate();}
 function finishGate(){gate.value=null;audio.endFeature();audio.musicTrack(freeMode.value);const resolve=resolveGate;resolveGate=undefined;resolve?.();}
 function featureSound(name:string){audio.play(name);}
-async function transitionFree(entering:boolean){sceneTransition.value=entering?'free-enter':'free-exit';scene?.actorWin(3);if(entering)await scene?.effect('zs_eff_sandianzhuanchang','show4',540,logicalHeight.value/2,1,1500);await delay(800);freeMode.value=entering;await scene?.showActor(entering,multiplier.value);await scene?.showHud(entering?multiplier.value:0,entering);audio.musicTrack(entering);if(entering)audio.play('Zeus_Laugh');await delay(1200);sceneTransition.value='';}
+async function transitionFree(entering:boolean){sceneTransition.value=entering?'free-enter':'free-exit';scene?.actorWin(3);if(entering)await scene?.effect('zs_eff_sandianzhuanchang','show4',540,0,1,1500);await delay(800);freeMode.value=entering;await scene?.showActor(entering,multiplier.value);await scene?.showHud(entering?multiplier.value:0,entering);audio.musicTrack(entering);if(entering)audio.play('Zeus_Laugh');await delay(1200);sceneTransition.value='';}
 async function revealMultipliers(){
   if(!concealedMultipliers.value.length)return;
   phase.value='reveal';scene?.actorWin(4);
   audio.play(`symbol_appear_multiple_${forecastCount++%2?5:4}`,.45);
-  await scene?.effect('zs_effect_saoguang','animation',540,logicalHeight.value/2,1,900);
+  await scene?.effect('zs_effect_saoguang','animation',540,0,1,900);
   await delay(450);
   const appearing=new Set(concealedMultipliers.value);
   for(const [c,column] of board.value.entries()){
@@ -188,7 +184,7 @@ async function revealMultipliers(){
       const info=n>=100?{animation:'1_hong',x:11.88,y:342.72,height:424}:n>=20?{animation:'2_zi',x:0,y:339.65,height:427}:n>=10?{animation:'3_lan',x:-1.96,y:340.28,height:425}:{animation:'4_lv',x:-2.8,y:317.18,height:406};
       const scale=1.35;
       // Scale the calibrated tip offset together with the effect to keep it on the ball.
-      return scene?.effect('zs_shandian',info.animation,[162,320,470,624,775,926][c]!-info.x*scale,boardTop.value+71+r*142+(info.y-info.height/2+65/.9)*scale,scale,800);
+      return scene?.effect('zs_shandian',info.animation,[162,320,470,624,775,926][c]!-info.x*scale,boardTop+71+r*142+(info.y-info.height/2+65/.9)*scale,scale,800);
     }));
     await delay(100);
     const revealed=new Set(group.map(({tile})=>tile.id));
@@ -227,10 +223,10 @@ async function showSpin(spin:Spin,index:number,round:Round){
     phase.value='win';pays.value.unshift(...step.pays);payOffset.value=0;winning.value=step.pays.flatMap(p=>p.ids);
     tumble.value+=step.rawWin;currentWin.value=tumble.value;
     audio.play(`symbols_win_${Math.min(3,stepIndex+1)}`);audio.play('number_scroll',.25);audio.play(`win_change_${Math.min(2,Math.floor(tumble.value/round.bet/5))}`,.3);
-    floatPays.value=step.pays.map((pay,i)=>{const positions=board.value.flatMap((col,c)=>col.flatMap((tile,r)=>pay.ids.includes(tile.id)?[{x:[162,320,470,624,775,926][c]!,y:boardTop.value+71+r*142}]:[]));return{id:`${stepIndex}-${i}`,amount:pay.amount,x:positions.reduce((n,p)=>n+p.x,0)/positions.length,y:positions.reduce((n,p)=>n+p.y,0)/positions.length};});
+    floatPays.value=step.pays.map((pay,i)=>{const positions=board.value.flatMap((col,c)=>col.flatMap((tile,r)=>pay.ids.includes(tile.id)?[{x:[162,320,470,624,775,926][c]!,y:boardTop+71+r*142}]:[]));return{id:`${stepIndex}-${i}`,amount:pay.amount,x:positions.reduce((n,p)=>n+p.x,0)/positions.length,y:positions.reduce((n,p)=>n+p.y,0)/positions.length};});
     await delay(760);floatPays.value=[];
     phase.value='clear-burst';
-    await Promise.all(board.value.flatMap((col,c)=>col.filter(tile=>winning.value.includes(tile.id)).map(tile=>{const r=col.findIndex(v=>v.id===tile.id);return scene?.effect('zs_xiaochu','zong',[162,320,470,624,775,926][c]!,boardTop.value+71+r*142,1,1400);}))); 
+    await Promise.all(board.value.flatMap((col,c)=>col.filter(tile=>winning.value.includes(tile.id)).map(tile=>{const r=col.findIndex(v=>v.id===tile.id);return scene?.effect('zs_xiaochu','zong',[162,320,470,624,775,926][c]!,boardTop+71+r*142,1,1400);}))); 
     await delay(1000);phase.value='clear';removed.value=winning.value;audio.play(`symbol_eliminate_${Math.min(5,stepIndex+1)}`);await delay(260);winning.value=[];removed.value=[];
   }
   if(spin.multiplierAdded>0){
@@ -241,32 +237,32 @@ async function showSpin(spin:Spin,index:number,round:Round){
       flights.value=flights.value.filter(f=>f.id!==id);
     };
     const fly=async(id:string,n:number,x:number,y:number)=>{
-      collectedIds.value.push(id);await move(id,n,x,y,545,logicalHeight.value/2-461,'apply');
+      collectedIds.value.push(id);await move(id,n,x,y,545,-461,'apply');
       appliedMultiplier.value+=n;audio.play('multiple_change');
-      await scene?.effect('zs_baoguang','zhadan_duobeicheng3',545,logicalHeight.value/2-461,1,700);
+      await scene?.effect('zs_baoguang','zhadan_duobeicheng3',545,-461,1,700);
     };
     if(spin.free){
       for(const ball of balls){
         const c=board.value.findIndex(col=>col.some(t=>t.id===ball.id)),r=board.value[c]!.findIndex(t=>t.id===ball.id);
         collectedIds.value.push(ball.id);
-        await move(ball.id,ball.multiplier!,[162,320,470,624,775,926][c]!,boardTop.value+71+r*142,110,logicalHeight.value/2-480,'collect');
+        await move(ball.id,ball.multiplier!,[162,320,470,624,775,926][c]!,boardTop+71+r*142,110,-480,'collect');
         multiplier.value+=ball.multiplier!;audio.play('multiple_change');await scene?.showHud(multiplier.value,true);await delay(200);
       }
       await delay(300);
-      await move('retained',spin.multiplier,110,logicalHeight.value/2-480,545,logicalHeight.value/2-461,'apply');
+      await move('retained',spin.multiplier,110,-480,545,-461,'apply');
       appliedMultiplier.value=spin.multiplier;audio.play('multiple_change');
-      await scene?.effect('zs_baoguang','zhadan_duobeicheng3',545,logicalHeight.value/2-461,1,700);
+      await scene?.effect('zs_baoguang','zhadan_duobeicheng3',545,-461,1,700);
     }else{
       const tasks:Promise<void>[]=[];
       for(const [i,ball]of balls.entries()){
         if(i>0)await delay(400);
         const c=board.value.findIndex(col=>col.some(t=>t.id===ball.id)),r=board.value[c]!.findIndex(t=>t.id===ball.id);
-        tasks.push(fly(ball.id,ball.multiplier!,[162,320,470,624,775,926][c]!,boardTop.value+71+r*142));
+        tasks.push(fly(ball.id,ball.multiplier!,[162,320,470,624,775,926][c]!,boardTop+71+r*142));
       }
       await Promise.all(tasks);
     }
     await delay(300);formulaFinal.value=true;multipliedWin.value=Math.max(0,spin.totalWin-spin.scatterWin);
-    audio.play('multiple_win');await scene?.effect('zs_baoguang','zhadan_duobeicheng2',545,logicalHeight.value/2-461,1,1000);await delay(500);
+    audio.play('multiple_win');await scene?.effect('zs_baoguang','zhadan_duobeicheng2',545,-461,1,1000);await delay(500);
     multiplier.value=spin.multiplier;await scene?.showHud(multiplier.value,spin.free);await scene?.showActor(spin.free,multiplier.value);await delay(300);
   }else if(!spin.free)multiplier.value=0;
   currentWin.value=spin.totalWin;totalWin.value+=spin.totalWin;captionWin.value=totalWin.value;creditedProgress.value=totalWin.value;balancePulse.value=true;
@@ -275,9 +271,9 @@ async function showSpin(spin:Spin,index:number,round:Round){
   if(spin.awarded>0){
     audio.play(spin.free?'symbol_winning_scatter_bonus':'symbol_winning_scatter_base');
     const scatterTiles=board.value.flat().filter(tile=>tile.symbol===9);
-    await Promise.all(scatterTiles.map(async tile=>{const c=board.value.findIndex(col=>col.some(t=>t.id===tile.id)),r=board.value[c]!.findIndex(t=>t.id===tile.id);await scene?.effect('scatter','win',[162,320,470,624,775,926][c]!,boardTop.value+71+r*142,1,1800);spineWinIds.value.push(tile.id);}));
+    await Promise.all(scatterTiles.map(async tile=>{const c=board.value.findIndex(col=>col.some(t=>t.id===tile.id)),r=board.value[c]!.findIndex(t=>t.id===tile.id);await scene?.effect('scatter','win',[162,320,470,624,775,926][c]!,boardTop+71+r*142,1,1800);spineWinIds.value.push(tile.id);}));
     await delay(1000);scene?.clearEffects();spineWinIds.value=[];freeRemaining.value=spin.remaining;
-    if(!spin.free){multiplier.value=0;scene?.actorWin(3);await scene?.effect('zs_eff_sandianzhuanchang','show4',540,logicalHeight.value/2,1,1600);await waitGate('free',0,spin.awarded);}
+    if(!spin.free){multiplier.value=0;scene?.actorWin(3);await scene?.effect('zs_eff_sandianzhuanchang','show4',540,0,1,1600);await waitGate('free',0,spin.awarded);}
     else{addFree.value=spin.awarded;await delay(2900);addFree.value=0;}
   }
   await delay(250);balancePulse.value=false;
@@ -306,7 +302,7 @@ async function startRound(purchased=false){
   if(busy.value || page.value!=='game' || gate.value)return;
   if(state.value.pending){modal.value='recover';return;}
   if(state.value.balance<(purchased?state.value.bet*100:cost.value)){autoRemaining.value=0;notify(t('insufficient'));return;}
-  busy.value=true;spinFlash.value=true;audio.unlock();
+  busy.value=true;spinSequence.value++;audio.unlock();
   let round:Round;
   try{round=await adapter.requestRound({bet:state.value.bet,rush:state.value.rush,purchased,scenario:scenario.value});}
   catch{busy.value=false;autoRemaining.value=0;notify(t('generationError'));return;}
@@ -351,79 +347,59 @@ watch(modal,async(value)=>{if(value){await nextTick();stageElement.value?.queryS
 onMounted(()=>{
   try{const loaded=loadState(localStorage);state.value=loaded.state;if(loaded.warning)notify(t('savedError'));turbo.value=localStorage.getItem('gold-of-olympus.turbo')==='true';muted.value=localStorage.getItem('gold-of-olympus.muted')==='true';musicEnabled.value=localStorage.getItem('gold-of-olympus.music')!=='false';}catch{notify(t('savedError'));}
   audio.muted=muted.value;audio.musicEnabled=musicEnabled.value;
-  resize();window.addEventListener('resize',resize);window.addEventListener('keydown',keydown);document.addEventListener('visibilitychange',visibility);void preload();
-  hintTimer=setInterval(()=>{if(!document.hidden){idleHint.value=!idleHint.value;hintIndex.value=(hintIndex.value+1)%4;}},5000);
+  window.addEventListener('keydown',keydown);document.addEventListener('visibilitychange',visibility);void preload();
+  hintTimer=setInterval(()=>{if(!document.hidden){hintIndex.value=(hintIndex.value+1)%4;}},5000);
 });
-onBeforeUnmount(()=>{disposed=true;generation++;resolveGate?.();clearTimeout(autoTimer);clearTimeout(toastTimer);clearInterval(hintTimer);stopBetHold();scene?.dispose();audio.destroy();window.removeEventListener('resize',resize);window.removeEventListener('keydown',keydown);document.removeEventListener('visibilitychange',visibility);});
+onBeforeUnmount(()=>{disposed=true;generation++;resolveGate?.();clearTimeout(autoTimer);clearTimeout(toastTimer);clearInterval(hintTimer);stopBetHold();scene?.dispose();audio.destroy();window.removeEventListener('keydown',keydown);document.removeEventListener('visibilitychange',visibility);});
 </script>
 
 <template>
   <main class="game-page" :class="{'is-free':freeMode}" :lang="locale==='mm'?'my':locale">
-    <div class="ambient-background" :style="{backgroundImage:`url(${background(freeMode?'bg_game1':'bg_base')})`}"></div>
-    <div class="game-shell" :style="shellStyle">
-      <section ref="stageElement" class="game-stage" :class="[page,sceneTransition,{'free':freeMode,'turbo':turbo,'rush-active':rushActive}]" :style="stageStyle" aria-label="Gold Of Olympus">
+    <div class="game-shell">
+      <section ref="stageElement" class="game-stage" :class="[page,sceneTransition,{landscape,'free':freeMode,'turbo':turbo,'rush-active':rushActive}]" :style="[stageStyle, {'--drop-time': 433 / ((turbo ? 2 : 1) * testSpeed) + 'ms', '--motion-speed': testSpeed * (turbo ? 2 : 1)}]" aria-label="Gold Of Olympus">
+        <img class="small-brand" :src="background('logo_game')" alt="Gold Of Olympus">
         <template v-if="page==='game'">
           <img class="scene-background" :src="background(freeMode?'bg_game1':'bg_base')" alt="">
-          <SpineCanvas class="weather-back" :height="logicalHeight" :layers="weatherBack"/><img class="temple-frame" :class="{'free-frame':freeMode}" :src="background(freeMode?'frame1':'frame0')" alt="">
-          <img class="small-brand" :src="art('logo')" alt="Gold Of Olympus">
-          <div class="win-panel"><img :src="art(freeMode?'panel_frame1':'panel_frame0')" alt=""><div ref="winList" class="win-panel-content"><div class="pay-scroll" :style="{transform:`translateY(${Math.max(0,3-pays.length)*60-payOffset*60}px)`}"><div v-for="(pay,i) in pays" :key="i" class="pay-line"><img :src="symbolArt(pay.symbol)" alt=""><b>{{pay.count}}</b><strong>{{money(pay.amount)}}</strong></div></div></div><button v-if="pays.length>3" class="pay-up" @click="scrollPays(-1)" :disabled="payOffset===0" :aria-label="t('back')">⌃</button><button v-if="pays.length>3" class="pay-down" @click="scrollPays(1)" :disabled="payOffset>=pays.length-3" :aria-label="t('continue')">⌄</button></div>
+          <SpineCanvas class="weather-back" :width="logicalWidth" :height="logicalHeight" :layers="weatherBack"/><img class="temple-frame" :class="{'free-frame':freeMode}" :src="background(freeMode?'frame1':'frame0')" alt="">
+          <WinList :pays="pays" :free-mode="freeMode" :pay-offset="payOffset" :money="money" @scroll="scrollPays"/>
           <button class="buy-feature" :class="{'free-multiplier-control':freeMode}" :disabled="busy||needsRecovery" @click="openBuy(true)" :aria-label="freeMode?`${t('multiplier')} ×${multiplier}`:undefined" data-testid="buy-feature"><span v-if="!freeMode">{{rushActive?t('rushActive'):t('buy')}}</span><b>{{freeMode?`×${multiplier}`:rushActive?'1.2×':t('bonus')}}</b></button>
           <div class="board-heading" :class="{'formula-final':formulaFinal&&phase==='multiplier'}"><template v-if="phase==='multiplier'"><span>{{t('tumbleWin')}}</span><strong v-if="!formulaFinal">{{money(tumble)}}<template v-if="appliedMultiplier>0"> × <RollingAmount :value="appliedMultiplier" :format="value=>String(value)" :speed="testSpeed"/></template></strong><strong v-else>{{money(multipliedWin)}}</strong></template><template v-else-if="tumble>0"><span>{{t('tumbleWin')}}</span><strong>{{money(formulaFinal?multipliedWin:tumble)}}</strong></template><div v-show="phase!=='multiplier'&&tumble===0" class="header-hint"><img v-show="hintIndex===1" :src="art('icon_scatter')" alt=""><img v-show="hintIndex===2" :src="art('icon_multiple')" alt=""><span :key="`${freeMode}-${hintIndex}`" class="header-hint-copy">{{hintIndex===0?t('winAnywhere'):hintIndex===1?copy(freeMode?'hintRetrigger':'hintScatter'):hintIndex===2?copy('hintMulti'):freeMode?copy('hintRetained'):t('maxWin')}}</span></div></div>
           <div class="multiplier-heading" :class="{'has-multiplier':!freeMode&&multiplier>0}" :aria-label="freeMode?`${t('freeLeft')} ${freeRemaining}`:undefined" data-testid="header-counter"><b v-if="freeMode">{{freeRemaining}}</b><b v-else-if="multiplier>0">×{{multiplier}}</b></div>
-          <div class="reel-board" data-testid="board" :data-phase="phase" :data-free="freeMode" :class="{'native-ready':nativeBoardReady}" :style="{top:`${boardTop}px`}">
-            <BoardCanvas :board="board" :rolling="rolling" :winning="winning" :removed="removed" :speed="testSpeed*(turbo?2:1)" :quick="quickStopping" :has-win="tumble>0" @ready="nativeBoardReady=true" @error="e=>console.error(e)"/>
-            <div v-for="(column,c) in board" :key="c" class="reel-column" :class="{'rolling':rolling[c],'anticipating':anticipating===c}" :style="{'--column':c}">
-              <button v-for="(tile,r) in column" :key="tile.id" class="tile" :class="{'winner':isWinning(tile.id),'spine-active':spineWinIds.includes(tile.id),'dropping':droppingIds.includes(tile.id),'removed':removed.includes(tile.id),'ball':tile.symbol===10,'collecting':tile.symbol===10&&phase==='multiplier'&&collectedIds.includes(tile.id)}" :style="{'--row':r}" :disabled="busy" @click="selectedSymbol=selectedSymbol===tile.symbol?null:tile.symbol" :aria-label="tile.symbol===10?`×${tile.multiplier}`:SYMBOL_ART[tile.symbol]" :data-symbol="tile.symbol" :data-tile-id="tile.id">
-                <img v-if="tile.symbol!==10" :src="symbolArt(tile.symbol)" alt="" draggable="false">
-                <template v-else><img :src="multiplierArt(tile.multiplier!)" alt=""><MultiplierArt v-if="!concealedMultipliers.includes(tile.id)" :value="tile.multiplier!"/></template>
-                <span v-if="isWinning(tile.id)&&!nativeBoardReady" class="winning-outline"></span>
-              </button>
-            </div>
-            <div v-if="selectedSymbol!==null" class="symbol-tooltip" @click="selectedSymbol=null"><img :src="selectedSymbol===10?art('icon_multiple'):symbolArt(selectedSymbol)" alt=""><div v-if="selectedSymbol<9"><b>{{t('payout')}}</b><span>8–9 <strong>×{{PAYTABLE[selectedSymbol]![0]}}</strong></span><span>10–11 <strong>×{{PAYTABLE[selectedSymbol]![1]}}</strong></span><span>12–30 <strong>×{{PAYTABLE[selectedSymbol]![2]}}</strong></span></div><p v-else>{{selectedSymbol===9?t('ruleFree'):t('ruleMulti')}}</p><X/></div>
-          </div>
-          <SpineCanvas class="weather-front" :height="logicalHeight" :layers="weatherFront"/>
-          <div v-if="addFree" class="add-free" role="status"><SpineCanvas :height="logicalHeight" :layers="[{name:'zs_freespine',animation:'in',next:'idle'}]"/><div><strong>+{{addFree}}</strong><span>{{t('freeSpins')}}</span></div></div>
-          <div class="win-caption" aria-live="polite"><template v-if="captionWin>0"><span>{{t(freeMode?'totalWin':'win')}}</span><strong>{{money(captionWin)}}</strong></template><span v-else>{{t(status)}}</span></div>
-          <footer class="controls">
-            <div class="control-row">
-              <button class="round-control bonus-control" :disabled="busy||needsRecovery" @click="openBuy()" :aria-label="t('buyBonus')"><span>{{t('buy')}}<br>{{t('bonus')}}</span></button>
-              <button class="round-control menu-control" @click="openModal('menu')" :aria-label="t('menu')"><img :src="asset('sprites/common/images/new_ic_list_normal.png')" alt=""></button>
-              <button class="spin-control" @click="spinAction" :disabled="!!gate||!!modal||(busy&&!['spin','drop'].includes(phase)&&autoRemaining===0)" :aria-label="t(busy||autoRemaining>0?'stop':'spin')" data-testid="spin"><SpineCanvas v-if="spinFlash" :layers="buttonLayers" :height="240" :width="240" :speed="testSpeed" @frame="elapsed=>{if(elapsed*testSpeed>=1.3667)spinFlash=false}"/><img v-show="!freeMode" class="spin-base" :src="art('spin_base')" alt=""><img v-show="freeMode" class="spin-base spin-free-base" :src="art('spin_free')" alt=""><template v-if="freeMode"><span class="spin-free-label">{{t('freeSpins')}}</span><b>{{freeRemaining}}</b></template><template v-else-if="autoRemaining>0"><b>{{autoRemaining}}</b></template><img v-show="!freeMode&&autoRemaining===0&&busy" class="spin-stop" :src="art('spin_stop')" alt=""><img v-show="!freeMode&&autoRemaining===0&&!busy" class="spin-arrows" :src="art('spin_icon')" alt=""></button>
-              <button class="round-control auto-control" :class="{'active':autoRemaining>0}" :disabled="busy && autoRemaining===0" @click="autoRemaining>0?stopAuto():openModal('auto')" :aria-label="t('auto')"><img :src="asset('sprites/common/images/new_ic_AUTO_normal.png')" alt=""></button>
-              <button class="round-control turbo-control" :class="{'active':turbo}" @click="toggleTurbo" :aria-label="t('turbo')" :aria-pressed="turbo"><img :src="asset(`sprites/common/images/new_ic_speed ${turbo?'on':'off'}_normal.png`)" alt=""></button>
-            </div>
-            <div class="amounts"><button class="amount balance-amount" @click="openModal('about')"><span>{{t('balance')}}</span><b :class="{'balance-pulse':balancePulse}" data-testid="balance"><RollingAmount :value="displayBalance" :format="money" :speed="testSpeed"/></b></button><div class="bet-amount"><button class="bet-step" :disabled="busy||needsRecovery||state.bet===BETS[0]" @click="adjustBet(-1)" :aria-label="`${t('bet')} −`"><Minus/></button><button class="amount" :disabled="busy||needsRecovery" @click="openModal('bet')"><span>{{t('bet')}}</span><b>{{money(cost)}}</b></button><button class="bet-step" :disabled="busy||needsRecovery||state.bet===BETS[BETS.length-1]" @click="adjustBet(1)" :aria-label="`${t('bet')} +`"><Plus/></button></div></div>
-          </footer>
-          <div v-if="muted" class="muted-indicator"><VolumeX/></div>
+          <ReelBoard v-model:selected="selectedSymbol" :board="board" :phase="phase" :free-mode="freeMode" :rolling="rolling"
+            :winning="winning" :removed="removed" :speed="testSpeed*(turbo?2:1)" :quick="quickStopping" :has-win="tumble>0"
+            :anticipating="anticipating" :spine-win-ids="spineWinIds" :dropping-ids="droppingIds" :collected-ids="collectedIds"
+            :concealed-multipliers="concealedMultipliers" :busy="busy" />
+          <SpineCanvas class="weather-front" :width="logicalWidth" :height="logicalHeight" :layers="weatherFront"/>
+          <div v-if="addFree" class="add-free" role="status"><SpineCanvas :width="logicalWidth" :height="logicalHeight" :layers="[{name:'zs_freespine',animation:'in',next:'idle'}]"/><div><strong>+{{addFree}}</strong><span>{{t('freeSpins')}}</span></div></div>
+          <Controls :busy="busy" :needs-recovery="needsRecovery" :free-mode="freeMode" :free-remaining="freeRemaining"
+            :auto-remaining="autoRemaining" :turbo="turbo" :muted="muted" :balance-pulse="balancePulse" :display-balance="displayBalance"
+            :cost="cost" :bet="state.bet" :money="money" :caption-win="captionWin" :status="status" :phase="phase" :blocked="!!gate||!!modal"
+            :test-speed="testSpeed" :spin-sequence="spinSequence" @buy="openBuy()" @panel="openModal" @spin="spinAction" @stop="stopAuto"
+            @turbo="toggleTurbo" @adjust="adjustBet" />
         </template>
         <canvas ref="canvas" class="spine-scene" aria-hidden="true"></canvas>
         <div class="pay-floats" aria-hidden="true"><strong v-for="pay in floatPays" :key="pay.id" :style="{left:`${pay.x}px`,top:`${pay.y}px`}">{{money(pay.amount)}}</strong></div>
         <div v-if="flights.length" class="multiplier-flights" aria-hidden="true"><div v-for="ball in flights" :key="ball.id" class="multiplier-flight" :data-leg="ball.leg" :style="{left:`${ball.x}px`,top:`${ball.y}px`,'--dx':`${ball.toX-ball.x}px`,'--dy':`${ball.toY-ball.y}px`,'--flight-time':`${800/(turbo?2:1)/testSpeed}ms`}"><MultiplierArt :value="ball.n"/></div></div>
-        <div v-if="page==='title'" class="title-screen">
-          <img v-if="loadError" class="fallback-logo" :src="art('logo')" alt="Gold Of Olympus">
-          <div class="launch-controls"><button v-if="ready" class="start-button" @click="enter" data-testid="start">{{t('start')}}</button><button v-else-if="loadError" class="start-button" @click="preload">{{t('retry')}}</button><template v-else><div class="loading-bar"><span :style="{width:`${progress}%`}"></span></div><p>{{t('loading')}} {{progress}}%</p></template><p v-if="loadError" class="loading-error">{{t('loadingError')}}</p></div>
-          <button class="title-language" @click="openModal('language')"><Languages/>{{languages.find(l=>l.value===locale)?.name}}</button>
-        </div>
+        <StartupScene v-if="page==='title' && !showingBrand" :ready="ready" :progress="progress" :failed="loadError" @enter="enter" @retry="preload" @language="openModal('language')"/>
         <Transition name="toast"><div v-if="toast" class="toast-message" role="status">{{toast}}</div></Transition>
-        <FeatureOverlay v-if="gate" ref="feature" :key="gate.type" :kind="gate.type" :amount="gate.amount" :count="gate.count" :bet="gate.bet" :height="logicalHeight" :speed="testSpeed" :hold="!!testing&&holdPresentation" :auto-close="gate.type==='summary'?summaryAutoClose(autoRemaining,stopOnFeature):0" @done="finishGate" @reveal="transitionFree(true)" @sound="featureSound" @error="error=>{console.error(error);notify(t('loadingError'));}"/>
-        <div v-if="modal" class="modal-cover" :class="[`${modal}-cover`,{'source-panel-cover':['buy','buyConfirm','rushConfirm','auto','history','historyDetail','paytable','rules','menu'].includes(modal)}]" @click.self="modal!=='recover'&&closeModal()">
-          <section class="dialog" role="dialog" aria-modal="true" :aria-label="modal==='recover'?t('recover'):modalTitle" :class="[{'wide-dialog':['paytable','rules','history','historyDetail'].includes(modal)},`${modal}-dialog`]">
-            <header class="dialog-header"><button v-if="modal!=='menu'&&modal!=='recover'" class="icon-button" @click="backModal" :aria-label="t('back')"><ChevronLeft/></button><h2>{{modal==='recover'?t('recover'):modal==='menu'?'Gold Of Olympus':modalTitle}}</h2><button v-if="modal!=='recover'" class="icon-button" @click="closeModal()" :aria-label="t('close')"><X/></button></header>
-            <div class="dialog-body">
-              <template v-if="modal==='menu'">
-                <button class="menu-item" @click="toggleSound"><img :src="asset('sprites/common/images/new_ic_sound.png')" alt="">{{t('sound')}}<img class="native-switch" :src="asset(`sprites/common/images/new_ic_${muted?'off':'on'}.png`)" :alt="t(muted?'off':'on')"></button>
-                <button class="menu-item" @click="toggleMusic"><img :src="asset('sprites/common/images/new_ic_music.png')" alt="">{{t('music')}}<img class="native-switch" :src="asset(`sprites/common/images/new_ic_${musicEnabled?'on':'off'}.png`)" :alt="t(musicEnabled?'on':'off')"></button>
-                <button class="menu-item" @click="modal='paytable'"><img :src="asset('sprites/common/images/new_ic_paytable.png')" alt="">{{t('paytable')}}<span>›</span></button><button class="menu-item" @click="modal='history'"><img :src="asset('sprites/common/images/new_ic_history.png')" alt="">{{t('history')}}<span>›</span></button>
-                <button class="more-settings" @click="modal='settings'"><Settings/>{{copy('settings')}}</button>
-              </template>
-              <template v-else-if="modal==='settings'">
+        <FeatureOverlay v-if="gate" ref="feature" :key="gate.type" :kind="gate.type" :amount="gate.amount" :count="gate.count" :bet="gate.bet" :landscape="landscape" :width="logicalWidth" :height="logicalHeight" :speed="testSpeed" :hold="!!testing&&holdPresentation" :auto-close="gate.type==='summary'?summaryAutoClose(autoRemaining,stopOnFeature):0" @done="finishGate" @reveal="transitionFree(true)" @sound="featureSound" @error="error=>{console.error(error);notify(t('loadingError'));}"/>
+        <PanelShell v-if="modal" :kind="modal" :title="modalTitle"
+          @back="backModal" @close="closeModal()" @settings="modal='settings'">
+          <MenuPanel v-if="modal==='menu'" :muted="muted" :music-enabled="musicEnabled"
+            @sound="toggleSound" @music="toggleMusic" @open="value => modal = value" />
+          <template v-else-if="modal==='settings'">
                 <button class="menu-item" @click="modal='language'"><Languages/>{{t('language')}}<span>{{locale.toUpperCase()}}</span></button><button class="menu-item" @click="modal='about'"><Info/>{{t('demo')}}</button><button v-if="testing" class="menu-item" @click="modal='scenes'"><Play/>{{t('scenes')}}</button><button class="menu-item" @click="modal='reset'" :disabled="busy||needsRecovery"><RotateCcw/>{{t('reset')}}</button><button class="menu-item" @click="returnToTitle"><Home/>{{t('exit')}}</button>
               </template>
               <template v-else-if="modal==='language'"><button v-for="lang in languages" :key="lang.value" class="language-option" :class="{'selected':locale===lang.value}" @click="setLocale(lang.value)"><span>{{lang.name}}</span><Check v-if="locale===lang.value"/></button></template>
               <template v-else-if="modal==='bet'"><p class="muted-text">{{t('totalBet')}}</p><div class="bet-picker"><button @click="adjustBet(-1)" :disabled="state.bet===BETS[0]" :aria-label="`${t('bet')} −`"><Minus/></button><strong>{{money(state.bet)}}</strong><button @click="adjustBet(1)" :disabled="state.bet===BETS[BETS.length-1]" :aria-label="`${t('bet')} +`"><Plus/></button></div><div class="bet-options"><button v-for="value in BETS" :key="value" :class="{'selected':value===state.bet}" @click="setBet(value)">{{money(value)}}</button></div><button class="gold-button" @click="closeModal()">{{t('confirm')}}</button></template>
-              <template v-else-if="modal==='auto'"><div class="auto-tabs"><button :class="{selected:!autoAdvanced}" @click="autoAdvanced=false">{{t('basic')}}</button><button :class="{selected:autoAdvanced}" @click="autoAdvanced=true">{{t('advanced')}}</button></div><p>{{t('rounds')}}</p><div class="auto-options"><button v-for="n in AUTO_COUNTS" :key="n" :class="{'selected':autoCount===n}" @click="autoCount=n">{{n}}</button></div><label v-show="autoAdvanced" class="checkbox-row"><input type="checkbox" v-model="stopOnFeature">{{t('stopFeature')}}</label><template v-if="autoAdvanced"><div v-for="kind in (['loss','win'] as const)" :key="kind" class="source-auto-limit"><h3>{{t(kind==='loss'?'lossLimit':'singleWinLimit')}}</h3><div class="limit-presets"><button v-for="n in [0,20,50,100]" :key="n" :class="{selected:(kind==='loss'?lossMode:winMode)==='multiple'&&String(kind==='loss'?autoLoss:autoWin)===String(n)}" @click="kind==='loss'?(lossMode='multiple',autoLoss=String(n)):(winMode='multiple',autoWin=String(n))">{{n===0?copy('noLimit'):`${n}×`}}</button></div><label class="auto-limit"><select v-if="kind==='loss'" v-model="lossMode" :aria-label="`${t('lossLimit')} ${copy('amount')}`"><option value="multiple">{{copy('multiple')}}</option><option value="amount">{{copy('custom')}}</option></select><select v-else v-model="winMode" :aria-label="`${t('singleWinLimit')} ${copy('amount')}`"><option value="multiple">{{copy('multiple')}}</option><option value="amount">{{copy('custom')}}</option></select><input v-if="kind==='loss'" inputmode="decimal" v-model="autoLoss" :aria-label="t('lossLimit')"><input v-else inputmode="decimal" v-model="autoWin" :aria-label="t('singleWinLimit')"></label></div><p class="limit-note">{{t('zeroNoLimit')}}</p></template><p v-if="autoError" class="auto-error" role="alert">{{autoError}}</p><button class="gold-button auto-start" @click="startAuto" :aria-label="t('startAuto')"><img :src="art('spin_base')" alt=""><Play/></button></template>
-              <template v-else-if="modal==='buy'"><div class="purchase-card"><img :src="symbolArt(9)" alt=""><h3>{{t('rush')}}</h3><p>{{copy('rushCard')}}</p><strong>{{money(Math.round(state.bet*1.2))}}</strong><button class="gold-button rush-button" @click="chooseBuy('rushConfirm')">{{t('activate')}}</button></div><div class="purchase-card zeus-card"><img :src="symbolArt(9)" alt=""><h3>{{t('zeusPower')}}</h3><p>{{t('buyDescription')}}</p><strong>{{money(state.bet*100)}}</strong><button class="gold-button" @click="chooseBuy('buyConfirm')">{{t('buy')}}</button></div><div class="buy-inline-bet"><span>{{t('bet')}}</span><button @pointerdown="holdBet(-1,$event)" @pointerup="stopBetHold" @pointercancel="stopBetHold" @lostpointercapture="stopBetHold" @click="e=>{if(e.detail===0)adjustBet(-1)}" :disabled="state.bet===BETS[0]" :aria-label="`${t('bet')} −`">−</button><strong>{{money(state.bet)}}</strong><button @pointerdown="holdBet(1,$event)" @pointerup="stopBetHold" @pointercancel="stopBetHold" @lostpointercapture="stopBetHold" @click="e=>{if(e.detail===0)adjustBet(1)}" :disabled="state.bet===BETS[BETS.length-1]" :aria-label="`${t('bet')} +`">+</button></div></template>
-              <template v-else-if="modal==='buyConfirm'||modal==='rushConfirm'"><img class="confirm-symbol" :src="symbolArt(9)" alt=""><h3>{{t(modal==='buyConfirm'?'zeusPower':'rush')}}</h3><strong class="confirm-price">{{money(state.bet*(modal==='buyConfirm'?100:1.2))}}</strong><p>{{t(modal==='buyConfirm'?'deducted':'rushDescription')}}</p><div class="button-pair"><button class="secondary-button" @click="modal='buy'">{{t('cancel')}}</button><button class="gold-button" :class="{'rush-button':modal==='rushConfirm'}" @click="modal==='buyConfirm'?(closeModal(true),audio.play('Select bonus to buy'),startRound(true)):activateRush(true)">{{t('confirm')}}</button></div></template>
+              <AutoPanel v-else-if="modal==='auto'"
+            v-model:advanced="autoAdvanced" v-model:count="autoCount" v-model:stop-on-feature="stopOnFeature"
+            v-model:loss="autoLoss" v-model:loss-mode="lossMode"
+            v-model:win="autoWin" v-model:win-mode="winMode"
+            v-model:error="autoError" @start="startAuto" />
+          <PurchasePanel v-else-if="modal==='buy'" :bet="state.bet" :money="money"
+            @choose="chooseBuy" @hold="holdBet" @release="stopBetHold" @adjust="adjustBet" />
+          <template v-else-if="modal==='buyConfirm'||modal==='rushConfirm'"><img class="confirm-symbol" :src="symbolArt(9)" alt=""><h3>{{t(modal==='buyConfirm'?'zeusPower':'rush')}}</h3><strong class="confirm-price">{{money(state.bet*(modal==='buyConfirm'?100:1.2))}}</strong><p>{{t(modal==='buyConfirm'?'deducted':'rushDescription')}}</p><div class="button-pair"><button class="secondary-button" @click="modal='buy'">{{t('cancel')}}</button><button class="gold-button" :class="{'rush-button':modal==='rushConfirm'}" @click="modal==='buyConfirm'?(closeModal(true),audio.play('Select bonus to buy'),startRound(true)):activateRush(true)">{{t('confirm')}}</button></div></template>
               <template v-else-if="modal==='recover'"><p>{{t('recoverInfo')}}</p><button class="gold-button" @click="state.pending&&present(state.pending)">{{t('recover')}}</button></template>
               <template v-else-if="modal==='paytable'||modal==='rules'"><SourceRules :bet="state.bet"/></template>
               <template v-else-if="modal==='history'"><p v-if="!state.history.length" class="empty-history">{{t('noHistory')}}</p><template v-else><div class="history-table"><div class="history-table-head"><span>{{t('time')}}</span><span>{{copy('transaction')}}</span><span>{{t('bet')}}</span><span>{{t('win')}}</span><span>{{copy('replay')}}</span></div><button v-for="item in state.history" :key="item.round.id" @click="openHistory(item)"><span>{{new Date(item.round.created).toLocaleDateString()}}<small>{{new Date(item.round.created).toLocaleTimeString()}}</small></span><span class="history-id">{{item.round.id}}</span><span>{{money(item.round.cost)}}</span><span>{{money(item.round.totalWin)}}</span><img :src="asset('sprites/common/images/new_ic_replay_normal.png')" :alt="copy('replay')"></button></div><div class="history-stats"><span>{{copy('records')}} {{state.history.length}}</span><span>{{t('bet')}} {{money(historyTotals.bet)}}</span><span>{{t('win')}} {{money(historyTotals.win)}}</span></div></template></template>
@@ -431,9 +407,7 @@ onBeforeUnmount(()=>{disposed=true;generation++;resolveGate?.();clearTimeout(aut
               <template v-else-if="modal==='about'"><img class="rules-logo" :src="art('logo')" alt="Gold Of Olympus"><p>{{t('demoInfo')}}</p><p>{{t('ruleDemo')}}</p><small>Gold Of Olympus · Vue 3 · 0.1.0</small></template>
               <template v-else-if="modal==='reset'"><p>{{t('resetInfo')}}</p><div class="button-pair"><button class="secondary-button" @click="closeModal()">{{t('cancel')}}</button><button class="gold-button" @click="reset">{{t('confirm')}}</button></div></template>
               <template v-else-if="modal==='scenes'"><button v-for="item in ([['random','random'],['no-win','noWin'],['win','sampleWin'],['multiplier','sampleMultiplier'],['free','sampleFree']] as [Scenario,Key][])" :key="item[0]" class="language-option" @click="changeScenario(item[0])"><span>{{t(item[1])}}</span><Check v-if="scenario===item[0]"/></button></template>
-            </div>
-          </section>
-        </div>
+        </PanelShell>
       </section>
     </div>
   </main>

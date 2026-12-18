@@ -2,7 +2,7 @@
 import { onMounted,onBeforeUnmount,ref,watch } from 'vue';
 import { Container,type Renderer } from 'pixi.js';
 import { Spine } from '@pixi-spine/runtime-3.8';
-import { createLightRenderer,loadSpine } from './spine';
+import { createLightRenderer,loadSpine } from '../shared/spine';
 import type { Board,Tile } from '../game/rules';
 const props=defineProps<{board:Board;rolling:boolean[];winning:string[];removed:string[];speed:number;quick:boolean;hasWin:boolean}>();
 const emit=defineEmits<{ready:[];error:[error:unknown]}>();

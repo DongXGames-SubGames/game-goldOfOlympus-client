@@ -1,3 +1,4 @@
+import type {StageLayout} from '../app/viewport'
 import { BLEND_MODES, BaseTexture, Container, Renderer, Graphics, type IRendererOptions } from 'pixi.js';
 import { TextureAtlas } from '@pixi-spine/base';
 import { AtlasAttachmentLoader, SkeletonJson, Spine, type SkeletonData } from '@pixi-spine/runtime-3.8';
@@ -62,7 +63,7 @@ export class SceneSpines {
   private clock = 0;
   speed = 1;
   private disposed = false;
-  private height = 2340;
+  private layout!:StageLayout;
   private actorMask = new Graphics();
   constructor(canvas: HTMLCanvasElement) {
     this.renderer = new Renderer({ view: canvas, width: 1080, height: 2340, backgroundAlpha: 0, antialias: true, resolution: 1, powerPreference: 'low-power' });
@@ -88,16 +89,28 @@ export class SceneSpines {
     if (this.stage.children.some(c => c instanceof Spine && c.visible)) this.start();
   };
   start() { if (!this.raf && !this.disposed && !document.hidden) this.raf = requestAnimationFrame(this.tick); }
-  resize(height: number) {
-    this.height=height;
-    this.renderer.resize(1080,height);
-    this.actorMask.clear().beginFill(0xffffff).drawRect(0,0,1080,height/2-563).endFill();
-    for(const effect of this.effects)effect.mask?.clear().beginFill(0xffffff).drawRect(85,height/2-355,923,742).endFill();
-    if(this.actor)this.actor.position.set(248,height/2-160);
-    if(this.opening)this.opening.position.set(540,height/2+90);
-    if(this.hud)this.hud.position.set(110,height/2-480);
-    if(this.buy)this.buy.position.set(109.5,height/2-462.5);
-    this.start();
+  resize(layout: StageLayout) {
+    this.layout=layout
+    const {width,height,fieldLeft,center,landscape,actor}=layout
+    this.renderer.resize(width,height)
+    this.stage.position.set(fieldLeft,center)
+    // Clip in field space; the title cannot ever draw a visible mask.
+    this.actorMask.clear().beginFill(0xffffff)
+    if (landscape) this.actorMask.drawRect(-fieldLeft,-center,fieldLeft+86,center+495)
+    else this.actorMask.drawRect(-fieldLeft,-center,width,center-563)
+    this.actorMask.endFill()
+    this.actorMask.renderable=false
+    if(this.actor) {
+      this.actor.position.set(actor.x, actor.y)
+      this.actor.scale.set(actor.scale)
+    }
+    if(this.opening) this.layoutOpening(this.opening)
+    this.start()
+  }
+  private layoutOpening(spine:Spine) {
+    const {landscape,center,height}=this.layout
+    spine.position.set(540,height/2-center+(landscape?72:90))
+    spine.scale.set(landscape?.99:1.05)
   }
   async showOpening() {
     const data = await loadSpine('zs_loading');
@@ -105,8 +118,7 @@ export class SceneSpines {
     if (this.opening) { this.stage.removeChild(this.opening); this.opening.destroy({ children:true, texture:false, baseTexture:false }); }
     const spine = new Spine(data);
     spine.autoUpdate = false;
-    spine.position.set(540,this.height/2+90);
-    spine.scale.set(1.05);
+    this.layoutOpening(spine);
     spine.state.setAnimation(0,'in',false);
     spine.state.addAnimation(0,'loop',true,0);
     this.opening = spine;
@@ -120,8 +132,9 @@ export class SceneSpines {
       if (this.disposed) return;
       this.actor = new Spine(data);
       this.actor.autoUpdate = false;
-      this.actor.position.set(248,this.height/2-160);
-      this.actor.scale.set(0.85);
+      const {x,y,scale}=this.layout.actor;
+      this.actor.position.set(x,y);
+      this.actor.scale.set(scale);
       this.actor.mask=this.actorMask;
       this.stage.addChild(this.actor);
     }
@@ -134,12 +147,12 @@ export class SceneSpines {
   async showHud(value:number,free:boolean){
     if(free){
       if(this.buy)this.buy.visible=false;
-      if(!this.hud){const data=await loadSpine('zs_eff_duobei');if(this.disposed)return;this.hud=new Spine(data);this.hud.autoUpdate=false;this.hud.position.set(110,this.height/2-480);this.stage.addChild(this.hud);}
+      if(!this.hud){const data=await loadSpine('zs_eff_duobei');if(this.disposed)return;this.hud=new Spine(data);this.hud.autoUpdate=false;this.hud.position.set(110,-480);this.stage.addChild(this.hud);}
       this.hud.visible=true;const color=hudTone(value);
-      if(color!==this.hudColor){if(this.hudColor)void this.effect('zs_eff_duobei',`${this.hudColor}_qiehuan${['lv','zi'].includes(this.hudColor)?'6':''}`,110,this.height/2-480,1,1000);this.hud.state.setAnimation(0,color,true);this.hudColor=color;}
+      if(color!==this.hudColor){if(this.hudColor)void this.effect('zs_eff_duobei',`${this.hudColor}_qiehuan${['lv','zi'].includes(this.hudColor)?'6':''}`,110,-480,1,1000);this.hud.state.setAnimation(0,color,true);this.hudColor=color;}
     }else{
       if(this.hud)this.hud.visible=false;
-      if(!this.buy){const data=await loadSpine('zs_eff_buy');if(this.disposed)return;this.buy=new Spine(data);this.buy.autoUpdate=false;this.buy.position.set(109.5,this.height/2-462.5);this.buy.state.setAnimation(0,'goumai',true);this.stage.addChild(this.buy);}
+      if(!this.buy){const data=await loadSpine('zs_eff_buy');if(this.disposed)return;this.buy=new Spine(data);this.buy.autoUpdate=false;this.buy.position.set(109.5,-462.5);this.buy.state.setAnimation(0,'goumai',true);this.stage.addChild(this.buy);}
       this.buy.visible=true;
     }
     this.start();
@@ -154,7 +167,7 @@ export class SceneSpines {
     // The original sweep is anchored to the roll area with pivot.x = -78.
     // Its beam must be clipped to the reel opening, not the whole screen.
     const mask=name==='zs_effect_saoguang' ? new Graphics() : undefined;
-    if(mask){mask.beginFill(0xffffff).drawRect(85,this.height/2-355,923,742).endFill();mask.renderable=false;this.stage.addChild(mask);spine.mask=mask;}
+    if(mask){mask.beginFill(0xffffff).drawRect(85,-355,923,742).endFill();mask.renderable=false;this.stage.addChild(mask);spine.mask=mask;}
     spine.position.set(x+(mask?78:0),y+(mask?32:0));
     spine.scale.set(scale);
     if(skin){spine.skeleton.setSkinByName(skin);spine.skeleton.setSlotsToSetupPose();}

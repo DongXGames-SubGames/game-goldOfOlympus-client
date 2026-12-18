@@ -22,6 +22,8 @@ spines = {'zs_loading','zs_zhousi','zs_xiaochu','zs_shandian','high4_huangguan',
 
 
 def keep(name):
+    if name == 'resources/shared/loading.webp':
+        return True
     if name.startswith('sprites/common/images/new_') and name.endswith('.png'):
         return True
     if name.startswith('resources/goldOfOlympus/main/particles/money/') and name.endswith('.png'):
@@ -73,7 +75,10 @@ with zipfile.ZipFile(args.archive) as z:
         destination.parent.mkdir(parents=True,exist_ok=True)
         destination.write_bytes(data)
         records.append({'runtime':'game/'+name,'source_archive_entry':name,'source_sha256':hashlib.sha256(source).hexdigest(),'runtime_sha256':hashlib.sha256(data).hexdigest(),'bytes':len(data),'transform':transform})
-    module_checks = json.loads(z.read('code/code-checks.json'))
+    check = json.loads(z.read('code/code-checks.json'))
+    summary = check['summary']
+    module_checks = {'modules': summary['modules'], 'equivalent': summary['equivalentModules'], 'errors': check['errors']}
+    records.sort(key=lambda item: item['runtime'].casefold())
 
 # Remove only empty descendants left by ZIP pruning.
 for directory in sorted(target_root.rglob('*'),key=lambda p:len(p.parts),reverse=True):
@@ -81,7 +86,7 @@ for directory in sorted(target_root.rglob('*'),key=lambda p:len(p.parts),reverse
         directory.rmdir()
 docs = ROOT/'docs'
 docs.mkdir(exist_ok=True)
-(docs/'assets.json').write_text(json.dumps({'game':'Gold Of Olympus','source_archive':'136_Gold_Of_Olympus_资源包.zip','source_url':'https://croco-static-stg.gametest6.com/136/','scope':'Original assets provided by the user. Only selected mobile resources are packaged. Published module AST check is an archive report, not a new runtime test.','reported_module_check':module_checks,'files':records},ensure_ascii=False,indent=2),encoding='utf-8')
+(docs/'assets.json').write_text(json.dumps({'game':'Gold Of Olympus','source_archive':'136_Gold_Of_Olympus_资源包.zip','source_url':'https://croco-static-stg.gametest6.com/136/','scope':'Original assets provided by the user. Selected game resources and the shared opening are packaged. Published module AST check is an archive report, not a new runtime test.','reported_module_check':module_checks,'files':records},ensure_ascii=False,indent=2),encoding='utf-8')
 actual_spines=[r for r in records if r['runtime'].startswith('game/spine/') and r['runtime'].endswith('.json')]
 assert len(actual_spines)==len(spines)
 print(json.dumps({'files':len(records),'bytes':sum(r['bytes'] for r in records),'spines':len(actual_spines)},ensure_ascii=False))

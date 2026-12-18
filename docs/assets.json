@@ -2,7 +2,7 @@
   "game": "Gold Of Olympus",
   "source_archive": "136_Gold_Of_Olympus_资源包.zip",
   "source_url": "https://croco-static-stg.gametest6.com/136/",
-  "scope": "Original assets provided by the user. Only selected mobile resources are packaged. Published module AST check is an archive report, not a new runtime test.",
+  "scope": "Original assets provided by the user. Selected game resources and the shared opening are packaged. Published module AST check is an archive report, not a new runtime test.",
   "reported_module_check": {
     "modules": 721,
     "equivalent": 721,
@@ -671,6 +671,14 @@
       "source_sha256": "dbf5c70d4b97f6b7faec053ab09df01e66e9981b4d858b4507ad7760670e374d",
       "runtime_sha256": "dbf5c70d4b97f6b7faec053ab09df01e66e9981b4d858b4507ad7760670e374d",
       "bytes": 37659,
+      "transform": null
+    },
+    {
+      "runtime": "game/resources/shared/loading.webp",
+      "source_archive_entry": "resources/shared/loading.webp",
+      "source_sha256": "27f2837ac890908734b3e840b352d9527729f871aa8235afd5935e11df657db6",
+      "runtime_sha256": "27f2837ac890908734b3e840b352d9527729f871aa8235afd5935e11df657db6",
+      "bytes": 711460,
       "transform": null
     },
     {

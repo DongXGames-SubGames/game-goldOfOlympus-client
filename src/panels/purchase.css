@@ -1,0 +1,79 @@
+.purchase-card {
+  background: #373737c9;
+  display: grid;
+  grid-template-areas: 'icon name name' 'icon desc desc' 'icon price action';
+  grid-template-columns: 240px minmax(0, 1fr) 235px;
+  grid-template-rows: 126px 1fr 94px;
+  align-items: center;
+  min-height: 466px;
+}
+.purchase-card + .purchase-card { margin-top: 30px; }
+.purchase-card img { grid-area: icon; width: 202px; height: 210px; justify-self: center; object-fit: contain; }
+.purchase-card h3 { grid-area: name; font-size: 39px; margin: 0; font-weight: 500; }
+.purchase-card p { grid-area: desc; margin: 0 26px 14px 0; line-height: 1.3; font-size: 35px; color: #ccc; }
+.purchase-card strong { grid-area: price; color: #feb616; font-size: 40px; }
+.buy-dialog .purchase-card .gold-button { grid-area: action; height: 100%; min-height: 0; padding: 8px; border-radius: 10px 0 0; }
+.purchase-card .gold-button span { display: none; }
+.buy-inline-bet {
+  width: 520px;
+  height: 148px;
+  margin: 42px auto 0;
+  background: #292929;
+  display: grid;
+  grid-template-columns: 100px 1fr 100px;
+  grid-template-rows: 1fr 1fr;
+  padding: 10px 32px;
+  text-align: center;
+  align-items: center;
+}
+.buy-inline-bet > span { grid-area: 1 / 2; font-size: 33px; color: #ddd; }
+.buy-inline-bet > strong { grid-area: 2 / 2; font-size: 42px; }
+.buy-inline-bet button { grid-row: 1 / 3; width: 100px; height: 100px; padding: 13px; background: none; touch-action: none; }
+.buy-inline-bet button:last-child { grid-column: 3; }
+.buy-inline-bet button img { width: 100%; height: 100%; pointer-events: none; }
+.buy-cover .buy-dialog .dialog-body { padding: 62px 76px 26px; }
+.buyConfirm-dialog, .rushConfirm-dialog { text-align: center; }
+.confirm-symbol { width: 215px; height: 190px; object-fit: contain; }
+.confirm-price { display: block; font-size: 60px; color: #feb616; margin: 16px auto; }
+[lang=my] .purchase-card p { font-size: 30px; line-height: 1.65; }
+[lang=my] .purchase-card .gold-button { font-size: 30px; }
+
+.landscape .buy-dialog .dialog-body {
+  display: grid;
+  grid-template-columns: repeat(2, 353px);
+  gap: 80px 22px;
+  justify-content: center;
+  padding: 40px 30px 36px;
+}
+.landscape .purchase-card {
+  margin: 0;
+  overflow: hidden;
+  border-radius: 6px;
+  min-height: 440px;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: 140px 70px 1fr 66px;
+  grid-template-areas: 'icon' 'name' 'desc' 'action';
+  background: #282828;
+  text-align: center;
+  position: relative;
+}
+.landscape .purchase-card img { width: 133px; height: 132px; }
+.landscape .purchase-card h3 { font-size: 25px; }
+.landscape .purchase-card p { margin: 0 18px 8px; font-size: 23px; line-height: 1.28; overflow-wrap: anywhere; }
+.landscape .purchase-card strong { display: none; }
+.landscape .purchase-card .gold-button span { display: inline; }
+.landscape .buy-dialog .purchase-card .gold-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  border-radius: 0;
+  font-size: 24px;
+  color: #121212;
+}
+.landscape .buy-inline-bet { grid-column: 1/-1; margin: 0 auto; width: 454px; height: 80px; padding: 2px 60px; }
+.landscape .buy-inline-bet button { width: 80px; height: 80px; padding: 16px; justify-self: center; }
+.landscape .buy-inline-bet > span { font-size: 21px; }
+.landscape .buy-inline-bet > strong { font-size: 29px; }
+[lang=my] .landscape .purchase-card p { font-size: 21px; line-height: 1.65; }
+[lang=my] .landscape .purchase-card .gold-button { font-size: 22px; }

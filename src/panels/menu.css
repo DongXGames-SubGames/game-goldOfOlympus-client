@@ -1,0 +1,23 @@
+.menu-item, .language-option {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  gap: 28px;
+  padding: 18px 42px;
+  min-height: 112px;
+  color: #fff;
+  background: #3a3a3a;
+  font-size: 35px;
+  text-align: left;
+}
+.menu-item + .menu-item, .language-option + .language-option { margin-top: 8px; }
+.menu-item > img, .menu-item > svg, .language-option > svg { width: 54px; height: 54px; object-fit: contain; }
+.menu-item > .native-switch { width: 112px; height: 56px; }
+.menu-item > span, .menu-item > .native-switch, .language-option > svg { margin-left: auto; }
+.language-option.selected { color: #feb616; }
+.more-settings { color: #ddd; }
+.more-settings svg { width: 50px; height: 50px; }
+.menu-dialog .menu-item { gap: 34px; }
+.landscape .menu-cover .menu-dialog { width: 790px; }
+.landscape .menu-item, .landscape .language-option { min-height: 94px; font-size: 30px; }
+[lang=my] .menu-item { font-size: 30px; }
