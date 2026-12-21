@@ -21,3 +21,14 @@
 .landscape .menu-cover .menu-dialog { width: 790px; }
 .landscape .menu-item, .landscape .language-option { min-height: 94px; font-size: 30px; }
 [lang=my] .menu-item { font-size: 30px; }
+
+/* Leave every sample reachable without scrolling in a 16:9 debug viewport. */
+.landscape .scenes-dialog .language-option {
+  min-height: 75px;
+  padding-block: 8px;
+}
+.landscape .scenes-dialog .previews button {
+  min-height: 74px;
+  padding-block: 8px;
+}
+.landscape .scenes-dialog .tools h3 { margin: 16px 0 10px; }

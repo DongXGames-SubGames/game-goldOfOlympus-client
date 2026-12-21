@@ -1,15 +1,15 @@
 <script setup lang="ts">
 import { computed, nextTick, ref, watch } from 'vue';
 import type { Spine } from '@pixi-spine/runtime-3.8';
-import SpineCanvas from './SpineCanvas.vue';
+import SpineCanvas from '../shared/SpineCanvas.vue';
 import MoneyArt from './MoneyArt.vue';
-import { art, background } from './assets';
+import { art, background } from '../shared/assets';
 import { t } from '../locales/i18n';
 import { copy } from '../locales/source-copy';
-import CoinParticles from '../awards/CoinParticles.vue';
-import GemBurst from '../awards/GemBurst.vue';
-import IntroSlides from '../awards/IntroSlides.vue';
-import { featureLayers, type FeatureKind } from '../awards/featureLayers';
+import CoinParticles from './CoinParticles.vue';
+import GemBurst from './GemBurst.vue';
+import IntroSlides from '../opening/IntroSlides.vue';
+import { featureLayers, type FeatureKind } from './featureLayers';
 import { bigWinTier, bigWinDuration } from '../game/presentation';
 const props=withDefaults(defineProps<{kind:FeatureKind;width?:number;landscape?:boolean;amount:number;count:number;bet:number;height:number;speed?:number;hold?:boolean;autoClose?:number}>(),{width:1080,landscape:false,speed:1,hold:false,autoClose:0});
 const emit=defineEmits<{done:[];reveal:[];sound:[name:string];error:[error:unknown]}>();
@@ -120,6 +120,7 @@ defineExpose({activate});
       <CoinParticles v-if="kind==='bigwin'" :width="width" :tier="tier" :height="height" :speed="speed" :stopped="closing"/>
     </template>
     <button v-if="kind!=='intro'" class="source-tap feature-button" :style="{top:`${height/2+tapOffset}px`}" :disabled="!ready||closing" @click.stop="activate">{{t(kind==='summary'?'collect':'tapContinue')}}</button>
+    <div v-if="kind !== 'bigwin'" class="scene-edges" aria-hidden="true"></div>
     <div v-if="!ready" class="source-feature-loading">{{t('loading')}}</div>
   </section>
 </template>

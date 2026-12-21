@@ -1,60 +1,59 @@
-import { ref } from 'vue';
-export type Locale = 'zh' | 'en' | 'id' | 'mm';
-export const languages: {value: Locale; name: string}[] = [{value:'zh',name:'简体中文'},{value:'en',name:'English'},{value:'id',name:'Bahasa Indonesia'},{value:'mm',name:'မြန်မာ'}];
-const en = {
-  tapContinue:'TAP ANYWHERE TO CONTINUE',
-  start:'START', loading:'LOADING', retry:'TRY AGAIN', loadingError:'Unable to load resources. Please retry.',
-  balance:'BALANCE', bet:'BET', win:'WIN', totalWin:'TOTAL WIN', tumbleWin:'TUMBLE WIN', spin:'SPIN', stop:'STOP',
-  placeBets:'PLACE YOUR BETS!', goodLuck:'GOOD LUCK!', winAnywhere:'SYMBOLS PAY ANYWHERE ON THE REELS', maxWin:'WIN UP TO 5,000× YOUR BET!',
-  buy:'BUY', bonus:'BONUS', multiplier:'MULTIPLIER', freeSpins:'FREE SPINS', freeLeft:'FREE SPINS LEFT',
-  congratulations:'CONGRATULATIONS!', youWon:'YOU WON', continue:'CONTINUE', collect:'COLLECT', added:'+5 FREE SPINS',
-  menu:'MENU', sound:'SOUND', music:'MUSIC', language:'LANGUAGE', paytable:'PAYTABLE', rules:'GAME RULES', history:'HISTORY', close:'CLOSE', back:'BACK',
-  auto:'AUTOPLAY', rounds:'NUMBER OF ROUNDS', startAuto:'START AUTOPLAY', stopFeature:'STOP AFTER A BONUS GAME',
-  turbo:'TURBO', on:'ON', off:'OFF', confirm:'CONFIRM', cancel:'CANCEL', totalBet:'TOTAL BET',
-  buyBonus:'BUY BONUS', rush:'BONUS RUSH', rushDescription:'Special spins with increased bonus frequency.', rushActive:'BONUS ACTIVE', activate:'ACTIVATE', disable:'DISABLE',
-  zeusPower:"ZEUS’ POWER", buyDescription:'15 free spins with a progressive multiplier.', deducted:'Will be deducted from your balance.',
-  insufficient:'Insufficient demo balance. Lower your bet or reset in the menu.', savedError:'Unable to save. No new round has started. Enable site storage and retry.',
-  recover:'RESUME ROUND', recoverInfo:'An unfinished round was saved. Resume it without an additional debit.', settleError:'The result is saved. Retry settlement; no additional debit.',
-  reset:'RESET DEMO', resetInfo:'Reset this game’s demo balance and history?', exit:'RETURN TO TITLE', demo:'LOCAL DEMO',
-  demoInfo:'Uses local demo credits. Random weights are a demonstration model, not the original game’s probability or RTP. No real wallet or server is connected.',
-  noHistory:'No completed rounds yet.', time:'TIME', result:'RESULT', cost:'BET / COST', details:'DETAILS',
-  ruleAny:'8 or more identical symbols anywhere on the 6×5 board pay. Winning symbols disappear and new symbols tumble into place.',
-  ruleMulti:'On a winning spin, multiplier symbols are added together and multiply the tumble win. Scatter wins are paid separately.',
-  ruleFree:'4 or more Scatter symbols award 15 free spins. During the bonus, 3 or more award 5 additional spins.',
-  ruleBonus:'In free spins, collected multipliers persist. When a new multiplier lands on a winning spin, the accumulated multiplier applies.',
-  ruleMax:'Maximum total win is 5,000× the base bet. Remaining features end when this limit is reached.',
-  ruleDemo:'The rules and paytable follow the reference resources. The local random model is for demonstration only.',
-  payout:'PAYOUT × BASE BET', count:'SYMBOL COUNT', scatterPay:'SCATTER', volatility:'MEDIUM VOLATILITY',
-  settings:'SETTINGS', scenes:'SCENE PREVIEW', random:'RANDOM', noWin:'NO WIN', sampleWin:'TUMBLE WIN', sampleMultiplier:'MULTIPLIER WIN', sampleFree:'FREE SPINS',
-  muted:'SOUND OFF', limitReached:'MAXIMUM WIN REACHED', updated:'UPDATED', copied:'COPIED', generationError:'Unable to generate a demo round. Your balance has not changed.',
-  basic:'BASIC',advanced:'ADVANCED',lossLimit:'LOSS LIMIT',singleWinLimit:'SINGLE WIN LIMIT',zeroNoLimit:'0 = NO LIMIT',lossLimitReached:'Autoplay stopped: loss limit reached.',winLimitReached:'Autoplay stopped: single win limit reached.',invalidValue:'Enter a valid non-negative number.',
-};
-export type Key = keyof typeof en;
-const zh: Record<Key,string> = {
-  tapContinue:'点击任意位置继续',
-  basic:'基础',advanced:'高级',lossLimit:'累计亏损上限',singleWinLimit:'单局赢额上限',zeroNoLimit:'0 表示不设上限',lossLimitReached:'已达到累计亏损上限，自动旋转停止。',winLimitReached:'已达到单局赢额上限，自动旋转停止。',invalidValue:'请输入有效的非负数。',
-  start:'开始游戏',loading:'加载中',retry:'重新加载',loadingError:'资源加载失败，请重试。',balance:'余额',bet:'投注',win:'赢额',totalWin:'总赢额',tumbleWin:'连消赢额',spin:'旋转',stop:'停止',placeBets:'请下注！',goodLuck:'祝您好运！',winAnywhere:'符号出现在任意位置均可获奖',maxWin:'最高赢取 5,000 倍投注！',buy:'购买',bonus:'免费游戏',multiplier:'累计倍率',freeSpins:'免费旋转',freeLeft:'剩余免费次数',congratulations:'恭喜！',youWon:'您获得了',continue:'继续',collect:'领取',added:'+5 次免费旋转',menu:'菜单',sound:'音效',music:'音乐',language:'语言',paytable:'赔付表',rules:'游戏规则',history:'游戏记录',close:'关闭',back:'返回',auto:'自动旋转',rounds:'自动旋转次数',startAuto:'开始自动旋转',stopFeature:'免费游戏结束后停止',turbo:'极速模式',on:'开启',off:'关闭',confirm:'确认',cancel:'取消',totalBet:'总投注',buyBonus:'购买免费游戏',rush:'奖励加速',rushDescription:'提高免费游戏触发频率的特殊旋转。',rushActive:'加速已激活',activate:'激活',disable:'停用',zeusPower:'宙斯之力',buyDescription:'15 次免费旋转，享受不断累积的倍率。',deducted:'将从余额中扣除。',insufficient:'试玩余额不足，请降低投注或在菜单中重置试玩。',savedError:'无法保存，本次未开始新局。请允许网站存储后重试。',recover:'恢复未完成局',recoverInfo:'已保存未完成的一局。继续播放不会再次扣除余额。',settleError:'结果已保存。请重试结算，不会重复扣款。',reset:'重置试玩',resetInfo:'是否重置本游戏的试玩余额和记录？',exit:'返回标题页',demo:'本地试玩',demoInfo:'仅使用本地试玩币。随机权重为演示模型，不代表原游戏概率或 RTP；未连接真实钱包或服务器。',noHistory:'暂无已完成的游戏记录。',time:'时间',result:'赢额',cost:'投注／花费',details:'详情',ruleAny:'6×5 棋盘中任意位置出现 8 个及以上同类符号即可获奖。中奖符号消除后，新符号从上方落下。',ruleMulti:'中奖局中的倍率球相加后乘以连消赢额。Scatter 派彩单独计算，不参与倍率。',ruleFree:'4 个及以上 Scatter 触发 15 次免费旋转。免费游戏中 3 个及以上 Scatter 追加 5 次。',ruleBonus:'免费游戏中收集的倍率持续保留。中奖局出现新倍率球时，应用累积后的总倍率。',ruleMax:'单局总赢额上限为基础投注的 5,000 倍，达到上限后剩余功能结束。',ruleDemo:'规则和赔付表依据原游戏资料；本地随机模型仅供试玩。',payout:'赔付 × 基础投注',count:'符号数量',scatterPay:'SCATTER',volatility:'中等波动',settings:'设置',scenes:'演出预览',random:'随机结果',noWin:'未中奖',sampleWin:'中奖消除',sampleMultiplier:'倍率中奖',sampleFree:'免费游戏',muted:'声音已关闭',limitReached:'已达到最高赢额',updated:'已更新',copied:'已复制',generationError:'试玩结果生成失败，余额未变动。',
-};
-const id: Record<Key,string> = {
-  tapContinue:'KETUK DI MANA SAJA UNTUK MELANJUTKAN',
-  basic:'DASAR',advanced:'LANJUTAN',lossLimit:'BATAS KERUGIAN',singleWinLimit:'BATAS KEMENANGAN',zeroNoLimit:'0 = TANPA BATAS',lossLimitReached:'Otomatis berhenti: batas kerugian tercapai.',winLimitReached:'Otomatis berhenti: batas kemenangan tercapai.',invalidValue:'Masukkan angka nol atau positif yang valid.',
-  start:'MULAI',loading:'MEMUAT',retry:'COBA LAGI',loadingError:'Gagal memuat sumber daya. Coba lagi.',balance:'SALDO',bet:'TARUHAN',win:'MENANG',totalWin:'TOTAL KEMENANGAN',tumbleWin:'KEMENANGAN RUNTUH',spin:'PUTAR',stop:'BERHENTI',placeBets:'PASANG TARUHAN!',goodLuck:'SEMOGA BERUNTUNG!',winAnywhere:'SIMBOL MEMBAYAR DI MANA SAJA',maxWin:'MENANG HINGGA 5.000× TARUHAN!',buy:'BELI',bonus:'BONUS',multiplier:'PENGALI',freeSpins:'PUTARAN GRATIS',freeLeft:'SISA PUTARAN GRATIS',congratulations:'SELAMAT!',youWon:'ANDA MENDAPATKAN',continue:'LANJUTKAN',collect:'AMBIL',added:'+5 PUTARAN GRATIS',menu:'MENU',sound:'SUARA',music:'MUSIK',language:'BAHASA',paytable:'TABEL PEMBAYARAN',rules:'ATURAN PERMAINAN',history:'RIWAYAT',close:'TUTUP',back:'KEMBALI',auto:'PUTAR OTOMATIS',rounds:'JUMLAH PUTARAN',startAuto:'MULAI OTOMATIS',stopFeature:'BERHENTI SETELAH BONUS',turbo:'TURBO',on:'AKTIF',off:'NONAKTIF',confirm:'KONFIRMASI',cancel:'BATAL',totalBet:'TOTAL TARUHAN',buyBonus:'BELI BONUS',rush:'BONUS RUSH',rushDescription:'Putaran khusus dengan frekuensi bonus lebih tinggi.',rushActive:'BONUS AKTIF',activate:'AKTIFKAN',disable:'NONAKTIFKAN',zeusPower:'KEKUATAN ZEUS',buyDescription:'15 putaran gratis dengan pengali progresif.',deducted:'Akan dipotong dari saldo Anda.',insufficient:'Saldo demo tidak cukup. Kurangi taruhan atau atur ulang demo.',savedError:'Gagal menyimpan. Putaran belum dimulai. Aktifkan penyimpanan situs.',recover:'LANJUTKAN PUTARAN',recoverInfo:'Putaran belum selesai telah disimpan. Lanjutkan tanpa biaya tambahan.',settleError:'Hasil tersimpan. Coba penyelesaian lagi tanpa biaya tambahan.',reset:'ATUR ULANG DEMO',resetInfo:'Atur ulang saldo dan riwayat demo permainan ini?',exit:'KEMBALI KE JUDUL',demo:'DEMO LOKAL',demoInfo:'Menggunakan kredit demo lokal. Model acak hanya untuk demonstrasi, bukan probabilitas atau RTP game asli. Tidak terhubung ke dompet atau server.',noHistory:'Belum ada putaran selesai.',time:'WAKTU',result:'HASIL',cost:'TARUHAN / BIAYA',details:'RINCIAN',ruleAny:'8 simbol sama atau lebih di mana saja pada papan 6×5 membayar. Simbol menang hilang dan simbol baru jatuh dari atas.',ruleMulti:'Pengali pada putaran menang dijumlahkan dan mengalikan kemenangan runtuh. Kemenangan Scatter dibayar terpisah.',ruleFree:'4 Scatter atau lebih memberi 15 putaran gratis. Dalam bonus, 3 Scatter atau lebih memberi 5 putaran tambahan.',ruleBonus:'Pengali yang terkumpul bertahan selama bonus. Saat pengali baru muncul pada putaran menang, total pengali diterapkan.',ruleMax:'Kemenangan maksimum 5.000× taruhan dasar. Fitur tersisa berakhir saat batas tercapai.',ruleDemo:'Aturan dan pembayaran mengikuti sumber asli. Model acak lokal hanya untuk demonstrasi.',payout:'PEMBAYARAN × TARUHAN DASAR',count:'JUMLAH SIMBOL',scatterPay:'SCATTER',volatility:'VOLATILITAS SEDANG',settings:'PENGATURAN',scenes:'PRATINJAU ADEGAN',random:'ACAK',noWin:'TIDAK MENANG',sampleWin:'KEMENANGAN RUNTUH',sampleMultiplier:'KEMENANGAN PENGALI',sampleFree:'PUTARAN GRATIS',muted:'SUARA MATI',limitReached:'KEMENANGAN MAKSIMUM',updated:'DIPERBARUI',copied:'DISALIN',generationError:'Gagal membuat putaran demo. Saldo tidak berubah.',
-};
-const mm: Record<Key,string> = {
-  tapContinue:'ဆက်ရန် မည်သည့်နေရာကိုမဆို နှိပ်ပါ',
-  basic:'အခြေခံ',advanced:'အဆင့်မြင့်',lossLimit:'အရှုံးကန့်သတ်ချက်',singleWinLimit:'တစ်ကြိမ်အနိုင်ကန့်သတ်ချက်',zeroNoLimit:'၀ = ကန့်သတ်ချက်မရှိ',lossLimitReached:'အရှုံးကန့်သတ်ချက်ပြည့်၍ အလိုအလျောက်ရပ်သည်။',winLimitReached:'အနိုင်ကန့်သတ်ချက်ပြည့်၍ အလိုအလျောက်ရပ်သည်။',invalidValue:'မှန်ကန်သော သုည သို့မဟုတ် အပေါင်းကိန်း ထည့်ပါ။',
-  start:'စတင်မည်',loading:'ရယူနေသည်',retry:'ထပ်ကြိုးစားရန်',loadingError:'ဒေတာရယူ၍ မရပါ။ ထပ်ကြိုးစားပါ။',balance:'လက်ကျန်',bet:'လောင်းကြေး',win:'အနိုင်ရငွေ',totalWin:'စုစုပေါင်းအနိုင်',tumbleWin:'ဆက်တိုက်အနိုင်',spin:'လှည့်မည်',stop:'ရပ်မည်',placeBets:'လောင်းကြေးထည့်ပါ',goodLuck:'ကံကောင်းပါစေ',winAnywhere:'သင်္ကေတများ မည်သည့်နေရာတွင်မဆို အနိုင်ရနိုင်သည်',maxWin:'လောင်းကြေး၏ ၅,၀၀၀ ဆအထိ',buy:'ဝယ်ရန်',bonus:'အပိုဆု',multiplier:'မြှောက်ကိန်း',freeSpins:'အခမဲ့လှည့်ခြင်း',freeLeft:'ကျန်အခမဲ့အကြိမ်',congratulations:'ဂုဏ်ယူပါသည်',youWon:'သင်ရရှိသည်',continue:'ဆက်ရန်',collect:'ရယူရန်',added:'+၅ အခမဲ့အကြိမ်',menu:'မီနူး',sound:'အသံ',music:'တေးဂီတ',language:'ဘာသာစကား',paytable:'ပေးချေမှုဇယား',rules:'ဂိမ်းစည်းမျဉ်းများ',history:'မှတ်တမ်း',close:'ပိတ်ရန်',back:'ပြန်ရန်',auto:'အလိုအလျောက်လှည့်ခြင်း',rounds:'လှည့်မည့်အကြိမ်',startAuto:'အလိုအလျောက်စမည်',stopFeature:'အပိုဆုပြီးနောက် ရပ်ရန်',turbo:'အမြန်စနစ်',on:'ဖွင့်',off:'ပိတ်',confirm:'အတည်ပြုရန်',cancel:'ပယ်ဖျက်ရန်',totalBet:'စုစုပေါင်းလောင်းကြေး',buyBonus:'အပိုဆုဝယ်ရန်',rush:'အပိုဆုအရှိန်',rushDescription:'အပိုဆုပိုမိုဖြစ်ပေါ်စေသော အထူးလှည့်ခြင်း။',rushActive:'အပိုဆုဖွင့်ထားသည်',activate:'ဖွင့်ရန်',disable:'ပိတ်ရန်',zeusPower:'ဇုစ်၏စွမ်းအား',buyDescription:'အခမဲ့ ၁၅ ကြိမ်နှင့် တိုးပွားသည့်မြှောက်ကိန်း။',deducted:'လက်ကျန်မှ နုတ်ယူမည်။',insufficient:'စမ်းသပ်ငွေမလုံလောက်ပါ။ လောင်းကြေးလျှော့ပါ သို့မဟုတ် ပြန်စပါ။',savedError:'မသိမ်းနိုင်ပါ။ အသစ်မစတင်ရသေးပါ။ ဝဘ်ဆိုက်သိမ်းဆည်းမှု ဖွင့်ပါ။',recover:'မပြီးသေးသောအလှည့် ဆက်ရန်',recoverInfo:'မပြီးသေးသောအလှည့်ကို သိမ်းထားသည်။ ထပ်မံမနုတ်ဘဲ ဆက်ပါ။',settleError:'ရလဒ်သိမ်းပြီးပါပြီ။ ထပ်မနုတ်ဘဲ အဆုံးသတ်ရန် ပြန်ကြိုးစားပါ။',reset:'စမ်းသပ်ဂိမ်းပြန်စရန်',resetInfo:'ဤဂိမ်း၏ စမ်းသပ်ငွေနှင့် မှတ်တမ်းကို ပြန်စမလား။',exit:'ခေါင်းစဉ်သို့ပြန်ရန်',demo:'စမ်းသပ်ဂိမ်း',demoInfo:'စက်အတွင်း စမ်းသပ်ငွေကိုသာ သုံးသည်။ ကျပန်းပုံစံသည် မူရင်းဂိမ်း၏ ဖြစ်နိုင်ခြေ သို့မဟုတ် RTP မဟုတ်ပါ။ ပိုက်ဆံအိတ်နှင့် ဆာဗာမချိတ်ဆက်ပါ။',noHistory:'ပြီးဆုံးသောအလှည့် မရှိသေးပါ။',time:'အချိန်',result:'ရလဒ်',cost:'လောင်းကြေး / ကုန်ကျငွေ',details:'အသေးစိတ်',ruleAny:'၆×၅ ဇယားတွင် တူညီသင်္ကေတ ၈ ခုနှင့်အထက် ရှိပါက အနိုင်ရသည်။ အနိုင်ရသင်္ကေတပျောက်ပြီး အသစ်များကျလာသည်။',ruleMulti:'အနိုင်ရအလှည့်ရှိ မြှောက်ကိန်းများပေါင်းပြီး ဆက်တိုက်အနိုင်ကို မြှောက်သည်။ Scatter ဆုကို သီးခြားပေးသည်။',ruleFree:'Scatter ၄ ခုနှင့်အထက်သည် အခမဲ့ ၁၅ ကြိမ်ပေးသည်။ အပိုဆုအတွင်း ၃ ခုနှင့်အထက်သည် ၅ ကြိမ်ထပ်ပေးသည်။',ruleBonus:'အပိုဆုအတွင်း မြှောက်ကိန်းများ စုဆောင်းထားသည်။ အနိုင်ရအလှည့်တွင် အသစ်ကျပါက စုစုပေါင်းမြှောက်ကိန်းကို သုံးသည်။',ruleMax:'အများဆုံးအနိုင်သည် မူလလောင်းကြေး၏ ၅,၀၀၀ ဆဖြစ်သည်။ ပြည့်ပါက ကျန်လုပ်ဆောင်ချက်များပြီးဆုံးသည်။',ruleDemo:'မူရင်းစည်းမျဉ်းနှင့် ဆုဇယားကို အခြေခံသည်။ ကျပန်းပုံစံသည် စမ်းသပ်ရန်သာဖြစ်သည်။',payout:'ဆု × မူလလောင်းကြေး',count:'သင်္ကေတအရေအတွက်',scatterPay:'SCATTER',volatility:'အလယ်အလတ်အတက်အကျ',settings:'ဆက်တင်များ',scenes:'အခြေအနေကြည့်ရန်',random:'ကျပန်း',noWin:'အနိုင်မရှိ',sampleWin:'ဆက်တိုက်အနိုင်',sampleMultiplier:'မြှောက်ကိန်းအနိုင်',sampleFree:'အခမဲ့လှည့်ခြင်း',muted:'အသံပိတ်ထားသည်',limitReached:'အများဆုံးအနိုင်ရရှိပြီ',updated:'ပြင်ဆင်ပြီး',copied:'ကူးပြီး',generationError:'စမ်းသပ်ရလဒ် မပြုလုပ်နိုင်ပါ။ လက်ကျန်မပြောင်းပါ။',
-};
-const dictionaries = {en,zh,id,mm};
-function normalize(value: string | null): Locale | null {
-  if (!value) return null;
-  const code=value.toLowerCase();
-  if(code.startsWith('zh'))return 'zh'; if(code.startsWith('my') || code==='mm')return 'mm';
-  if(code.startsWith('id'))return 'id'; if(code.startsWith('en'))return 'en'; return null;
+import { computed, ref } from 'vue'
+import messages from './messages.json'
+
+export const LOCALE_FIELDS = { zh: 'chinese', en: 'english', id: 'indonesian', mm: 'burmese' } as const
+export type Locale = keyof typeof LOCALE_FIELDS
+export type Key = keyof typeof messages
+const dictionary = messages satisfies Record<Key, Record<(typeof LOCALE_FIELDS)[Locale], string>>
+export const languages: { value: Locale; name: string }[] = [
+  { value: 'zh', name: '简体中文' },
+  { value: 'en', name: 'English' },
+  { value: 'id', name: 'Bahasa Indonesia' },
+  { value: 'mm', name: 'မြန်မာ' },
+]
+const storageKey = 'gold-of-olympus.locale'
+function normalize(value: string | null): Locale | undefined {
+  const code = value?.toLowerCase().split(/[-_]/)[0]
+  if (code === 'my') return 'mm'
+  if (code === 'zh' || code === 'en' || code === 'id' || code === 'mm') return code
 }
-let stored: string | null = null;
-try { stored = localStorage.getItem('gold-of-olympus.locale'); } catch {}
-export const locale = ref<Locale>(normalize(new URLSearchParams(location.search).get('lang')) ?? normalize(stored) ?? normalize(navigator.language) ?? 'en');
-export const t = (key: Key) => dictionaries[locale.value][key];
-export function setLocale(value: Locale) { locale.value=value; document.documentElement.lang=value==='mm'?'my':value; try{localStorage.setItem('gold-of-olympus.locale',value);}catch{} }
-setLocale(locale.value);
+let stored: string | null = null
+try {
+  stored = localStorage.getItem(storageKey)
+} catch {}
+const params = new URLSearchParams(location.search)
+export const locale = ref<Locale>(
+  normalize(params.get('lang')) ??
+    normalize(params.get('language')) ??
+    normalize(stored) ??
+    normalize(navigator.language) ??
+    'en',
+)
+const htmlLang = () => (locale.value === 'mm' ? 'my' : locale.value)
+document.documentElement.lang = htmlLang()
+export const t = (key: Key) => dictionary[key][LOCALE_FIELDS[locale.value]]
+const intl = computed(() => ({ zh: 'zh-CN', id: 'id-ID', mm: 'my-MM', en: 'en-US' })[locale.value])
+const coins = computed(
+  () =>
+    new Intl.NumberFormat(intl.value, {
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2,
+      numberingSystem: 'latn',
+    }),
+)
+export const money = (cents: number) => coins.value.format(cents / 100)
+const date = computed(() => new Intl.DateTimeFormat(intl.value, { dateStyle: 'short' }))
+const time = computed(() => new Intl.DateTimeFormat(intl.value, { timeStyle: 'medium' }))
+export const formatDate = (timestamp: number) => date.value.format(timestamp)
+export const formatTime = (timestamp: number) => time.value.format(timestamp)
+
+export function setLocale(value: Locale) {
+  locale.value = value
+  document.documentElement.lang = htmlLang()
+  try {
+    localStorage.setItem(storageKey, value)
+  } catch {}
+  const url = new URL(location.href)
+  url.searchParams.set('lang', value)
+  history.replaceState(history.state, '', url)
+}

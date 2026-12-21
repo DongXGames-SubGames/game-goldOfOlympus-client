@@ -77,3 +77,5 @@
 .landscape .buy-inline-bet > strong { font-size: 29px; }
 [lang=my] .landscape .purchase-card p { font-size: 21px; line-height: 1.65; }
 [lang=my] .landscape .purchase-card .gold-button { font-size: 22px; }
+
+.landscape .buy-dialog { transform: translateY(-31px); }

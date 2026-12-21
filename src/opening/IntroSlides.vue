@@ -18,7 +18,7 @@ defineEmits<{ select: [page: number]; continue: [] }>();
           <div v-if="landscape" class="intro-icon">
             <img class="icon-plate" :src="art('icon_bg')" alt="">
             <div class="icon-mask" :style="{ maskImage: 'url(' + art('icon_mask') + ')' }">
-              <img :src="art(page ? 'icon_500x' : 'icon_scatter')" :class="{ portrait: !page }" alt="">
+              <img :src="art(page ? 'icon_500x' : 'change_icon0')" :class="{ portrait: !page }" alt="">
             </div>
             <img class="icon-wings" :src="art('icon_frame')" alt="">
           </div>
@@ -88,7 +88,7 @@ nav button {padding:0;margin:0;border:none;background:none}
 .icon-wings {position:absolute;left:50%;bottom:-24px;transform:translateX(-50%);width:337px;height:auto}
 .icon-mask {position:absolute;inset:11px;overflow:hidden;border-radius:50%;mask-size:100% 100%}
 .icon-mask img {position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:228px}
-.icon-mask .portrait {width:295px;top:56%}
+.icon-mask .portrait {width:183px;top:52%}
 .landscape h2 {display:flex;align-items:center;justify-content:center;gap:12px;margin:14px 0 0;min-height:98px;font-size:46px;line-height:1.16}
 .landscape h2 img {width:78px;height:88px;object-fit:contain}
 .landscape h2 img:last-child {transform:scaleX(-1)}

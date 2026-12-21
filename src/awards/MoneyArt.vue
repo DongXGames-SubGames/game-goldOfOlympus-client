@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue';
-import { asset } from './assets';
+import { asset } from '../shared/assets';
 const props=withDefaults(defineProps<{value:number;maxWidth?:number}>(),{maxWidth:940});
 const text=computed(()=>(props.value/100).toFixed(2));
 const glyphs=computed(()=>[...text.value].map(c=>({c,x:c==='.'?2164:c===','?2101:Number(c)*191,width:/[.,]/.test(c)?62:190})));

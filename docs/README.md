@@ -1,8 +1,8 @@
 # Gold Of Olympus 试玩工程
 
-独立 Vue 3、TypeScript、Vite、PixiJS 与 Spine 3.8 H5 试玩。工程位于 `D:\Game\Gold Of Olympus`，目标远端为 `DongXGames-SubGames/game-goldOfOlympus-client`，当前分支 `main`。
+独立 Vue 3、TypeScript、Vite、PixiJS 与 Spine 3.8 H5 试玩。当前工程为 `subGame/croco/game-goldOfOlympus-client`，当前分支 `main`。
 
-按用户 2026 年 10 月 26 日确认：仅交付试玩，接口扩展位置参照已拉取的 Wild Bounty Showdown 参考工程；本地随机结果、试玩余额和真实账户隔离。
+当前以麻将 2 的 Vue 入口、运行网关和功能目录为结构参考。玩法和演出使用本款已有源码与原包。详见 [框架迁移与复验](mahjong2-framework.md)。
 
 ## 启动与构建
 
@@ -17,7 +17,7 @@ pnpm build
 pnpm preview
 ```
 
-开发直达地址：<http://localhost:5186/gold-of-olympus.html>。生产包预览：<http://localhost:4186/gold-of-olympus.html>。只分发完整 `build/`；使用 HTTP 服务打开，不直接双击 HTML。构建采用相对 base，支持挂载子目录。
+开发直达地址：<http://localhost:5186/gold-of-olympus.html>。生产包预览：<http://127.0.0.1:4186/gold-of-olympus.html?lang=zh>。只分发完整 `build/`；使用 HTTP 服务打开，不直接双击 HTML。构建采用相对 base，支持挂载子目录。
 
 ## 已实现范围
 
@@ -37,9 +37,11 @@ pnpm preview
 
 空格开始一局；旋转中的主按钮用于加快当前表现并停止后续自动旋转，不会发起重复下注。弹窗打开时不响应开始新局的快捷键；Escape 关闭可关闭的弹窗。
 
-语言可在标题页或菜单切换，也可用 `?lang=zh|en|id|mm` 指定，支持 `my`/`my-MM`。优先级为 URL、本游戏偏好、浏览器语言、英语。
+语言可在菜单设置或调试面板切换，也可用 `?lang=zh|en|id|mm` 指定，支持 `my`/`my-MM`。优先级为有效 lang、兼容参数 language、本游戏偏好、浏览器语言、英语。链接只指定本次启动语言，主动切换会保存偏好并更新链接。
 
-显式测试入口 `?test=scenes` 可选择随机、未中奖、中奖、倍率、免费场景；`?test=settings` 打开语言。仅测试入口接受 `speed=1..20` 加速表现，`hold=1` 暂停免费/大奖自动继续，便于刷新检查。普通入口不显示测试工具栏。场景夹具遵守本地合法棋盘与赔付，不冒充服务端响应。
+使用 [四语调试及演出面板](http://127.0.0.1:4186/gold-of-olympus.html?debug=1&lang=zh) 走正常入场。未结算局优先恢复。上半部分预览演出不花费试玩币，下半部分选择场景后需要点击旋转才会开启试玩回合。
+
+兼容测试入口 `?test=scenes` 可选择随机、未中奖、中奖、倍率、免费场景；`?test=settings` 打开语言。仅测试入口接受 `speed=1..20` 加速表现，`hold=1` 暂停免费/大奖自动继续，便于刷新检查。普通入口不显示测试工具栏。场景夹具遵守本地合法棋盘与赔付，不冒充服务端响应。
 
 静态演出检查入口 `?test=presentation&scene=intro|free|bigwin|summary&hold=1` 不下注、不写回合；`amount` 以整数分传入，大奖预览固定基础投注1.00。例如 `scene=bigwin&amount=5880` 显示58.80的SUPER WIN。`free=1` 可在免费蓝色场景上检查大奖。该入口只检查视觉，不算业务结算验收。
 
@@ -47,17 +49,17 @@ pnpm preview
 
 | 范围 | 文件 |
 | --- | --- |
-| 页面、交互与演出 | `src/game/Game.vue` |
+| 页面、交互与演出 | `src/game/GoldOfOlympus.vue` |
 | 玩法、预生成结果 | `src/game/rules.ts` |
-| 试玩账本与恢复 | `src/game/ledger.ts` |
+| 本地会话、账本与恢复 | `src/game/runtimeGateway.ts`、`localGateway.ts`、`ledger.ts` |
 | 未来结果来源扩展 | `src/game/adapter.ts` |
 | 自动旋转停止条件 | `src/game/autoplay.ts` |
 | 原始 Spine 加载与单场景渲染 | `src/shared/spine.ts` |
-| 免费、大奖与总赢演出 | `src/shared/FeatureOverlay.vue`、`SpineCanvas.vue` |
-| 原位图金额、演出分级 | `src/shared/MoneyArt.vue`、`src/game/presentation.ts` |
+| 免费、大奖与总赢演出 | `src/awards/FeatureOverlay.vue`、`src/shared/SpineCanvas.vue` |
+| 原位图金额、演出分级 | `src/awards/MoneyArt.vue`、`src/game/presentation.ts` |
 | 素材路径 | `src/shared/assets.ts` |
 | 音效及音乐 | `src/audio/audio.ts` |
-| 四语词条与字体 | `src/locales/i18n.ts`、`src/app/game.css` |
+| 四语词条与字体 | `src/locales/messages.json`、`i18n.ts`、`src/app/game.css` |
 | 来源与静态资源导入 | `scripts/import-assets.py`、`docs/assets.json` |
 | 逻辑回归 | `tests/logic.mjs` |
 

@@ -5,7 +5,7 @@ import { art, symbolArt, SYMBOL_ART } from '../shared/assets'
 import { PAYTABLE, type Board } from '../game/rules'
 import { t } from '../locales/i18n'
 import BoardCanvas from './BoardCanvas.vue'
-import MultiplierArt from '../shared/MultiplierArt.vue'
+import MultiplierArt from '../symbols/MultiplierArt.vue'
 const selectedSymbol=defineModel<number|null>('selected',{required:true})
 defineProps<{board:Board;phase:string;freeMode:boolean;rolling:boolean[];winning:string[];removed:string[];speed:number;quick:boolean;hasWin:boolean;anticipating:number;spineWinIds:string[];droppingIds:string[];collectedIds:string[];concealedMultipliers:string[];busy:boolean}>()
 const nativeBoardReady=ref(false)

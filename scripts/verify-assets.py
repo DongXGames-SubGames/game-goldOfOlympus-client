@@ -1,4 +1,5 @@
 """Verify the packaged original bytes, atlas pages and image decodes."""
+import argparse
 import hashlib
 import json
 import re
@@ -10,7 +11,9 @@ root = Path(__file__).resolve().parents[1]
 manifest = json.loads((root/'docs/assets.json').read_text(encoding='utf8'))
 errors = []
 images = spines = 0
-with zipfile.ZipFile(r'D:\Game\136_Gold_Of_Olympus_资源包.zip') as archive:
+parser = argparse.ArgumentParser()
+parser.add_argument('--archive', default=r'D:\Game\136_Gold_Of_Olympus_资源包.zip')
+with zipfile.ZipFile(parser.parse_args().archive) as archive:
     for item in manifest['files']:
         file = root/'public'/item['runtime']
         if not file.is_file():

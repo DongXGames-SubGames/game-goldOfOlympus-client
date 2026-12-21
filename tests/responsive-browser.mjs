@@ -16,7 +16,8 @@ const report = { entry, mode, screens: [], errors: [], builds: [], progress: [],
 const browser = await chromium.launch({
   headless: true,
   executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH || 'C:/Program Files/Google/Chrome/Application/chrome.exe',
-  args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--mute-audio'],
+  args:process.env.SOFTWARE_ANGLE!=='1' ? ['--mute-audio','--enable-unsafe-swiftshader'] :
+    ['--use-angle=swiftshader','--enable-unsafe-swiftshader','--mute-audio'],
 })
 const wide = { width: 1920, height: 930 }
 const desktop = { width: 1280, height: 720 }
@@ -124,6 +125,18 @@ async function geometry(p, viewport) {
   await p.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve()))))
   const stage = await inside(p, p.locator('.game-stage'))
   assert(Math.abs(stage.width - width) < 2 && Math.abs(stage.height - height) < 2, 'Stage does not fill viewport')
+  const edges = await rect(p.locator('.scene-edges'))
+  const scale = edges.width / 2438
+  const strip = await p.locator('.scene-edges').evaluate(el => {
+    const edge = getComputedStyle(el,'::after')
+    return [edge.width,edge.transform,edge.backgroundImage,getComputedStyle(el).pointerEvents]
+  })
+  assert.equal(strip[0], '219px')
+  assert.equal(strip[1], 'matrix(-1, 0, 0, 1, 0, 0)')
+  assert.match(strip[2], /common\/images\/trans_\.png/)
+  assert.equal(strip[3], 'none')
+  assert(Math.abs(edges.x + 1219 * scale - width / 2) < 1)
+  if(!landscape) assert(edges.x + 219 * scale <= 0)
   const board = await inside(p, p.getByTestId('board'))
   const spin = await inside(p, p.getByTestId('spin'))
   assert(Math.abs(board.x + board.width / 2 - width / 2) < 3, 'Board not centered')

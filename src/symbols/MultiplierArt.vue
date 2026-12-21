@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue';
-import { asset } from './assets';
+import { asset } from '../shared/assets';
 const props=defineProps<{value:number}>();
 const chars=computed(()=>`x${props.value}`.split(''));
 const size=computed(()=>Math.min(1,138/(chars.value.length*30+26)));

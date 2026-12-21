@@ -22,7 +22,7 @@ spines = {'zs_loading','zs_zhousi','zs_xiaochu','zs_shandian','high4_huangguan',
 
 
 def keep(name):
-    if name == 'resources/shared/loading.webp':
+    if name in {'resources/shared/loading.webp', 'sprites/common/images/trans_.png'}:
         return True
     if name.startswith('sprites/common/images/new_') and name.endswith('.png'):
         return True
@@ -86,7 +86,7 @@ for directory in sorted(target_root.rglob('*'),key=lambda p:len(p.parts),reverse
         directory.rmdir()
 docs = ROOT/'docs'
 docs.mkdir(exist_ok=True)
-(docs/'assets.json').write_text(json.dumps({'game':'Gold Of Olympus','source_archive':'136_Gold_Of_Olympus_资源包.zip','source_url':'https://croco-static-stg.gametest6.com/136/','scope':'Original assets provided by the user. Selected game resources and the shared opening are packaged. Published module AST check is an archive report, not a new runtime test.','reported_module_check':module_checks,'files':records},ensure_ascii=False,indent=2),encoding='utf-8')
+(docs/'assets.json').write_text(json.dumps({'game':'Gold Of Olympus','source_archive':'136_Gold_Of_Olympus_资源包.zip','source_url':'https://croco-static-stg.gametest6.com/136/','scope':'Original assets provided by the user. Selected game resources and the shared opening are packaged. Published module AST check is an archive report, not a new runtime test.','reported_module_check':module_checks,'files':records},ensure_ascii=False,indent=2),encoding='utf-8',newline='\n')
 actual_spines=[r for r in records if r['runtime'].startswith('game/spine/') and r['runtime'].endswith('.json')]
 assert len(actual_spines)==len(spines)
 print(json.dumps({'files':len(records),'bytes':sum(r['bytes'] for r in records),'spines':len(actual_spines)},ensure_ascii=False))

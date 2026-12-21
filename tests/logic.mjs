@@ -7,9 +7,9 @@ import ts from 'typescript';
 
 // Transpile the current production sources, not copies of the implementation.
 const dir=path.resolve('.cache/logic');await mkdir(dir,{recursive:true});
-for(const name of ['rules','ledger','autoplay','presentation']){
+for(const name of ['rules','ledger','autoplay','presentation','adapter','localGateway','runtimeGateway']){
   const source=await readFile(`src/game/${name}.ts`,'utf8');
-  const result=ts.transpileModule(source,{compilerOptions:{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.ESNext}}).outputText.replaceAll("'./rules'","'./rules.mjs'");
+  const result=ts.transpileModule(source,{compilerOptions:{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.ESNext}}).outputText.replace(/(['"])\.\/(rules|adapter|ledger|localGateway)\1/g, "'./$2.mjs'");
   await writeFile(path.join(dir,`${name}.mjs`),result);
 }
 const rules=await import(pathToFileURL(path.join(dir,'rules.mjs')).href);
@@ -134,3 +134,91 @@ test('original award tiers open at 20× and change inclusively at 50/100/150×',
 test('accumulated HUD color uses its own 10/20/100 thresholds',()=>{
   for(const [n,color] of [[0,'lv'],[9,'lv'],[10,'lan'],[19,'lan'],[20,'zi'],[50,'zi'],[99,'zi'],[100,'hong'],[999,'hong']])assert.equal(presentation.hudTone(n),color);
 });
+const {LocalOlympusGateway}=await import(pathToFileURL(path.join(dir,'localGateway.mjs')).href)
+const {readLaunchOptions}=await import(pathToFileURL(path.join(dir,'runtimeGateway.mjs')).href)
+const {DemoAdapter}=await import(pathToFileURL(path.join(dir,'adapter.mjs')).href)
+const local=storage=>new LocalOlympusGateway(new DemoAdapter(1),()=>storage)
+const intent={scenario:'win',purchased:false}
+test('debug flag is exact, fixtures and speed are restricted to the supported QA routes',()=>{
+  for(const value of ['', '0','true','2','01']){
+    const options=readLaunchOptions(new URLSearchParams('debug='+value+'&seed=1&speed=9&hold=1&test=other'))
+    assert.equal(options.debug,false)
+    assert.equal(options.seed,undefined)
+    assert.equal(options.hold,false)
+    assert.equal(options.speed,1)
+  }
+  const debug=readLaunchOptions(new URLSearchParams('debug=1&test=presentation&seed=123'))
+  assert.equal(debug.debug,true)
+  assert.equal(debug.presentation,false)
+  assert.equal(debug.seed,undefined)
+  assert.equal(readLaunchOptions(new URLSearchParams('test=scenes&seed=3')).seed,3)
+})
+test('gateway resumes the same pending ID, preserves the debit and only credits once',async()=>{
+  const storage=memory(), first=local(storage)
+  first.initialize()
+  const round=await first.spin(intent)
+  const next=local(storage)
+  assert.equal(next.initialize().state.balance,999800)
+  assert.equal(next.resume().id,round.id)
+  assert.throws(()=>next.reset())
+  assert.throws(()=>next.configure({bet:400}))
+  await assert.rejects(()=>next.spin(intent))
+  const paid=next.settle(round.id)
+  assert.equal(paid.balance,999940)
+  assert.equal(next.settle(round.id),paid)
+  assert.equal(paid.history.length,1)
+  assert.throws(()=>first.resume(), /otherTab/)
+  assert.equal(first.resume(),null)
+})
+test('an out-of-date tab cannot change the pending round or spend an old balance',async()=>{
+  const storage=memory(), a=local(storage), b=local(storage)
+  a.initialize();b.initialize()
+  const round=await a.spin(intent)
+  assert.throws(()=>b.configure({rush:true}),/otherTab/)
+  assert.equal(b.pendingRoundId,round.id)
+  const credited=a.settle(round.id)
+  await assert.rejects(()=>b.spin(intent),/otherTab/)
+  assert.deepEqual(b.snapshot(),credited)
+})
+test('gateway blocks a second request during result generation and rejects failed saves',async()=>{
+  const storage=memory(), a=local(storage)
+  a.initialize()
+  const first=a.spin(intent)
+  assert.throws(()=>a.configure({bet:100}))
+  await assert.rejects(()=>a.spin(intent))
+  await first
+  const failing=local({getItem:()=>null,setItem:()=>{throw Error('quota')}})
+  failing.initialize()
+  await assert.rejects(()=>failing.spin(intent),/quota/)
+  assert.deepEqual(failing.snapshot(),ledger.freshState())
+})
+test('all four named message fields are populated with matching placeholders',async()=>{
+  const messages=JSON.parse(await readFile('src/locales/messages.json','utf8'))
+  for(const [key,row] of Object.entries(messages)){
+    assert.deepEqual(Object.keys(row),['chinese','english','indonesian','burmese'],key)
+    for(const value of Object.values(row)){
+      assert.ok(value.trim(),key)
+      assert.deepEqual(value.match(/\{\w+\}/g),row.english.match(/\{\w+\}/g),key)
+    }
+  }
+})
+
+test('a damaged pending round is preserved until explicit demo reset',async()=>{
+  const storage=memory()
+  const damaged=JSON.stringify({...ledger.freshState(),pending:{id:'incomplete'}})
+  storage.setItem(ledger.STORAGE_KEY,damaged)
+  const session=local(storage)
+  assert.equal(session.initialize().warning,true)
+  await assert.rejects(()=>session.spin(intent),/invalidSave/)
+  assert.throws(()=>session.configure({bet:100}),/invalidSave/)
+  assert.equal(storage.getItem(),damaged)
+  session.reset()
+  assert.equal((await session.spin(intent)).cost,200)
+})
+test('invalid presentation links cannot leave the idle game locked',()=>{
+  const opts=q=>readLaunchOptions(new URLSearchParams('test=presentation&'+q))
+  assert.equal(opts('scene=bogus').presentation,false)
+  assert.equal(opts('scene=none').presentation,true)
+  assert.equal(opts('scene=none&free=1').presentation,true)
+  assert.equal(opts('scene=summary').presentation,true)
+})

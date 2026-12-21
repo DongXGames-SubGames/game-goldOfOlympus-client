@@ -1,32 +1,197 @@
-html, body, #app {width:100%;height:100%;overflow:hidden;overscroll-behavior:none}
-.game-page, .game-shell {position:relative;width:100%;height:100%;background:#000;overflow:clip}
-.game-stage {position:absolute;left:0;top:0;transform-origin:0 0;isolation:isolate;overflow:clip;background:#000}
-.scene-background{position:absolute;left:50%;top:var(--center);translate:-50% -50%;width:max(100%,2436px);height:max(102%,2436px);object-fit:cover;z-index:0;pointer-events:none}
-.temple-frame{position:absolute;left:calc(50% - 1218px);top:calc(var(--center) - 563px);width:2436px;height:1781px;pointer-events:none;z-index:2}
-.temple-frame.free-frame{top:calc(var(--center) - 612.568px);height:1830.568px}
-.spine-scene{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
-.small-brand{position:absolute;left:0;top:0;width:254px;pointer-events:none;z-index:6}
-.landscape .small-brand{width:min(268px,calc(50% - 612px))}
-.game-stage .multiplier-flights,.game-stage .pay-floats{inset:var(--center) auto auto var(--field-left);width:1080px;height:0;pointer-events:none}
-.game-stage .toast-message{left:50%;right:auto;translate:-50% 0;width:max-content;max-width:min(84%,900px);bottom:min(38%,540px)}
-.win-panel{top:calc(var(--center) - 866px);left:calc(50% + 110px);transform:scale(.94);transform-origin:50% 0}
-.landscape .win-panel{left:calc(50% + 573px);top:calc(var(--center) - 230px);transform-origin:0 50%;transform:scale(var(--side-scale))}
-.game-stage .win-panel:before,.win-panel:after{content:'';position:absolute;left:120px;width:82px;height:40px;border:0;background:linear-gradient(135deg,#fde496 5%,#a15812 26%,#eaad44 32%,#59206d 36%,#aa5cba 49%,#52235b 55%,#a16524 70%,#ffe39a 90%);clip-path:polygon(50% 0,100% 100%,0 100%);top:-32px}
-.win-panel:after{top:auto;bottom:-32px;rotate:180deg}
-.game-stage .win-panel>img{z-index:1}
-.game-stage .win-panel-content{z-index:2}
-.game-stage .pay-line{padding:0;gap:8px}
-.game-stage .pay-line strong{font-variant-numeric:tabular-nums;white-space:nowrap}
-.game-stage .header-hint span{font-size:31px;font-weight:500;line-height:1.2;text-wrap:balance}
-[lang=my] .game-stage .header-hint span{font-size:23px;line-height:1.65}
-[lang=my] .buy-feature span,[lang=my] .buy-feature b{font-size:25px;line-height:1.5}
-.landscape .buy-feature:not(.free-multiplier-control){gap:0}
-.landscape .buy-feature:not(.free-multiplier-control) span{font:55px Vestovia,Georgia,serif;line-height:1.05;font-weight:700}
-.landscape .buy-feature:not(.free-multiplier-control) b{display:none}
-[lang=my] .landscape .buy-feature:not(.free-multiplier-control) span{font:36px Myanmar,sans-serif;line-height:1.6}
-.rush-active.landscape .buy-feature:not(.free-multiplier-control) span{font-size:31px}
-.game-stage .buy-feature:disabled{opacity:.55}
-.game-stage .free-multiplier-control:disabled{opacity:1}
-.landscape .weather-back,.landscape .weather-front{opacity:.12}
-.game-stage:has(.modal-cover) .controls,.game-stage:has(.source-feature) .controls{pointer-events:none}
-@media (prefers-reduced-motion:reduce) {.win-panel{animation:none}}
+html,
+body,
+#app {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+.game-page,
+.game-shell {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: #000;
+  overflow: clip;
+}
+.game-stage {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-origin: 0 0;
+  isolation: isolate;
+  overflow: clip;
+  background: #000;
+}
+.scene-background {
+  position: absolute;
+  left: 50%;
+  top: var(--center);
+  translate: -50% -50%;
+  width: max(100%, 2436px);
+  height: max(102%, 2436px);
+  object-fit: cover;
+  z-index: 0;
+  pointer-events: none;
+}
+.temple-frame {
+  position: absolute;
+  left: calc(50% - 1218px);
+  top: calc(var(--center) - 563px);
+  width: 2436px;
+  height: 1781px;
+  pointer-events: none;
+  z-index: 2;
+}
+.temple-frame.free-frame {
+  top: calc(var(--center) - 612.568px);
+  height: 1830.568px;
+}
+.spine-scene {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 5;
+}
+/* GoldOfOlympusView, ChangeView and EndView share Trans/Left and Trans/Right.
+   Each strip is centred 1109.5 units from the origin, outside the playfield. */
+.scene-edges {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 2438px;
+  height: 100%;
+  z-index: 5;
+  box-shadow: 0 0 0 max(0px, calc(var(--field-left) - 679px)) #000;
+  pointer-events: none;
+}
+.scene-edges::before,
+.scene-edges::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  width: 219px;
+  height: 100%;
+  background: url('/game/sprites/common/images/trans_.png') center/100% 100% no-repeat;
+}
+.scene-edges::before { left: 0; }
+.scene-edges::after { right: 0; transform: scaleX(-1); }
+.small-brand {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 254px;
+  pointer-events: none;
+  z-index: 6;
+}
+.landscape .small-brand {
+  width: min(268px, calc(50% - 612px));
+}
+.game-stage .multiplier-flights,
+.game-stage .pay-floats {
+  inset: var(--center) auto auto var(--field-left);
+  width: 1080px;
+  height: 0;
+  pointer-events: none;
+}
+.game-stage .toast-message {
+  left: 50%;
+  right: auto;
+  translate: -50% 0;
+  width: max-content;
+  max-width: min(84%, 900px);
+  bottom: min(38%, 540px);
+}
+.win-panel {
+  top: calc(var(--center) - 866px);
+  left: calc(50% + 110px);
+  transform: scale(0.94);
+  transform-origin: 50% 0;
+}
+.landscape .win-panel {
+  left: calc(50% + 573px);
+  top: calc(var(--center) - 230px);
+  transform-origin: 0 50%;
+  transform: scale(var(--side-scale));
+}
+.game-stage .win-panel > .pay-frame {
+  z-index: 1;
+}
+.game-stage .win-panel-content {
+  z-index: 2;
+}
+.game-stage .pay-line {
+  padding: 0;
+  gap: 8px;
+}
+.game-stage .pay-line strong {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.game-stage .header-hint span {
+  font-size: 31px;
+  font-weight: 500;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+[lang='my'] .game-stage .header-hint span {
+  font-size: 23px;
+  line-height: 1.65;
+}
+[lang='my'] .buy-feature span,
+[lang='my'] .buy-feature b {
+  font-size: 25px;
+  line-height: 1.5;
+}
+.landscape .buy-feature:not(.free-multiplier-control) {
+  gap: 0;
+  top: calc(var(--center) - 526px);
+}
+[lang='en'] .game-stage .header-hint span {
+  font:
+    34px/1.15 Vestovia,
+    Georgia,
+    serif;
+}
+.landscape .buy-feature:not(.free-multiplier-control) span {
+  font:
+    55px Vestovia,
+    Georgia,
+    serif;
+  line-height: 1.05;
+  font-weight: 700;
+}
+.landscape .buy-feature:not(.free-multiplier-control) b {
+  display: none;
+}
+[lang='my'] .landscape .buy-feature:not(.free-multiplier-control) span {
+  font:
+    36px Myanmar,
+    sans-serif;
+  line-height: 1.6;
+}
+.rush-active.landscape .buy-feature:not(.free-multiplier-control) span {
+  font-size: 31px;
+}
+.game-stage .buy-feature:disabled {
+  opacity: 0.55;
+}
+.game-stage .free-multiplier-control:disabled {
+  opacity: 1;
+}
+.landscape .weather-back,
+.landscape .weather-front {
+  opacity: 0.12;
+}
+.game-stage:has(.modal-cover) .controls,
+.game-stage:has(.source-feature) .controls {
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .win-panel {
+    animation: none;
+  }
+}

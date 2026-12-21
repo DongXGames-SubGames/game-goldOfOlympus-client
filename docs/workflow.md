@@ -1,6 +1,8 @@
 # Gold Of Olympus 当前执行流程
 
-## 已确认输入
+最新框架、工程路径和实包验收见 [麻将 2 框架迁移](mahjong2-framework.md)。
+
+## 首版输入记录
 
 - 目标工程：`D:\Game\Gold Of Olympus`；远端 `https://github.com/DongXGames-SubGames/game-goldOfOlympus-client.git`；开始时 `main` 无提交且工作区为空。
 - 结构参考：`D:\参考项目\game-wildBountyShowdown-client`，`master`，克隆基线 `903f7bafe95aecfb30f58d2be5b87b437697744e`。参考其独立 Vue 试玩、整数账本和生命周期，不沿用其玩法。

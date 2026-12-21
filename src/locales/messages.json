@@ -1,0 +1,764 @@
+{
+  "tapContinue": {
+    "chinese": "点击任意位置继续",
+    "english": "TAP ANYWHERE TO CONTINUE",
+    "indonesian": "KETUK DI MANA SAJA UNTUK MELANJUTKAN",
+    "burmese": "ဆက်ရန် မည်သည့်နေရာကိုမဆို နှိပ်ပါ"
+  },
+  "start": {
+    "chinese": "开始游戏",
+    "english": "START",
+    "indonesian": "MULAI",
+    "burmese": "စတင်မည်"
+  },
+  "loading": {
+    "chinese": "加载中",
+    "english": "LOADING",
+    "indonesian": "MEMUAT",
+    "burmese": "ရယူနေသည်"
+  },
+  "retry": {
+    "chinese": "重新加载",
+    "english": "TRY AGAIN",
+    "indonesian": "COBA LAGI",
+    "burmese": "ထပ်ကြိုးစားရန်"
+  },
+  "loadingError": {
+    "chinese": "资源加载失败，请重试。",
+    "english": "Unable to load resources. Please retry.",
+    "indonesian": "Gagal memuat sumber daya. Coba lagi.",
+    "burmese": "ဒေတာရယူ၍ မရပါ။ ထပ်ကြိုးစားပါ။"
+  },
+  "balance": {
+    "chinese": "余额",
+    "english": "BALANCE",
+    "indonesian": "SALDO",
+    "burmese": "လက်ကျန်"
+  },
+  "bet": {
+    "chinese": "投注",
+    "english": "BET",
+    "indonesian": "TARUHAN",
+    "burmese": "လောင်းကြေး"
+  },
+  "win": {
+    "chinese": "赢额",
+    "english": "WIN",
+    "indonesian": "MENANG",
+    "burmese": "အနိုင်ရငွေ"
+  },
+  "totalWin": {
+    "chinese": "总赢额",
+    "english": "TOTAL WIN",
+    "indonesian": "TOTAL KEMENANGAN",
+    "burmese": "စုစုပေါင်းအနိုင်"
+  },
+  "tumbleWin": {
+    "chinese": "连消赢额",
+    "english": "TUMBLE WIN",
+    "indonesian": "KEMENANGAN RUNTUH",
+    "burmese": "ဆက်တိုက်အနိုင်"
+  },
+  "spin": {
+    "chinese": "旋转",
+    "english": "SPIN",
+    "indonesian": "PUTAR",
+    "burmese": "လှည့်မည်"
+  },
+  "stop": {
+    "chinese": "停止",
+    "english": "STOP",
+    "indonesian": "BERHENTI",
+    "burmese": "ရပ်မည်"
+  },
+  "placeBets": {
+    "chinese": "请下注！",
+    "english": "PLACE YOUR BETS!",
+    "indonesian": "PASANG TARUHAN!",
+    "burmese": "လောင်းကြေးထည့်ပါ"
+  },
+  "goodLuck": {
+    "chinese": "祝您好运！",
+    "english": "GOOD LUCK!",
+    "indonesian": "SEMOGA BERUNTUNG!",
+    "burmese": "ကံကောင်းပါစေ"
+  },
+  "winAnywhere": {
+    "chinese": "符号出现在任意位置均可获奖",
+    "english": "SYMBOLS PAY ANYWHERE ON THE REELS",
+    "indonesian": "SIMBOL MEMBAYAR DI MANA SAJA",
+    "burmese": "သင်္ကေတများ မည်သည့်နေရာတွင်မဆို အနိုင်ရနိုင်သည်"
+  },
+  "maxWin": {
+    "chinese": "最高赢取 5,000 倍投注！",
+    "english": "WIN UP TO 5,000× YOUR BET!",
+    "indonesian": "MENANG HINGGA 5.000× TARUHAN!",
+    "burmese": "လောင်းကြေး၏ ၅,၀၀၀ ဆအထိ"
+  },
+  "buy": {
+    "chinese": "购买",
+    "english": "BUY",
+    "indonesian": "BELI",
+    "burmese": "ဝယ်ရန်"
+  },
+  "bonus": {
+    "chinese": "免费游戏",
+    "english": "BONUS",
+    "indonesian": "BONUS",
+    "burmese": "အပိုဆု"
+  },
+  "multiplier": {
+    "chinese": "累计倍率",
+    "english": "MULTIPLIER",
+    "indonesian": "PENGALI",
+    "burmese": "မြှောက်ကိန်း"
+  },
+  "freeSpins": {
+    "chinese": "免费旋转",
+    "english": "FREE SPINS",
+    "indonesian": "PUTARAN GRATIS",
+    "burmese": "အခမဲ့လှည့်ခြင်း"
+  },
+  "freeLeft": {
+    "chinese": "剩余免费次数",
+    "english": "FREE SPINS LEFT",
+    "indonesian": "SISA PUTARAN GRATIS",
+    "burmese": "ကျန်အခမဲ့အကြိမ်"
+  },
+  "congratulations": {
+    "chinese": "恭喜！",
+    "english": "CONGRATULATIONS!",
+    "indonesian": "SELAMAT!",
+    "burmese": "ဂုဏ်ယူပါသည်"
+  },
+  "youWon": {
+    "chinese": "您获得了",
+    "english": "YOU WON",
+    "indonesian": "ANDA MENDAPATKAN",
+    "burmese": "သင်ရရှိသည်"
+  },
+  "continue": {
+    "chinese": "继续",
+    "english": "CONTINUE",
+    "indonesian": "LANJUTKAN",
+    "burmese": "ဆက်ရန်"
+  },
+  "collect": {
+    "chinese": "领取",
+    "english": "COLLECT",
+    "indonesian": "AMBIL",
+    "burmese": "ရယူရန်"
+  },
+  "added": {
+    "chinese": "+5 次免费旋转",
+    "english": "+5 FREE SPINS",
+    "indonesian": "+5 PUTARAN GRATIS",
+    "burmese": "+၅ အခမဲ့အကြိမ်"
+  },
+  "menu": {
+    "chinese": "菜单",
+    "english": "MENU",
+    "indonesian": "MENU",
+    "burmese": "မီနူး"
+  },
+  "sound": {
+    "chinese": "音效",
+    "english": "SOUND",
+    "indonesian": "SUARA",
+    "burmese": "အသံ"
+  },
+  "music": {
+    "chinese": "音乐",
+    "english": "MUSIC",
+    "indonesian": "MUSIK",
+    "burmese": "တေးဂီတ"
+  },
+  "language": {
+    "chinese": "语言",
+    "english": "LANGUAGE",
+    "indonesian": "BAHASA",
+    "burmese": "ဘာသာစကား"
+  },
+  "paytable": {
+    "chinese": "赔付表",
+    "english": "PAYTABLE",
+    "indonesian": "TABEL PEMBAYARAN",
+    "burmese": "ပေးချေမှုဇယား"
+  },
+  "rules": {
+    "chinese": "游戏规则",
+    "english": "GAME RULES",
+    "indonesian": "ATURAN PERMAINAN",
+    "burmese": "ဂိမ်းစည်းမျဉ်းများ"
+  },
+  "history": {
+    "chinese": "游戏记录",
+    "english": "HISTORY",
+    "indonesian": "RIWAYAT",
+    "burmese": "မှတ်တမ်း"
+  },
+  "close": {
+    "chinese": "关闭",
+    "english": "CLOSE",
+    "indonesian": "TUTUP",
+    "burmese": "ပိတ်ရန်"
+  },
+  "back": {
+    "chinese": "返回",
+    "english": "BACK",
+    "indonesian": "KEMBALI",
+    "burmese": "ပြန်ရန်"
+  },
+  "auto": {
+    "chinese": "自动旋转",
+    "english": "AUTOPLAY",
+    "indonesian": "PUTAR OTOMATIS",
+    "burmese": "အလိုအလျောက်လှည့်ခြင်း"
+  },
+  "rounds": {
+    "chinese": "自动旋转次数",
+    "english": "NUMBER OF ROUNDS",
+    "indonesian": "JUMLAH PUTARAN",
+    "burmese": "လှည့်မည့်အကြိမ်"
+  },
+  "startAuto": {
+    "chinese": "开始自动旋转",
+    "english": "START AUTOPLAY",
+    "indonesian": "MULAI OTOMATIS",
+    "burmese": "အလိုအလျောက်စမည်"
+  },
+  "stopFeature": {
+    "chinese": "免费游戏结束后停止",
+    "english": "STOP AFTER A BONUS GAME",
+    "indonesian": "BERHENTI SETELAH BONUS",
+    "burmese": "အပိုဆုပြီးနောက် ရပ်ရန်"
+  },
+  "turbo": {
+    "chinese": "极速模式",
+    "english": "TURBO",
+    "indonesian": "TURBO",
+    "burmese": "အမြန်စနစ်"
+  },
+  "on": {
+    "chinese": "开启",
+    "english": "ON",
+    "indonesian": "AKTIF",
+    "burmese": "ဖွင့်"
+  },
+  "off": {
+    "chinese": "关闭",
+    "english": "OFF",
+    "indonesian": "NONAKTIF",
+    "burmese": "ပိတ်"
+  },
+  "confirm": {
+    "chinese": "确认",
+    "english": "CONFIRM",
+    "indonesian": "KONFIRMASI",
+    "burmese": "အတည်ပြုရန်"
+  },
+  "cancel": {
+    "chinese": "取消",
+    "english": "CANCEL",
+    "indonesian": "BATAL",
+    "burmese": "ပယ်ဖျက်ရန်"
+  },
+  "totalBet": {
+    "chinese": "总投注",
+    "english": "TOTAL BET",
+    "indonesian": "TOTAL TARUHAN",
+    "burmese": "စုစုပေါင်းလောင်းကြေး"
+  },
+  "buyBonus": {
+    "chinese": "购买免费游戏",
+    "english": "BUY BONUS",
+    "indonesian": "BELI BONUS",
+    "burmese": "အပိုဆုဝယ်ရန်"
+  },
+  "rush": {
+    "chinese": "奖励加速",
+    "english": "BONUS RUSH",
+    "indonesian": "BONUS RUSH",
+    "burmese": "အပိုဆုအရှိန်"
+  },
+  "rushDescription": {
+    "chinese": "提高免费游戏触发频率的特殊旋转。",
+    "english": "Special spins with increased bonus frequency.",
+    "indonesian": "Putaran khusus dengan frekuensi bonus lebih tinggi.",
+    "burmese": "အပိုဆုပိုမိုဖြစ်ပေါ်စေသော အထူးလှည့်ခြင်း။"
+  },
+  "rushActive": {
+    "chinese": "加速已激活",
+    "english": "BONUS ACTIVE",
+    "indonesian": "BONUS AKTIF",
+    "burmese": "အပိုဆုဖွင့်ထားသည်"
+  },
+  "activate": {
+    "chinese": "激活",
+    "english": "ACTIVATE",
+    "indonesian": "AKTIFKAN",
+    "burmese": "ဖွင့်ရန်"
+  },
+  "disable": {
+    "chinese": "停用",
+    "english": "DISABLE",
+    "indonesian": "NONAKTIFKAN",
+    "burmese": "ပိတ်ရန်"
+  },
+  "zeusPower": {
+    "chinese": "宙斯之力",
+    "english": "ZEUS’ POWER",
+    "indonesian": "KEKUATAN ZEUS",
+    "burmese": "ဇုစ်၏စွမ်းအား"
+  },
+  "buyDescription": {
+    "chinese": "15 次免费旋转，享受不断累积的倍率。",
+    "english": "15 free spins with a progressive multiplier.",
+    "indonesian": "15 putaran gratis dengan pengali progresif.",
+    "burmese": "အခမဲ့ ၁၅ ကြိမ်နှင့် တိုးပွားသည့်မြှောက်ကိန်း။"
+  },
+  "deducted": {
+    "chinese": "将从余额中扣除。",
+    "english": "Will be deducted from your balance.",
+    "indonesian": "Akan dipotong dari saldo Anda.",
+    "burmese": "လက်ကျန်မှ နုတ်ယူမည်။"
+  },
+  "insufficient": {
+    "chinese": "试玩余额不足，请降低投注或在菜单中重置试玩。",
+    "english": "Insufficient demo balance. Lower your bet or reset in the menu.",
+    "indonesian": "Saldo demo tidak cukup. Kurangi taruhan atau atur ulang demo.",
+    "burmese": "စမ်းသပ်ငွေမလုံလောက်ပါ။ လောင်းကြေးလျှော့ပါ သို့မဟုတ် ပြန်စပါ။"
+  },
+  "savedError": {
+    "chinese": "无法保存，本次未开始新局。请允许网站存储后重试。",
+    "english": "Unable to save. No new round has started. Enable site storage and retry.",
+    "indonesian": "Gagal menyimpan. Putaran belum dimulai. Aktifkan penyimpanan situs.",
+    "burmese": "မသိမ်းနိုင်ပါ။ အသစ်မစတင်ရသေးပါ။ ဝဘ်ဆိုက်သိမ်းဆည်းမှု ဖွင့်ပါ။"
+  },
+  "recover": {
+    "chinese": "恢复未完成局",
+    "english": "RESUME ROUND",
+    "indonesian": "LANJUTKAN PUTARAN",
+    "burmese": "မပြီးသေးသောအလှည့် ဆက်ရန်"
+  },
+  "recoverInfo": {
+    "chinese": "已保存未完成的一局。继续播放不会再次扣除余额。",
+    "english": "An unfinished round was saved. Resume it without an additional debit.",
+    "indonesian": "Putaran belum selesai telah disimpan. Lanjutkan tanpa biaya tambahan.",
+    "burmese": "မပြီးသေးသောအလှည့်ကို သိမ်းထားသည်။ ထပ်မံမနုတ်ဘဲ ဆက်ပါ။"
+  },
+  "settleError": {
+    "chinese": "结果已保存。请重试结算，不会重复扣款。",
+    "english": "The result is saved. Retry settlement; no additional debit.",
+    "indonesian": "Hasil tersimpan. Coba penyelesaian lagi tanpa biaya tambahan.",
+    "burmese": "ရလဒ်သိမ်းပြီးပါပြီ။ ထပ်မနုတ်ဘဲ အဆုံးသတ်ရန် ပြန်ကြိုးစားပါ။"
+  },
+  "reset": {
+    "chinese": "重置试玩",
+    "english": "RESET DEMO",
+    "indonesian": "ATUR ULANG DEMO",
+    "burmese": "စမ်းသပ်ဂိမ်းပြန်စရန်"
+  },
+  "resetInfo": {
+    "chinese": "是否重置本游戏的试玩余额和记录？",
+    "english": "Reset this game’s demo balance and history?",
+    "indonesian": "Atur ulang saldo dan riwayat demo permainan ini?",
+    "burmese": "ဤဂိမ်း၏ စမ်းသပ်ငွေနှင့် မှတ်တမ်းကို ပြန်စမလား။"
+  },
+  "exit": {
+    "chinese": "返回标题页",
+    "english": "RETURN TO TITLE",
+    "indonesian": "KEMBALI KE JUDUL",
+    "burmese": "ခေါင်းစဉ်သို့ပြန်ရန်"
+  },
+  "demo": {
+    "chinese": "本地试玩",
+    "english": "LOCAL DEMO",
+    "indonesian": "DEMO LOKAL",
+    "burmese": "စမ်းသပ်ဂိမ်း"
+  },
+  "demoInfo": {
+    "chinese": "仅使用本地试玩币。随机权重为演示模型，不代表原游戏概率或 RTP；未连接真实钱包或服务器。",
+    "english": "Uses local demo credits. Random weights are a demonstration model, not the original game’s probability or RTP. No real wallet or server is connected.",
+    "indonesian": "Menggunakan kredit demo lokal. Model acak hanya untuk demonstrasi, bukan probabilitas atau RTP game asli. Tidak terhubung ke dompet atau server.",
+    "burmese": "စက်အတွင်း စမ်းသပ်ငွေကိုသာ သုံးသည်။ ကျပန်းပုံစံသည် မူရင်းဂိမ်း၏ ဖြစ်နိုင်ခြေ သို့မဟုတ် RTP မဟုတ်ပါ။ ပိုက်ဆံအိတ်နှင့် ဆာဗာမချိတ်ဆက်ပါ။"
+  },
+  "noHistory": {
+    "chinese": "暂无已完成的游戏记录。",
+    "english": "No completed rounds yet.",
+    "indonesian": "Belum ada putaran selesai.",
+    "burmese": "ပြီးဆုံးသောအလှည့် မရှိသေးပါ။"
+  },
+  "time": {
+    "chinese": "时间",
+    "english": "TIME",
+    "indonesian": "WAKTU",
+    "burmese": "အချိန်"
+  },
+  "result": {
+    "chinese": "赢额",
+    "english": "RESULT",
+    "indonesian": "HASIL",
+    "burmese": "ရလဒ်"
+  },
+  "cost": {
+    "chinese": "投注／花费",
+    "english": "BET / COST",
+    "indonesian": "TARUHAN / BIAYA",
+    "burmese": "လောင်းကြေး / ကုန်ကျငွေ"
+  },
+  "details": {
+    "chinese": "详情",
+    "english": "DETAILS",
+    "indonesian": "RINCIAN",
+    "burmese": "အသေးစိတ်"
+  },
+  "ruleAny": {
+    "chinese": "6×5 棋盘中任意位置出现 8 个及以上同类符号即可获奖。中奖符号消除后，新符号从上方落下。",
+    "english": "8 or more identical symbols anywhere on the 6×5 board pay. Winning symbols disappear and new symbols tumble into place.",
+    "indonesian": "8 simbol sama atau lebih di mana saja pada papan 6×5 membayar. Simbol menang hilang dan simbol baru jatuh dari atas.",
+    "burmese": "၆×၅ ဇယားတွင် တူညီသင်္ကေတ ၈ ခုနှင့်အထက် ရှိပါက အနိုင်ရသည်။ အနိုင်ရသင်္ကေတပျောက်ပြီး အသစ်များကျလာသည်။"
+  },
+  "ruleMulti": {
+    "chinese": "中奖局中的倍率球相加后乘以连消赢额。Scatter 派彩单独计算，不参与倍率。",
+    "english": "On a winning spin, multiplier symbols are added together and multiply the tumble win. Scatter wins are paid separately.",
+    "indonesian": "Pengali pada putaran menang dijumlahkan dan mengalikan kemenangan runtuh. Kemenangan Scatter dibayar terpisah.",
+    "burmese": "အနိုင်ရအလှည့်ရှိ မြှောက်ကိန်းများပေါင်းပြီး ဆက်တိုက်အနိုင်ကို မြှောက်သည်။ Scatter ဆုကို သီးခြားပေးသည်။"
+  },
+  "ruleFree": {
+    "chinese": "4 个及以上 Scatter 触发 15 次免费旋转。免费游戏中 3 个及以上 Scatter 追加 5 次。",
+    "english": "4 or more Scatter symbols award 15 free spins. During the bonus, 3 or more award 5 additional spins.",
+    "indonesian": "4 Scatter atau lebih memberi 15 putaran gratis. Dalam bonus, 3 Scatter atau lebih memberi 5 putaran tambahan.",
+    "burmese": "Scatter ၄ ခုနှင့်အထက်သည် အခမဲ့ ၁၅ ကြိမ်ပေးသည်။ အပိုဆုအတွင်း ၃ ခုနှင့်အထက်သည် ၅ ကြိမ်ထပ်ပေးသည်။"
+  },
+  "ruleBonus": {
+    "chinese": "免费游戏中收集的倍率持续保留。中奖局出现新倍率球时，应用累积后的总倍率。",
+    "english": "In free spins, collected multipliers persist. When a new multiplier lands on a winning spin, the accumulated multiplier applies.",
+    "indonesian": "Pengali yang terkumpul bertahan selama bonus. Saat pengali baru muncul pada putaran menang, total pengali diterapkan.",
+    "burmese": "အပိုဆုအတွင်း မြှောက်ကိန်းများ စုဆောင်းထားသည်။ အနိုင်ရအလှည့်တွင် အသစ်ကျပါက စုစုပေါင်းမြှောက်ကိန်းကို သုံးသည်။"
+  },
+  "ruleMax": {
+    "chinese": "单局总赢额上限为基础投注的 5,000 倍，达到上限后剩余功能结束。",
+    "english": "Maximum total win is 5,000× the base bet. Remaining features end when this limit is reached.",
+    "indonesian": "Kemenangan maksimum 5.000× taruhan dasar. Fitur tersisa berakhir saat batas tercapai.",
+    "burmese": "အများဆုံးအနိုင်သည် မူလလောင်းကြေး၏ ၅,၀၀၀ ဆဖြစ်သည်။ ပြည့်ပါက ကျန်လုပ်ဆောင်ချက်များပြီးဆုံးသည်။"
+  },
+  "ruleDemo": {
+    "chinese": "规则和赔付表依据原游戏资料；本地随机模型仅供试玩。",
+    "english": "The rules and paytable follow the reference resources. The local random model is for demonstration only.",
+    "indonesian": "Aturan dan pembayaran mengikuti sumber asli. Model acak lokal hanya untuk demonstrasi.",
+    "burmese": "မူရင်းစည်းမျဉ်းနှင့် ဆုဇယားကို အခြေခံသည်။ ကျပန်းပုံစံသည် စမ်းသပ်ရန်သာဖြစ်သည်။"
+  },
+  "payout": {
+    "chinese": "赔付 × 基础投注",
+    "english": "PAYOUT × BASE BET",
+    "indonesian": "PEMBAYARAN × TARUHAN DASAR",
+    "burmese": "ဆု × မူလလောင်းကြေး"
+  },
+  "count": {
+    "chinese": "符号数量",
+    "english": "SYMBOL COUNT",
+    "indonesian": "JUMLAH SIMBOL",
+    "burmese": "သင်္ကေတအရေအတွက်"
+  },
+  "scatterPay": {
+    "chinese": "SCATTER",
+    "english": "SCATTER",
+    "indonesian": "SCATTER",
+    "burmese": "SCATTER"
+  },
+  "volatility": {
+    "chinese": "中等波动",
+    "english": "MEDIUM VOLATILITY",
+    "indonesian": "VOLATILITAS SEDANG",
+    "burmese": "အလယ်အလတ်အတက်အကျ"
+  },
+  "settings": {
+    "chinese": "设置",
+    "english": "SETTINGS",
+    "indonesian": "PENGATURAN",
+    "burmese": "ဆက်တင်များ"
+  },
+  "scenes": {
+    "chinese": "演出预览",
+    "english": "SCENE PREVIEW",
+    "indonesian": "PRATINJAU ADEGAN",
+    "burmese": "အခြေအနေကြည့်ရန်"
+  },
+  "random": {
+    "chinese": "随机结果",
+    "english": "RANDOM",
+    "indonesian": "ACAK",
+    "burmese": "ကျပန်း"
+  },
+  "noWin": {
+    "chinese": "未中奖",
+    "english": "NO WIN",
+    "indonesian": "TIDAK MENANG",
+    "burmese": "အနိုင်မရှိ"
+  },
+  "sampleWin": {
+    "chinese": "中奖消除",
+    "english": "TUMBLE WIN",
+    "indonesian": "KEMENANGAN RUNTUH",
+    "burmese": "ဆက်တိုက်အနိုင်"
+  },
+  "sampleMultiplier": {
+    "chinese": "倍率中奖",
+    "english": "MULTIPLIER WIN",
+    "indonesian": "KEMENANGAN PENGALI",
+    "burmese": "မြှောက်ကိန်းအနိုင်"
+  },
+  "sampleFree": {
+    "chinese": "免费游戏",
+    "english": "FREE SPINS",
+    "indonesian": "PUTARAN GRATIS",
+    "burmese": "အခမဲ့လှည့်ခြင်း"
+  },
+  "muted": {
+    "chinese": "声音已关闭",
+    "english": "SOUND OFF",
+    "indonesian": "SUARA MATI",
+    "burmese": "အသံပိတ်ထားသည်"
+  },
+  "limitReached": {
+    "chinese": "已达到最高赢额",
+    "english": "MAXIMUM WIN REACHED",
+    "indonesian": "KEMENANGAN MAKSIMUM",
+    "burmese": "အများဆုံးအနိုင်ရရှိပြီ"
+  },
+  "updated": {
+    "chinese": "已更新",
+    "english": "UPDATED",
+    "indonesian": "DIPERBARUI",
+    "burmese": "ပြင်ဆင်ပြီး"
+  },
+  "copied": {
+    "chinese": "已复制",
+    "english": "COPIED",
+    "indonesian": "DISALIN",
+    "burmese": "ကူးပြီး"
+  },
+  "generationError": {
+    "chinese": "试玩结果生成失败，余额未变动。",
+    "english": "Unable to generate a demo round. Your balance has not changed.",
+    "indonesian": "Gagal membuat putaran demo. Saldo tidak berubah.",
+    "burmese": "စမ်းသပ်ရလဒ် မပြုလုပ်နိုင်ပါ။ လက်ကျန်မပြောင်းပါ။"
+  },
+  "basic": {
+    "chinese": "基础",
+    "english": "BASIC",
+    "indonesian": "DASAR",
+    "burmese": "အခြေခံ"
+  },
+  "advanced": {
+    "chinese": "高级",
+    "english": "ADVANCED",
+    "indonesian": "LANJUTAN",
+    "burmese": "အဆင့်မြင့်"
+  },
+  "lossLimit": {
+    "chinese": "累计亏损上限",
+    "english": "LOSS LIMIT",
+    "indonesian": "BATAS KERUGIAN",
+    "burmese": "အရှုံးကန့်သတ်ချက်"
+  },
+  "singleWinLimit": {
+    "chinese": "单局赢额上限",
+    "english": "SINGLE WIN LIMIT",
+    "indonesian": "BATAS KEMENANGAN",
+    "burmese": "တစ်ကြိမ်အနိုင်ကန့်သတ်ချက်"
+  },
+  "zeroNoLimit": {
+    "chinese": "0 表示不设上限",
+    "english": "0 = NO LIMIT",
+    "indonesian": "0 = TANPA BATAS",
+    "burmese": "၀ = ကန့်သတ်ချက်မရှိ"
+  },
+  "lossLimitReached": {
+    "chinese": "已达到累计亏损上限，自动旋转停止。",
+    "english": "Autoplay stopped: loss limit reached.",
+    "indonesian": "Otomatis berhenti: batas kerugian tercapai.",
+    "burmese": "အရှုံးကန့်သတ်ချက်ပြည့်၍ အလိုအလျောက်ရပ်သည်။"
+  },
+  "winLimitReached": {
+    "chinese": "已达到单局赢额上限，自动旋转停止。",
+    "english": "Autoplay stopped: single win limit reached.",
+    "indonesian": "Otomatis berhenti: batas kemenangan tercapai.",
+    "burmese": "အနိုင်ကန့်သတ်ချက်ပြည့်၍ အလိုအလျောက်ရပ်သည်။"
+  },
+  "invalidValue": {
+    "chinese": "请输入有效的非负数。",
+    "english": "Enter a valid non-negative number.",
+    "indonesian": "Masukkan angka nol atau positif yang valid.",
+    "burmese": "မှန်ကန်သော သုည သို့မဟုတ် အပေါင်းကိန်း ထည့်ပါ။"
+  },
+  "copy_rushCard": {
+    "chinese": "每次转动触发免费游戏的机会提高2倍。",
+    "english": "Triggering a Bonus Game is 2 times more likely on every spin.",
+    "indonesian": "Peluang untuk membuka Game Bonus menjadi 2 kali lebih besar pada setiap putaran.",
+    "burmese": "အလှည့်တိုင်းတွင် အပိုဆုရနိုင်ခြေ ၂ ဆတိုးသည်။"
+  },
+  "copy_noLimit": {
+    "chinese": "无限制",
+    "english": "NO LIMIT",
+    "indonesian": "TANPA BATAS",
+    "burmese": "ကန့်သတ်ချက်မရှိ"
+  },
+  "copy_custom": {
+    "chinese": "自定义金额",
+    "english": "CUSTOM AMOUNT",
+    "indonesian": "JUMLAH KHUSUS",
+    "burmese": "စိတ်ကြိုက်ပမာဏ"
+  },
+  "copy_multiple": {
+    "chinese": "投注倍数",
+    "english": "BET MULTIPLE",
+    "indonesian": "KELIPATAN TARUHAN",
+    "burmese": "လောင်းကြေးအဆ"
+  },
+  "copy_amount": {
+    "chinese": "金额",
+    "english": "AMOUNT",
+    "indonesian": "JUMLAH",
+    "burmese": "ပမာဏ"
+  },
+  "copy_lossTooSmall": {
+    "chinese": "亏损限额必须大于单局投注金额。",
+    "english": "Loss limit must exceed the cost of one spin.",
+    "indonesian": "Batas kerugian harus melebihi biaya satu putaran.",
+    "burmese": "အရှုံးကန့်သတ်ချက်သည် တစ်လှည့်ကုန်ကျငွေထက် ပိုရပါမည်။"
+  },
+  "copy_settings": {
+    "chinese": "更多设置",
+    "english": "MORE SETTINGS",
+    "indonesian": "PENGATURAN LAIN",
+    "burmese": "အခြားဆက်တင်များ"
+  },
+  "copy_turboHint": {
+    "chinese": "连续快速停止：可开启极速模式。",
+    "english": "Try Turbo for faster spins.",
+    "indonesian": "Coba Turbo untuk putaran lebih cepat.",
+    "burmese": "ပိုမြန်ရန် Turbo ကို ဖွင့်နိုင်သည်။"
+  },
+  "copy_freeCopy": {
+    "chinese": "见证宙斯的神力，当雷暴降临时，将有更多倍率符号落在转轴上！收集它们以提高累进倍率！",
+    "english": "Witness the might of Zeus as the thunderstorm starts, and more Multiplier symbols land on the reels! Collect them to increase the progressive multiplier!",
+    "indonesian": "Saksikan keagungan Zeus saat badai mulai berderu, dan lebih banyak simbol Multiplier berhenti di rel! Kumpulkan semuanya agar pengganda terus meningkat!",
+    "burmese": "မိုးကြိုးမုန်တိုင်းစတင်ချိန်တွင် ဇုစ်၏စွမ်းအားကို ကြည့်ပါ။ မြှောက်ကိန်းသင်္ကေတများ ပိုမိုကျလာမည်။ စုဆောင်းပြီး စုစုပေါင်းမြှောက်ကိန်းကို တိုးပါ။"
+  },
+  "copy_records": {
+    "chinese": "记录",
+    "english": "RECORDS",
+    "indonesian": "CATATAN",
+    "burmese": "မှတ်တမ်းများ"
+  },
+  "copy_transaction": {
+    "chinese": "交易编号",
+    "english": "TRANSACTION ID",
+    "indonesian": "ID TRANSAKSI",
+    "burmese": "အလှည့်နံပါတ်"
+  },
+  "copy_replay": {
+    "chinese": "回放",
+    "english": "REPLAY",
+    "indonesian": "PUTAR ULANG",
+    "burmese": "ပြန်ကြည့်ရန်"
+  },
+  "copy_tumble": {
+    "chinese": "连消",
+    "english": "TUMBLE",
+    "indonesian": "RUNTUH",
+    "burmese": "ဆက်တိုက်အကြိမ်"
+  },
+  "copy_gameInfo": {
+    "chinese": "游戏信息",
+    "english": "GAME INFORMATION",
+    "indonesian": "INFORMASI PERMAINAN",
+    "burmese": "ဂိမ်းအချက်အလက်"
+  },
+  "copy_howWin": {
+    "chinese": "如何获胜",
+    "english": "HOW TO WIN",
+    "indonesian": "CARA MENANG",
+    "burmese": "အနိုင်ရနည်း"
+  },
+  "copy_gameInfoBody": {
+    "chinese": "6列5行，任意位置中奖。投注档位可在底栏调整。普通转动、Bonus Rush 与购买免费均使用所选基础投注计算派彩。",
+    "english": "6 reels and 5 rows. Symbols pay anywhere. Adjust the base bet in the footer. Normal spins, Bonus Rush and purchased free spins use the selected base bet for payouts.",
+    "indonesian": "6 gulungan dan 5 baris. Simbol membayar di mana saja. Ubah taruhan dasar di bagian bawah. Semua mode memakai taruhan dasar untuk pembayaran.",
+    "burmese": "၆ ကော်လံ၊ ၅ တန်းတွင် မည်သည့်နေရာမဆို အနိုင်ရနိုင်သည်။ အောက်ခြေတွင် မူလလောင်းကြေး ပြောင်းနိုင်သည်။"
+  },
+  "copy_rushRule": {
+    "chinese": "Bonus Rush 每次收费为基础投注的1.2倍。原版说明免费触发频率提高2倍；本试玩采用本地演示概率。",
+    "english": "Bonus Rush costs 1.2× the base bet. The original describes twice the bonus frequency; this demo uses a local probability model.",
+    "indonesian": "Bonus Rush berbiaya 1,2× taruhan dasar. Versi asli menyebut frekuensi bonus dua kali lipat; demo memakai model lokal.",
+    "burmese": "Bonus Rush ကုန်ကျငွေသည် မူလလောင်းကြေး၏ ၁.၂ ဆဖြစ်သည်။ စမ်းသပ်ဂိမ်းသည် စက်တွင်းကျပန်းပုံစံကို သုံးသည်။"
+  },
+  "copy_buyRule": {
+    "chinese": "Zeus Power 购买价格为基础投注的100倍，进入15次免费游戏。免费期间暂停Rush附加投注，结束后恢复。",
+    "english": "Zeus Power costs 100× the base bet and awards 15 free spins. Rush is suspended during free spins and restored afterwards.",
+    "indonesian": "Zeus Power berbiaya 100× taruhan dasar dan memberi 15 putaran gratis. Rush dijeda selama bonus, lalu dipulihkan.",
+    "burmese": "Zeus Power သည် လောင်းကြေး၏ ၁၀၀ ဆဖြင့် အခမဲ့ ၁၅ ကြိမ်ပေးသည်။ အခမဲ့အလှည့်အတွင်း Rush ကို ခေတ္တရပ်သည်။"
+  },
+  "copy_hintScatter": {
+    "chinese": "4个以上Scatter触发15次免费",
+    "english": "4+ SCATTERS AWARD 15 FREE SPINS",
+    "indonesian": "4+ SCATTER MEMBERI 15 PUTARAN GRATIS",
+    "burmese": "SCATTER ၄ ခုဖြင့် အခမဲ့ ၁၅ ကြိမ်"
+  },
+  "copy_hintRetrigger": {
+    "chinese": "3个以上Scatter追加5次免费",
+    "english": "3+ SCATTERS AWARD 5 EXTRA SPINS",
+    "indonesian": "3+ SCATTER MEMBERI 5 PUTARAN TAMBAHAN",
+    "burmese": "SCATTER ၃ ခုဖြင့် အပို ၅ ကြိမ်"
+  },
+  "copy_hintMulti": {
+    "chinese": "倍率符号相加后乘连消赢额",
+    "english": "MULTIPLIERS COMBINE TO MULTIPLY TUMBLE WINS",
+    "indonesian": "PENGALI DIJUMLAHKAN UNTUK KEMENANGAN RUNTUH",
+    "burmese": "မြှောက်ကိန်းများ ပေါင်း၍ အနိုင်ငွေကို မြှောက်သည်"
+  },
+  "copy_hintRetained": {
+    "chinese": "免费期间累计倍率保留",
+    "english": "COLLECT MULTIPLIERS DURING FREE SPINS",
+    "indonesian": "KUMPULKAN PENGALI SELAMA PUTARAN GRATIS",
+    "burmese": "အခမဲ့အလှည့်တွင် မြှောက်ကိန်းများ စုပါ"
+  },
+  "invalidSave": {
+    "chinese": "无法读取试玩存档，原记录已保留。要重新开始，请在菜单设置中重置试玩。",
+    "english": "The save could not be read. It has been preserved. Choose Reset demo in Settings to start over.",
+    "indonesian": "Data tersimpan tidak dapat dibaca dan tetap disimpan. Pilih Atur ulang demo di Pengaturan untuk memulai lagi.",
+    "burmese": "သိမ်းထားသော မှတ်တမ်းကို ဖတ်မရပါ။ မူလအတိုင်း ထားရှိပါသည်။ ပြန်စရန် ဆက်တင်များတွင် သရုပ်ပြကို ပြန်သတ်မှတ်ပါ။"
+  },
+  "otherTab": {
+    "chinese": "其他页面已操作本局，请核对最新状态。",
+    "english": "This game is open in another tab. Check the latest round.",
+    "indonesian": "Permainan dibuka di tab lain. Periksa putaran terbaru.",
+    "burmese": "အခြားတဘ်တွင် ဂိမ်းဖွင့်ထားသည်။ နောက်ဆုံးအလှည့်ကို စစ်ဆေးပါ။"
+  },
+  "nextRound": {
+    "chinese": "下一局场景",
+    "english": "Next spin",
+    "indonesian": "Putaran berikutnya",
+    "burmese": "နောက်အလှည့်"
+  },
+  "previewOnly": {
+    "chinese": "演出预览 · 不扣试玩币",
+    "english": "Preview · No credits used",
+    "indonesian": "Pratinjau · Tanpa biaya",
+    "burmese": "အစမ်းကြည့်ရန် · အခမဲ့"
+  },
+  "debug": {
+    "chinese": "调试",
+    "english": "Debug",
+    "indonesian": "Debug",
+    "burmese": "စမ်းသပ်ရန်"
+  },
+  "betDraft": {
+    "chinese": "选择投注金额",
+    "english": "Choose a bet",
+    "indonesian": "Pilih taruhan",
+    "burmese": "လောင်းကြေးရွေးပါ"
+  }
+}

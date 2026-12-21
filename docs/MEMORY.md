@@ -1,5 +1,11 @@
 # Gold Of Olympus 当前状态
 
+## 2026年12月21日 麻将 2 框架迁移
+
+当前仓库为 `subGame/croco/game-goldOfOlympus-client`。本地生产试玩使用 [简中入口](http://127.0.0.1:4186/gold-of-olympus.html?lang=zh)，调试参数为 `debug=1`。新主组件为 `src/game/GoldOfOlympus.vue`。网关沿用 `gold-of-olympus.demo.v1`，存档校验异常时保护旧数据。宽屏边缘渐变依据原始布局和共用贴图，竖屏不显示边缘。使用原包导入工具新增一项图像，核验通过 283 项。
+
+构建、23 项逻辑回归、横竖屏、恢复、双页互斥、演出和历史浏览器检查见 [本次记录](mahjong2-framework.md)。当前仅本地试玩，等待用户确认后再处理推送。历史路径、测试参数和验收截图按各自版本查阅。
+
 ## 2026年10月26日 首版试玩
 
 - 用户确认只做试玩，接口预留可与参考相同。目标为 `D:\Game\Gold Of Olympus` 的独立空仓库，`main`；参考目录 `D:\参考项目\game-wildBountyShowdown-client`，参考基线 `903f7baf`。

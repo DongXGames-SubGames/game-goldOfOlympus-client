@@ -1786,6 +1786,14 @@
       "transform": null
     },
     {
+      "runtime": "game/sprites/common/images/trans_.png",
+      "source_archive_entry": "sprites/common/images/trans_.png",
+      "source_sha256": "2b0b4fcb88836f4ab1e9b0583ce04c0c75f27f193534736c6ce4d6f9257df9b6",
+      "runtime_sha256": "2b0b4fcb88836f4ab1e9b0583ce04c0c75f27f193534736c6ce4d6f9257df9b6",
+      "bytes": 493,
+      "transform": null
+    },
+    {
       "runtime": "game/sprites/goldOfOlympus/main/images/arrow0.png",
       "source_archive_entry": "sprites/goldOfOlympus/main/images/arrow0.png",
       "source_sha256": "708955b9c222ca876427e9e596cd1862181dbc44f3082d96ee1b8254c8b653d8",

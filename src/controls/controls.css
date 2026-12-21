@@ -1,67 +1,358 @@
 /* One input surface for both orientations. Anchor the spin target to the
    viewport and reserve a fixed lane for the animated amounts. */
-.controls{position:absolute;z-index:8;bottom:0;left:0;right:0;height:330px;background:linear-gradient(180deg,#241f1dc4,#231f20fa);pointer-events:none}
-.control-row,.amounts{display:contents}
-.controls button{pointer-events:auto;display:flex;align-items:center;justify-content:center;padding:0;background:none}
-.round-control,.spin-control,.balance-amount,.bet-amount{position:absolute;translate:-50% -50%;top:77px}
-.round-control{width:114px;height:114px;border-radius:50%}
-.round-control img{width:108px;height:108px;object-fit:contain}
-.round-control:active:not(:disabled){scale:.94}
-.round-control.active{filter:drop-shadow(0 0 11px #ffb12d)}
-.controls .bonus-control{width:144px;height:144px;left:9%;top:62px;rotate:-17deg;background:radial-gradient(circle at 40% 30%,#ffe968,#ecb725 65%,#b7780b);border:5px double #9f6410;color:#654109;box-shadow:0 0 0 4px #f5d351,inset 0 0 15px #f9e569}
-.bonus-control span{font-size:29px;line-height:1.15;text-transform:uppercase;text-align:center;overflow-wrap:anywhere}
-[lang=id] .bonus-control span{font-size:24px}
-[lang=my] .bonus-control span{font-size:21px;line-height:1.45}
-.menu-control{left:24%}
-.auto-control{left:76%}
-.turbo-control{left:91%}
-.spin-control{width:216px;height:216px;top:12px;left:50%;border-radius:50%;isolation:isolate}
-.spin-control:before{position:absolute;content:'';inset:-56px;z-index:-1;border-radius:50%;background:linear-gradient(#211d1c9c,transparent 56%);pointer-events:none}
-.spin-base{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 5px 8px #09041275)}
-.spin-arrows,.spin-stop{position:relative;width:66%;height:66%;object-fit:contain;z-index:3;transition:transform .16s ease-out}
-.spin-control:active .spin-arrows{transform:rotate(30deg)}
-.spin-stop{width:46%;height:46%}
-.spin-control>b{position:relative;font:78px Vestovia,Georgia,serif;color:#fff0b4;text-shadow:3px 5px #4e2b00;z-index:3}
-.spin-control>.native-spine-canvas{z-index:2}
-.spin-free-label{position:absolute;left:-6px;right:-6px;bottom:3px;z-index:4;border:3px solid #dfb750;border-radius:10px;background:#3b2149;color:#ffe6a0;font-size:23px;line-height:1.25;padding:4px 0}
-.controls .amount{flex-direction:column;gap:7px;min-width:166px}
-.amount>span{font-size:27px;color:#c3b8a1;line-height:1.2;text-transform:uppercase}
-.amount>b{font-size:39px;font-weight:600;line-height:1.2;color:#fffdf5;font-variant-numeric:tabular-nums;white-space:nowrap}
-[lang=my] .amount>span{font-size:24px;line-height:1.6}
-.balance-amount{left:24%;top:auto;bottom:27px;translate:-50%;width:420px}
-.bet-amount{left:76%;top:auto;bottom:27px;translate:-50%;display:flex;align-items:center;gap:39px}
-.controls .bet-step{width:68px;height:68px;border:4px solid #a79d82;color:#eee9dc;border-radius:50%}
-.bet-step svg{width:49px;height:49px;stroke-width:2}
-.win-caption{position:absolute;left:50%;translate:-50% 50%;bottom:497px;height:82px;width:940px;z-index:9;display:flex;align-items:center;justify-content:center;gap:18px;color:#fff7e3;text-shadow:0 3px 6px #000;font-size:39px;line-height:1.3;pointer-events:none;text-align:center;background:radial-gradient(ellipse,#170f0cbb,transparent 72%)}
-.win-caption strong{color:#ffda77;white-space:nowrap;font-size:44px;font-variant-numeric:tabular-nums}
-.muted-indicator{position:absolute;right:24px;bottom:431px;z-index:8;color:#eee;pointer-events:none}
-.muted-indicator svg{width:42px;height:42px}
-.rush-active .bonus-control{background:radial-gradient(circle at 40% 30%,#ff6d63,#c5232d 65%,#8b101d);border-color:#ff9293;color:#fff0d6;box-shadow:0 0 0 4px #c64144,inset 0 0 15px #ff7a80}
-.rush-active .bet-amount .amount>b{color:#ff8880}
-.balance-pulse{animation:balance-pulse .4s ease-out}
-.landscape .controls{height:106px;background:linear-gradient(90deg,#130e0cdb,#352720bf 50%,#130e0cdb)}
-.landscape .round-control{top:50%;width:70px;height:70px}
-.landscape .round-control img{width:67px;height:67px}
-.landscape .bonus-control{left:3.9%;width:90px;height:90px}
-.landscape .bonus-control span{font-size:20px}
-[lang=id] .landscape .bonus-control span,[lang=my] .landscape .bonus-control span{font-size:15px}
-.landscape .menu-control{left:9%}
-.landscape .auto-control{left:96%}
-.landscape .turbo-control{left:90.7%}
-.landscape .spin-control{left:auto;right:clamp(68px,6.6%,218px);top:auto;bottom:275px;translate:50% 50%;width:166px;height:166px}
-.landscape .spin-control:before{inset:-42px;background:#20181794}
-.landscape .spin-control>b{font-size:63px}
-.landscape .spin-free-label{font-size:20px}
-.landscape .balance-amount,.landscape .bet-amount{top:50%;bottom:auto;translate:0 -50%}
-.landscape .balance-amount{left:13%;width:18%;align-items:flex-start}
-.landscape .bet-amount{left:auto;right:13%;width:clamp(280px,16%,340px);justify-content:space-between;gap:0}
-.landscape .amount{gap:3px;min-width:115px}
-.landscape .amount>span{font-size:21px}
-.landscape .amount>b{font-size:31px}
-.landscape .bet-step{width:54px;height:54px;border-width:3px}
-.landscape .bet-step svg{width:36px;height:36px}
-.landscape .win-caption{bottom:53px;background:none;width:36%;font-size:37px;line-height:1.15}
-.landscape .win-caption strong{font-size:39px}
-[lang=my] .win-caption{font-size:30px;line-height:1.45}
-.landscape .muted-indicator{right:36px;bottom:120px}
-@media (prefers-reduced-motion:reduce){.balance-pulse{animation:none}}
+.controls {
+  position: absolute;
+  z-index: 8;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 330px;
+  background: linear-gradient(180deg, #241f1dc4, #231f20fa);
+  pointer-events: none;
+}
+.control-row,
+.amounts {
+  display: contents;
+}
+.controls button {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  background: none;
+}
+.round-control,
+.spin-control,
+.balance-amount,
+.bet-amount {
+  position: absolute;
+  translate: -50% -50%;
+  top: 77px;
+}
+.round-control {
+  width: 114px;
+  height: 114px;
+  border-radius: 50%;
+}
+.round-control img {
+  width: 108px;
+  height: 108px;
+  object-fit: contain;
+}
+.round-control:active:not(:disabled) {
+  scale: 0.94;
+}
+.round-control.active {
+  filter: drop-shadow(0 0 11px #ffb12d);
+}
+.controls .bonus-control {
+  width: 152px;
+  height: 152px;
+  left: 9%;
+  top: 62px;
+  rotate: -17deg;
+  background: url('/game/sprites/common/images/new_btn_buybonus.png') center/contain no-repeat;
+  color: #654109;
+}
+.bonus-control span {
+  font-size: 29px;
+  line-height: 1.15;
+  text-transform: uppercase;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+[lang='id'] .bonus-control span {
+  font-size: 24px;
+}
+[lang='my'] .bonus-control span {
+  font-size: 21px;
+  line-height: 1.45;
+}
+.menu-control {
+  left: 24%;
+}
+.auto-control {
+  left: 76%;
+}
+.turbo-control {
+  left: 91%;
+}
+.spin-control {
+  width: 216px;
+  height: 216px;
+  top: 12px;
+  left: 50%;
+  border-radius: 50%;
+  isolation: isolate;
+}
+.spin-control:before {
+  position: absolute;
+  content: '';
+  inset: -56px;
+  z-index: -1;
+  border-radius: 50%;
+  background: linear-gradient(#211d1c9c, transparent 56%);
+  pointer-events: none;
+}
+.spin-base {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 5px 8px #09041275);
+}
+.spin-arrows,
+.spin-stop {
+  position: relative;
+  width: 66%;
+  height: 66%;
+  object-fit: contain;
+  z-index: 3;
+  transition: transform 0.16s ease-out;
+}
+.spin-control:active .spin-arrows {
+  transform: rotate(30deg);
+}
+.spin-stop {
+  width: 46%;
+  height: 46%;
+}
+.spin-control > b {
+  position: relative;
+  font:
+    78px Vestovia,
+    Georgia,
+    serif;
+  color: #fff0b4;
+  text-shadow: 3px 5px #4e2b00;
+  z-index: 3;
+}
+.spin-control > .native-spine-canvas {
+  z-index: 2;
+}
+.spin-free-label {
+  position: absolute;
+  left: -6px;
+  right: -6px;
+  bottom: 3px;
+  z-index: 4;
+  border: 3px solid #dfb750;
+  border-radius: 10px;
+  background: #3b2149;
+  color: #ffe6a0;
+  font-size: 23px;
+  line-height: 1.25;
+  padding: 4px 0;
+}
+.controls .amount {
+  flex-direction: column;
+  gap: 7px;
+  min-width: 166px;
+}
+.amount > span {
+  font-size: 27px;
+  color: #c3b8a1;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+.amount > b {
+  font-size: 39px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: #fffdf5;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+[lang='my'] .amount > span {
+  font-size: 24px;
+  line-height: 1.6;
+}
+.balance-amount {
+  left: 24%;
+  top: auto;
+  bottom: 27px;
+  translate: -50%;
+  width: 420px;
+}
+.bet-amount {
+  left: 76%;
+  top: auto;
+  bottom: 27px;
+  translate: -50%;
+  display: flex;
+  align-items: center;
+  gap: 39px;
+}
+.controls .bet-step {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+}
+.bet-step img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.win-caption {
+  position: absolute;
+  left: 50%;
+  translate: -50% 50%;
+  bottom: 497px;
+  height: 82px;
+  width: 940px;
+  z-index: 9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  color: #fff7e3;
+  text-shadow: 0 3px 6px #000;
+  font-size: 39px;
+  line-height: 1.3;
+  pointer-events: none;
+  text-align: center;
+  background: url('/game/sprites/common/images/new_win_bg.png') center/100% 100% no-repeat;
+}
+.win-caption strong {
+  color: #ffda77;
+  white-space: nowrap;
+  font-size: 44px;
+  font-variant-numeric: tabular-nums;
+}
+.muted-indicator {
+  position: absolute;
+  right: 24px;
+  bottom: 431px;
+  z-index: 8;
+  color: #eee;
+  pointer-events: none;
+}
+.muted-indicator svg {
+  width: 42px;
+  height: 42px;
+}
+.rush-active .bonus-control {
+  background: radial-gradient(circle at 40% 30%, #ff6d63, #c5232d 65%, #8b101d);
+  border-color: #ff9293;
+  color: #fff0d6;
+  box-shadow:
+    0 0 0 4px #c64144,
+    inset 0 0 15px #ff7a80;
+}
+.rush-active .bet-amount .amount > b {
+  color: #ff8880;
+}
+.balance-pulse {
+  animation: balance-pulse 0.4s ease-out;
+}
+.landscape .controls {
+  height: 106px;
+  background: linear-gradient(90deg, #130e0cdb, #352720bf 50%, #130e0cdb);
+}
+.landscape .round-control {
+  top: 50%;
+  width: 70px;
+  height: 70px;
+}
+.landscape .round-control img {
+  width: 67px;
+  height: 67px;
+}
+.landscape .bonus-control {
+  left: 3.9%;
+  width: 98px;
+  height: 98px;
+}
+.landscape .bonus-control span {
+  font-size: 20px;
+}
+[lang='id'] .landscape .bonus-control span,
+[lang='my'] .landscape .bonus-control span {
+  font-size: 15px;
+}
+.landscape .menu-control {
+  left: 9%;
+}
+.landscape .auto-control {
+  left: 96%;
+}
+.landscape .turbo-control {
+  left: 90.7%;
+}
+.landscape .spin-control {
+  left: auto;
+  right: clamp(68px, 6.6%, 218px);
+  top: auto;
+  bottom: 280px;
+  translate: 50% 50%;
+  width: 166px;
+  height: 166px;
+}
+.landscape .spin-control:before {
+  inset: -42px;
+  background: url('/game/sprites/common/images/new_pc_spin_bg.png') center/contain no-repeat;
+}
+.landscape .spin-control > b {
+  font-size: 63px;
+}
+.landscape .spin-free-label {
+  font-size: 20px;
+}
+.landscape .balance-amount,
+.landscape .bet-amount {
+  top: 50%;
+  bottom: auto;
+  translate: 0 -50%;
+}
+.landscape .balance-amount {
+  left: 13%;
+  width: 18%;
+  align-items: flex-start;
+}
+.landscape .bet-amount {
+  left: auto;
+  right: 13%;
+  width: clamp(224px, 12%, 245px);
+  justify-content: space-between;
+  gap: 0;
+}
+.landscape .amount {
+  gap: 3px;
+  min-width: 115px;
+}
+.landscape .amount > span {
+  font-size: 21px;
+}
+.landscape .amount > b {
+  font-size: 31px;
+}
+.landscape .bet-step {
+  width: 54px;
+  height: 54px;
+}
+
+.landscape .win-caption {
+  bottom: 53px;
+  background: none;
+  width: 36%;
+  font-size: 37px;
+  line-height: 1.15;
+}
+.landscape .win-caption strong {
+  font-size: 39px;
+}
+[lang='my'] .win-caption {
+  font-size: 30px;
+  line-height: 1.45;
+}
+.landscape .muted-indicator {
+  right: 36px;
+  bottom: 120px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .balance-pulse {
+    animation: none;
+  }
+}
