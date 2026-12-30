@@ -731,6 +731,12 @@
     "indonesian": "Data tersimpan tidak dapat dibaca dan tetap disimpan. Pilih Atur ulang demo di Pengaturan untuk memulai lagi.",
     "burmese": "သိမ်းထားသော မှတ်တမ်းကို ဖတ်မရပါ။ မူလအတိုင်း ထားရှိပါသည်။ ပြန်စရန် ဆက်တင်များတွင် သရုပ်ပြကို ပြန်သတ်မှတ်ပါ။"
   },
+  "pendingAction": {
+    "chinese": "上局结果待确认，请稍后核对余额。",
+    "english": "The last round is awaiting confirmation. Check your balance shortly.",
+    "indonesian": "Hasil putaran terakhir menunggu konfirmasi. Periksa saldo Anda sebentar lagi.",
+    "burmese": "နောက်ဆုံးအလှည့်ရလဒ်ကို အတည်ပြုရန် စောင့်နေသည်။ ခဏအကြာ လက်ကျန်ကို စစ်ဆေးပါ။"
+  },
   "otherTab": {
     "chinese": "其他页面已操作本局，请核对最新状态。",
     "english": "This game is open in another tab. Check the latest round.",

@@ -6,7 +6,7 @@ type StorageAccess = Pick<Storage, 'getItem' | 'setItem'>
 export type RoundIntent = { scenario: Scenario; purchased: boolean }
 
 export class GatewayError extends Error {
-  constructor(readonly reason: 'savedError' | 'generationError' | 'insufficient' | 'otherTab' | 'invalidSave') {
+  constructor(readonly reason: 'savedError' | 'generationError' | 'insufficient' | 'otherTab' | 'pendingAction' | 'invalidSave') {
     super(reason)
   }
 }

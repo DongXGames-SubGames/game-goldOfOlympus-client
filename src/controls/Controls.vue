@@ -15,6 +15,8 @@ const props = defineProps<{
   turbo: boolean
   muted: boolean
   balancePulse: boolean
+  canBuy: boolean
+  wallet?: string
   displayBalance: number
   cost: number
   bet: number
@@ -54,6 +56,7 @@ watch(
   <footer class="controls">
     <div class="control-row">
       <button
+        v-if="canBuy"
         class="round-control bonus-control"
         :disabled="busy || needsRecovery"
         @click="emit('buy')"
@@ -107,7 +110,7 @@ watch(
         />
       </button>
       <button
-        class="round-control auto-control"
+        v-if="!wallet" class="round-control auto-control"
         :class="{ active: autoRemaining > 0 }"
         :disabled="busy && autoRemaining === 0"
         @click="autoRemaining > 0 ? emit('stop') : emit('panel', 'auto')"
@@ -129,7 +132,7 @@ watch(
       <button class="amount balance-amount" @click="emit('panel', 'about')">
         <span>{{ t('balance') }}</span
         ><b :class="{ 'balance-pulse': balancePulse }" data-testid="balance"
-          ><RollingAmount :value="displayBalance" :format="money" :speed="testSpeed"
+          ><span v-if="wallet">{{ wallet }}</span><RollingAmount v-else :value="displayBalance" :format="money" :speed="testSpeed"
         /></b>
       </button>
       <div class="bet-amount">

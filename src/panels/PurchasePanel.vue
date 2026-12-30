@@ -5,17 +5,17 @@ import { t } from '../locales/i18n';
 import { copy } from '../locales/source-copy';
 import { asset, symbolArt } from '../shared/assets';
 
-const props = defineProps<{ bet: number; money: (value: number) => string }>();
+const props = defineProps<{ online: boolean; buyPrice?: string; bet: number; money: (value: number) => string }>();
 const emit = defineEmits<{
   choose: [kind: 'rushConfirm' | 'buyConfirm'];
   adjust: [direction: number];
   hold: [direction: number, event: PointerEvent];
   release: [];
 }>();
-const offers = computed(() => [
+const offers = computed(() => ([
   { kind: 'rushConfirm', name: 'rush', action: 'activate', price: props.money(Math.round(props.bet * 1.2)) },
-  { kind: 'buyConfirm', name: 'zeusPower', action: 'buy', price: props.money(props.bet * 100) },
-] as const);
+  { kind: 'buyConfirm', name: 'zeusPower', action: 'buy', price: props.buyPrice },
+] as const).filter(offer => offer.kind === 'buyConfirm' ? !!props.buyPrice : !props.online));
 
 // A second pointer can open the confirmation while a bet button is still held.
 onBeforeUnmount(() => emit('release'));
