@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "repository": "DongXGames-SubGames/subgame-ui-assets",
+  "commit": "6ef5d5eb885d1c0f8c38476aa90edba325b0f6ba",
+  "package": "@dongxgames/gold-of-olympus-client",
+  "files": [
+    [
+      "public/fonts/NotoSansMyanmar.ttf",
+      "library/media/fonts/NotoSansMyanmar-7abbbfbe2514105d.ttf",
+      "7abbbfbe2514105d7ce94937aee3feb2ba89b73a256c8b77b5866bd9b83e32ec"
+    ]
+  ],
+  "integrity": "9ff8cfc57c68994b2b4a72061a29a4d2fc1712e8af07eee95ba606f3639ce932"
+}

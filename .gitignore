@@ -8,3 +8,6 @@ playwright-report/
 *.local
 __pycache__/
 *.py[cod]
+
+# Generated from assets.lock.json
+/public/fonts/NotoSansMyanmar.ttf
