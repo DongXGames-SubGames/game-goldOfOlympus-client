@@ -28,13 +28,20 @@ export function readLaunchOptions(params: URLSearchParams) {
 export function createRuntimeGateway(params: URLSearchParams) {
   const launch = readLaunchOptions(params)
   const gateway = new LocalOlympusGateway(new DemoAdapter(launch.seed), () => window.localStorage)
-  async function runExclusive(work: () => Promise<void>) {
-    // Include presentation, so another tab cannot resume a live spin.
-    if (!navigator.locks) return work()
-    return navigator.locks.request(STORAGE_KEY, { ifAvailable: true }, (lock) => {
+  return { launch, gateway, runExclusive }
+}
+
+let running = false
+export async function runExclusive(work: () => Promise<void>) {
+  if (running) throw new GatewayError('otherTab')
+  running = true
+  try {
+    if (!navigator.locks) return await work()
+    return await navigator.locks.request(STORAGE_KEY, { ifAvailable: true }, (lock) => {
       if (!lock) throw new GatewayError('otherTab')
       return work()
     })
+  } finally {
+    running = false
   }
-  return { launch, gateway, runExclusive }
 }

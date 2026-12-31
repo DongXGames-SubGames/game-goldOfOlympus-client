@@ -1,0 +1,9 @@
+{
+  "gameId": "gold-of-olympus",
+  "gameVersion": "0.1.0",
+  "entry": "index.html",
+  "outputDir": "build",
+  "contractVersion": 1,
+  "sdkVersion": "0.4.5",
+  "sdkCommit": "d4b7bef9d49849eaa68bace4efd043bcae94969f"
+}

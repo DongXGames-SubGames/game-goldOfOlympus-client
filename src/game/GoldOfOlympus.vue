@@ -13,11 +13,12 @@ import BetPanel from '../panels/bet/BetPanel.vue'
 import HistoryPanel from '../panels/history/HistoryPanel.vue'
 import { SceneSpines } from '../shared/spine'
 import { GameAudio } from '../audio/audio'
-import { locale, t, setLocale, languages, money, type Key } from '../locales/i18n'
+import { locale, t, setLocale, languages, money as localMoney, type Key } from '../locales/i18n'
 import { BETS, type Board, type Round, type Scenario, type Spin, type Pay } from './rules'
 import { type History } from './ledger'
 import { GatewayError } from './localGateway'
-import { createRuntimeGateway } from './runtimeGateway'
+import { OnlineGateway } from './onlineGateway'
+import { createRuntimeGateway, readLaunchOptions, runExclusive } from './runtimeGateway'
 import {
   AUTO_COUNTS,
   limitCents,
@@ -87,7 +88,13 @@ const feature = ref<InstanceType<typeof FeatureOverlay>>()
 const spinSequence = ref(0)
 let hintTimer: ReturnType<typeof setInterval> | undefined
 let resolveGate: (() => void) | undefined
-const { gateway, launch, runExclusive } = createRuntimeGateway(new URLSearchParams(location.search))
+const params = new URLSearchParams(location.search)
+const online = params.get('mode') === 'online' ? new OnlineGateway(() => !busy.value) : null
+const runtime = online
+  ? { gateway: online, launch: readLaunchOptions(new URLSearchParams()) }
+  : createRuntimeGateway(params)
+const { gateway, launch } = runtime
+const money = (amount: number) => online ? online.money(amount) : localMoney(amount)
 const state = shallowRef(gateway.snapshot())
 const testSpeed = launch.speed
 const canDebug = launch.scenes || launch.debug
@@ -131,6 +138,11 @@ const creditedProgress = ref(0),
   addFree = ref(0),
   hintIndex = ref(0)
 const buyDraft = ref<number | null>(null)
+const canBuy = computed(() => !online || !!online.purchasePrice(state.value.bet))
+const buyPrice = computed(() => {
+  const bet = buyDraft.value ?? state.value.bet
+  return online ? online.purchasePrice(bet) : money(bet * 100)
+})
 let betHold: ReturnType<typeof setInterval> | undefined,
   quickStops: number[] = []
 const rushActive = computed(() => state.value.rush && !freeMode.value)
@@ -332,7 +344,9 @@ function stopBetHold() {
 }
 function adjustDraft(direction: number) {
   if (buyDraft.value === null) return
-  const next = BETS[BETS.indexOf(buyDraft.value) + direction]
+  const i = BETS.indexOf(buyDraft.value)
+  if (i < 0) return
+  const next = BETS[i + direction]
   if (next === undefined) {
     stopBetHold()
     return
@@ -364,7 +378,7 @@ function confirmBuy() {
     activateRush(true, bet)
     return
   }
-  if (state.value.balance < bet * 100) {
+  if (!online && state.value.balance < bet * 100) {
     notify(t('insufficient'))
     return
   }
@@ -399,6 +413,7 @@ function setBet(value: number) {
 }
 function adjustBet(direction: number) {
   const i = BETS.indexOf(state.value.bet)
+  if (i < 0) return
   const n = BETS[Math.max(0, Math.min(BETS.length - 1, i + direction))]
   if (n !== undefined) setBet(n)
 }
@@ -920,6 +935,7 @@ function reset() {
   }
 }
 async function returnToTitle() {
+  if (online) return online.exit()
   if (busy.value) return
   autoRemaining.value = 0
   clearTimeout(autoTimer)
@@ -991,16 +1007,18 @@ watch(modal, async (value) => {
     stageElement.value?.querySelector<HTMLButtonElement>('.dialog button')?.focus({ preventScroll: true })
   }
 })
-onMounted(() => {
+onMounted(async () => {
   try {
-    const loaded = gateway.initialize()
+    const loaded = await gateway.initialize(reportGatewayError)
     state.value = loaded.state
+    if (online?.pending) notify(t('pendingAction'))
     if (loaded.warning) notify(t('invalidSave'))
     turbo.value = localStorage.getItem('gold-of-olympus.turbo') === 'true'
     muted.value = localStorage.getItem('gold-of-olympus.muted') === 'true'
     musicEnabled.value = localStorage.getItem('gold-of-olympus.music') !== 'false'
   } catch {
     notify(t('savedError'))
+    if (online) return online.exit()
   }
   audio.muted = muted.value
   audio.musicEnabled = musicEnabled.value
@@ -1014,6 +1032,7 @@ onMounted(() => {
   }, 5000)
 })
 onBeforeUnmount(() => {
+  online?.dispose()
   disposed = true
   generation++
   resolveGate?.()
@@ -1084,6 +1103,7 @@ onBeforeUnmount(() => {
             @scroll="scrollPays"
           />
           <button
+            v-if="freeMode || canBuy"
             class="buy-feature"
             :class="{ 'free-multiplier-control': freeMode }"
             :disabled="busy || needsRecovery"
@@ -1178,6 +1198,8 @@ onBeforeUnmount(() => {
             :muted="muted"
             :balance-pulse="balancePulse"
             :display-balance="displayBalance"
+            :can-buy="canBuy"
+            :wallet="online?.displayBalance"
             :cost="cost"
             :bet="state.bet"
             :money="money"
@@ -1277,7 +1299,7 @@ onBeforeUnmount(() => {
             ><button class="menu-item" @click="modal = 'about'"><Info />{{ t('demo') }}</button
             ><button v-if="canDebug" class="menu-item" @click="modal = 'scenes'">
               <Play />{{ t('scenes') }}</button
-            ><button class="menu-item" @click="modal = 'reset'" :disabled="busy || needsRecovery">
+            ><button v-if="!online" class="menu-item" @click="modal = 'reset'" :disabled="busy || needsRecovery">
               <RotateCcw />{{ t('reset') }}</button
             ><button class="menu-item" @click="returnToTitle"><Home />{{ t('exit') }}</button>
           </template>
@@ -1313,6 +1335,8 @@ onBeforeUnmount(() => {
           <PurchasePanel
             v-else-if="modal === 'buy'"
             :bet="buyDraft ?? state.bet"
+            :online="!!online"
+            :buy-price="buyPrice"
             :money="money"
             @choose="chooseBuy"
             @hold="holdBet"
@@ -1323,7 +1347,7 @@ onBeforeUnmount(() => {
             ><img class="confirm-symbol" :src="symbolArt(9)" alt="" />
             <h3>{{ t(modal === 'buyConfirm' ? 'zeusPower' : 'rush') }}</h3>
             <strong class="confirm-price">{{
-              money(Math.round((buyDraft ?? state.bet) * (modal === 'buyConfirm' ? 100 : 1.2)))
+              modal === 'buyConfirm' ? buyPrice : money(Math.round((buyDraft ?? state.bet) * 1.2))
             }}</strong>
             <p>{{ t(modal === 'buyConfirm' ? 'deducted' : 'rushDescription') }}</p>
             <div class="button-pair">
@@ -1331,6 +1355,7 @@ onBeforeUnmount(() => {
               ><button
                 class="gold-button"
                 :class="{ 'rush-button': modal === 'rushConfirm' }"
+                v-if="modal === 'rushConfirm' || buyPrice"
                 @click="confirmBuy"
               >
                 {{ t('confirm') }}
