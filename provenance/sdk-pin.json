@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "repository": "DongXGames-SubGames/game-client-sdk",
+  "commit": "d4b7bef9d49849eaa68bace4efd043bcae94969f",
+  "version": "0.4.5",
+  "contractVersion": 1,
+  "allowedRemotes": [
+    "https://github.com/DongXGames-SubGames/game-client-sdk.git",
+    "git@github.com:DongXGames-SubGames/game-client-sdk.git"
+  ],
+  "files": {
+    "package.json": "7cc91c46bbc884df5a49c76b833f7d282ae5b5353dc95868ba33c80fb0ac37bc",
+    "src/index.js": "bb7860b0476ffeedde87828234f6e71935f2504d02f0c07d11b9286e80a81257",
+    "src/index.d.ts": "db8e22736144efa3c786c4aba2d521ffcc5a3d4fbd59d0811b43fa8a963e87b2",
+    "docs/browser-lifecycle-v1.md": "b91487caf08e63dd969aebf82627145fa8a66440bdccdfbcd98865db8ad2d952",
+    "docs/browser-online-v1.md": "dde7cacb9e5527887ae45dd68be9ba5d611ba03b2ecececc44178e8b6bfc0910"
+  }
+}

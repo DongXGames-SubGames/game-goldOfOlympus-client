@@ -1,3 +1,4 @@
+import { createGameClient } from '../vendor/game-client-sdk/src/index.js'
 import { createApp } from 'vue'
 import GoldOfOlympus from './game/GoldOfOlympus.vue'
 import './app/game.css'
@@ -11,4 +12,27 @@ if (entry.pathname.endsWith('/') || entry.pathname.endsWith('/index.html')) {
   entry.pathname = entry.pathname.replace(/[^/]*$/, 'gold-of-olympus.html')
   history.replaceState(history.state, '', entry)
 }
-createApp(GoldOfOlympus).mount('#app')
+// The local ledger is only valid in a demo session.
+const client = createGameClient({
+  gameId: 'gold-of-olympus', gameVersion: '0.1.0', requiredMode: 'demo',
+  allowedParentOrigin: entry.searchParams.get('parentOrigin') ?? location.origin,
+})
+async function start() {
+  await client.waitForInitialization()
+  const app = createApp(GoldOfOlympus)
+  app.mount('#app')
+  client.onPause(() => { document.body.inert = true })
+  client.onResume(() => { document.body.inert = false })
+  window.addEventListener('pagehide', event => {
+    if (!event.persisted) {
+      client.destroy()
+      app.unmount()
+    }
+  })
+  await client.ready()
+}
+
+start().catch(error => {
+  client.destroy()
+  console.error(error)
+})
