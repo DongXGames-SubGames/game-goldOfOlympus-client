@@ -111,6 +111,14 @@ const needsRecovery = computed(() => !!state.value.pending)
 const autoRemaining = ref(0),
   autoCount = ref(10),
   stopOnFeature = ref(false)
+const entering = ref(false)
+const emit = defineEmits<{ playing: [active: boolean] }>()
+watch(
+  () => page.value !== 'game' || entering.value || busy.value || autoRemaining.value !== 0 ||
+    freeMode.value || !!gate.value || previewing.value || needsRecovery.value,
+  active => emit('playing', active),
+  { immediate: true },
+)
 const autoAdvanced = ref(false),
   autoLoss = ref('0'),
   autoWin = ref('0'),
@@ -228,14 +236,13 @@ function preload() {
     return scene
   })
 }
-let entering = false
 async function enter() {
-  if (!ready.value || entering || page.value !== 'title' || modal.value) return
-  entering = true
+  if (!ready.value || entering.value || page.value !== 'title' || modal.value) return
+  entering.value = true
   try {
     await enterGame()
   } finally {
-    entering = false
+    entering.value = false
   }
 }
 async function enterGame() {
@@ -821,7 +828,7 @@ async function present(round: Round) {
 async function startRound(purchased = false, resumeOnly = false) {
   if (
     busy.value ||
-    entering ||
+    entering.value ||
     page.value !== 'game' ||
     gate.value ||
     previewing.value ||

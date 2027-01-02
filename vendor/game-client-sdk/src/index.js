@@ -1,4 +1,4 @@
-export const SDK_VERSION = "0.4.6";
+export const SDK_VERSION = "0.4.7";
 export const PROTOCOL_VERSION = 1;
 export const CHANNEL = "@dongxgames/subgame-lifecycle";
 
@@ -437,6 +437,13 @@ function validStoredScore(value) {
 
 function parseGameEvent(value, gameId, sessionId) {
   if (!isPlainRecord(value)) return null;
+  if (value.type === "playing") {
+    const keys = ["channel", "protocolVersion", "direction", "type", "gameId", "sessionId", "sequence", "playing"];
+    if (!hasExactKeys(value, keys)) return null;
+    if (!hasValidBase(value, "game-to-host", "playing", gameId)) return null;
+    if (value.sessionId !== sessionId || value.sequence < 1 || typeof value.playing !== "boolean") return null;
+    return value;
+  }
   if (value.type === "exit") {
     const keys = ["channel", "protocolVersion", "direction", "type", "gameId", "sessionId", "sequence", "reason"];
     if (!hasExactKeys(value, keys)) return null;
@@ -664,6 +671,8 @@ export function createGameHost(options) {
   const runtimeWindow = requireRuntimeWindow(options.window);
   const cryptoImplementation = options.crypto ?? runtimeWindow.crypto ?? globalThis.crypto;
   const sessionId = createSessionId(cryptoImplementation);
+  const playingListeners = new Set();
+  let lastPlaying;
   const exitListeners = new Set();
   const errorListeners = new Set();
   let state = "idle";
@@ -733,8 +742,13 @@ export function createGameHost(options) {
     }
     const gameEvent = parseGameEvent(event.data, gameId, sessionId);
     if (gameEvent === null || gameEvent.sequence <= lastGameSequence) return;
+    if (gameEvent.type === "playing" && state !== "ready") return;
     lastGameSequence = gameEvent.sequence;
-    if (gameEvent.type === "exit") notify(exitListeners, { reason: gameEvent.reason });
+    if (gameEvent.type === "playing") {
+      if (gameEvent.playing === lastPlaying) return;
+      lastPlaying = gameEvent.playing;
+      notify(playingListeners, lastPlaying);
+    } else if (gameEvent.type === "exit") notify(exitListeners, { reason: gameEvent.reason });
     else notify(errorListeners, { code: gameEvent.code, recoverable: gameEvent.recoverable });
   }
 
@@ -871,6 +885,7 @@ export function createGameHost(options) {
     if (wasPending && initialization !== null) {
       settleReject(initialization, sdkError("SDK_DESTROYED", "Host SDK 在初始化完成前被销毁"));
     }
+    playingListeners.clear();
     exitListeners.clear();
     errorListeners.clear();
   }
@@ -882,6 +897,7 @@ export function createGameHost(options) {
     pause() { sendControl("pause"); },
     resume() { sendControl("resume"); },
     nativeSpinDebit,
+    onPlayingChanged(listener) { return subscribe(playingListeners, listener); },
     onExit(listener) { return subscribe(exitListeners, listener); },
     onError(listener) { return subscribe(errorListeners, listener); },
     destroy,
@@ -924,6 +940,8 @@ export function createGameClient(options) {
   let readySignaled = false;
   let initializationTimer = null;
   let terminalError = null;
+  let playing; // Unknown until the game explicitly reports its first state.
+  let reportedPlaying;
   let gameSequence = 0;
   let lastHostSequence = 0;
   const pendingRequests = new Map();
@@ -999,6 +1017,8 @@ export function createGameClient(options) {
       if (readySignaled) {
         try {
           sendReady();
+          // The first ready may have been lost. Re-send the latest explicit state with the retry.
+          if (state === "ready" || state === "paused") sendPlaying();
         } catch {
           // ready() owns the first-send result; a later retry never broadens trust.
         }
@@ -1078,6 +1098,7 @@ export function createGameClient(options) {
       }
       sendReady();
       state = "ready";
+      sendPlaying();
     }).catch((error) => {
       if (state === "destroyed") throw error;
       throw fail(error);
@@ -1101,6 +1122,24 @@ export function createGameClient(options) {
       ...baseMessage("game-to-host", type, gameId, sessionId, gameSequence),
       ...fields,
     }));
+  }
+
+  function sendPlaying() {
+    if (playing === undefined) return;
+    try {
+      sendGameEvent("playing", { playing });
+      reportedPlaying = playing;
+    } catch (error) {
+      // A failed status notification must not fail ready() or interrupt a round.
+      if (error.code !== "MESSAGE_SEND_FAILED") throw error;
+    }
+  }
+
+  function setPlaying(active) {
+    if (typeof active !== "boolean") throw sdkError("INVALID_ARGUMENT", "playing 必须是 boolean");
+    if (standalone || state === "destroyed" || state === "failed") return;
+    playing = active;
+    if ((state === "ready" || state === "paused") && reportedPlaying !== active) sendPlaying();
   }
 
   function requestExit(reason = "user") {
@@ -1270,6 +1309,7 @@ export function createGameClient(options) {
     get sessionId() { return sessionId; },
     waitForInitialization,
     ready,
+    setPlaying,
     onPause(listener) { return subscribe(pauseListeners, listener); },
     onResume(listener) { return subscribe(resumeListeners, listener); },
     onNativeSpinDebit(listener) { return subscribe(nativeSpinDebitListeners, listener); },

@@ -19,7 +19,7 @@ const client = createGameClient({
 })
 async function start() {
   await client.waitForInitialization()
-  const app = createApp(GoldOfOlympus)
+  const app = createApp(GoldOfOlympus, { onPlaying: client.setPlaying })
   app.mount('#app')
   client.onPause(() => { document.body.inert = true })
   client.onResume(() => { document.body.inert = false })

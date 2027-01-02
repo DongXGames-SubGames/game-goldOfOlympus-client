@@ -1,4 +1,4 @@
-export declare const SDK_VERSION: "0.4.6";
+export declare const SDK_VERSION: "0.4.7";
 export declare const PROTOCOL_VERSION: 1;
 export declare const CHANNEL: "@dongxgames/subgame-lifecycle";
 
@@ -117,6 +117,7 @@ export interface GameHost {
   pause(): void;
   resume(): void;
   nativeSpinDebit(event: NativeSpinDebitEvent): void;
+  onPlayingChanged(listener: (active: boolean) => void): () => void;
   onExit(listener: (event: GameExitEvent) => void): () => void;
   onError(listener: (event: GameErrorEvent) => void): () => void;
   destroy(): void;
@@ -127,6 +128,7 @@ export interface GameClient {
   readonly sessionId: string | null;
   waitForInitialization(): Promise<GameInitializationResult>;
   ready(): Promise<void>;
+  setPlaying(active: boolean): void;
   onPause(listener: () => void): () => void;
   onResume(listener: () => void): () => void;
   onNativeSpinDebit(listener: (event: NativeSpinDebitEvent) => void): () => void;
