@@ -1,4 +1,5 @@
 import { computed, ref } from 'vue'
+import { createScoreFormatter } from '../../vendor/game-client-sdk/src/index.js'
 import messages from './messages.json'
 
 export const LOCALE_FIELDS = { zh: 'chinese', en: 'english', id: 'indonesian', mm: 'burmese' } as const
@@ -33,15 +34,10 @@ const htmlLang = () => (locale.value === 'mm' ? 'my' : locale.value)
 document.documentElement.lang = htmlLang()
 export const t = (key: Key) => dictionary[key][LOCALE_FIELDS[locale.value]]
 const intl = computed(() => ({ zh: 'zh-CN', id: 'id-ID', mm: 'my-MM', en: 'en-US' })[locale.value])
-const coins = computed(
-  () =>
-    new Intl.NumberFormat(intl.value, {
-      minimumFractionDigits: 2,
-      maximumFractionDigits: 2,
-      numberingSystem: 'latn',
-    }),
+const coins = computed(() =>
+  createScoreFormatter({ scoreUnit: '100', displayDecimals: 2, numberLocale: intl.value }),
 )
-export const money = (cents: number) => coins.value.format(cents / 100)
+export const money = (cents: number) => coins.value(cents)
 const date = computed(() => new Intl.DateTimeFormat(intl.value, { dateStyle: 'short' }))
 const time = computed(() => new Intl.DateTimeFormat(intl.value, { timeStyle: 'medium' }))
 export const formatDate = (timestamp: number) => date.value.format(timestamp)

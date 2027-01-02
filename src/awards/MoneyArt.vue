@@ -1,8 +1,9 @@
 <script setup lang="ts">
 import { computed } from 'vue';
+import { money } from '../locales/i18n';
 import { asset } from '../shared/assets';
 const props=withDefaults(defineProps<{value:number;maxWidth?:number}>(),{maxWidth:940});
-const text=computed(()=>(props.value/100).toFixed(2));
+const text=computed(()=>money(props.value));
 const glyphs=computed(()=>[...text.value].map(c=>({c,x:c==='.'?2164:c===','?2101:Number(c)*191,width:/[.,]/.test(c)?62:190})));
 const naturalWidth=computed(()=>glyphs.value.reduce((sum,g)=>sum+g.width-45,0)+45);
 const fit=computed(()=>Math.min(1,props.maxWidth/naturalWidth.value));

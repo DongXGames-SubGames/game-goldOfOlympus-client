@@ -1,4 +1,4 @@
-export declare const SDK_VERSION: "0.4.5";
+export declare const SDK_VERSION: "0.4.6";
 export declare const PROTOCOL_VERSION: 1;
 export declare const CHANNEL: "@dongxgames/subgame-lifecycle";
 
@@ -236,6 +236,42 @@ export declare class OnlineRequestError extends LifecycleSdkError {
     cause?: unknown,
   );
 }
+
+export type DisplayInteger = string | bigint | number;
+export interface ScoreDisplayPolicy {
+  scoreUnit: DisplayInteger;
+  displayDecimals: number;
+  numberLocale?: string;
+  useGrouping?: boolean;
+}
+/** Mathematical floor, Latin digits; no conversion of stored amounts to Number. */
+export declare function createScoreFormatter(
+  policy: ScoreDisplayPolicy,
+): (value: DisplayInteger) => string;
+/** Localize canonical decimal text without converting its digits to Number. */
+export declare function createDecimalRenderer(
+  locale: string,
+  numberingSystem?: string,
+  useGrouping?: boolean,
+): (text: string) => string;
+/** Animated amounts already in display units. */
+export declare function createDisplayNumberFormatter(
+  numberLocale: string,
+  displayDecimals: number,
+  useGrouping?: boolean,
+): { format(value: number): string };
+export declare function formatStake(
+  amount: DisplayInteger | null | undefined,
+  scoreUnit: DisplayInteger,
+  displayDecimals?: number,
+  numberLocale?: string,
+): string;
+/** Canonical ungrouped decimal for normalized integers and a positive unit. */
+export declare function formatScoreDecimal(
+  value: string | bigint,
+  scoreUnit: string | bigint,
+  displayDecimals: number,
+): string;
 
 export interface NativeSlotMoneyPresentation {
   walletCurrency: string;

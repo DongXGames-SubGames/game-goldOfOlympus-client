@@ -2,7 +2,7 @@
 import { computed } from 'vue'
 import rules from '../../game/source-rules.json'
 import { asset, art, symbolArt } from '../../shared/assets'
-import { locale, t } from '../../locales/i18n'
+import { locale, money, t } from '../../locales/i18n'
 import { copy } from '../../locales/source-copy'
 import { PAYTABLE } from '../../game/rules'
 const props = defineProps<{ bet: number }>()
@@ -35,7 +35,7 @@ const nodes = computed(() => rules[locale.value === 'mm' ? 'en' : locale.value] 
                     :src="asset(cell)"
                     alt=""
                   /><template v-else>{{
-                    typeof cell === 'number' ? ((cell * props.bet) / 100).toFixed(2) : cell
+                    typeof cell === 'number' ? money(Math.round(cell * props.bet)) : cell
                   }}</template>
                 </td>
               </tr>

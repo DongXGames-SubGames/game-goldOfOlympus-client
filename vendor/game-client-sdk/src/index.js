@@ -1,4 +1,4 @@
-export const SDK_VERSION = "0.4.5";
+export const SDK_VERSION = "0.4.6";
 export const PROTOCOL_VERSION = 1;
 export const CHANNEL = "@dongxgames/subgame-lifecycle";
 
@@ -43,6 +43,103 @@ function sdkError(code, message, cause) {
   return new LifecycleSdkError(code, message, cause);
 }
 
+function displayInteger(value) {
+  if (typeof value === "number" && !Number.isSafeInteger(value))
+    throw Error("INVALID_DISPLAY_AMOUNT");
+  if (
+    !["string", "number", "bigint"].includes(typeof value) ||
+    !/^-?\d{1,19}$/.test(String(value))
+  )
+    throw Error("INVALID_DISPLAY_AMOUNT");
+  const raw = BigInt(value);
+  if (raw < -MAX_STORED_SCORE - 1n || raw > MAX_STORED_SCORE)
+    throw Error("INVALID_DISPLAY_AMOUNT");
+  return raw;
+}
+
+export function createScoreFormatter({
+  scoreUnit,
+  displayDecimals,
+  numberLocale = "en-US",
+  useGrouping,
+}) {
+  const unit = displayInteger(scoreUnit);
+  if (
+    unit <= 0n ||
+    !Number.isInteger(displayDecimals) ||
+    displayDecimals < 0 ||
+    displayDecimals > 6
+  )
+    throw Error("INVALID_DISPLAY_UNIT");
+  let locale = "en-US";
+  try {
+    if (
+      typeof numberLocale === "string" &&
+      Intl.NumberFormat.supportedLocalesOf([numberLocale]).length
+    )
+      locale = numberLocale;
+  } catch {
+    /* Invalid/reduced ICU locale must not fall back to device notation. */
+  }
+  const render = createDecimalRenderer(locale, "latn", useGrouping);
+  return value => render(formatScoreDecimal(displayInteger(value), unit, displayDecimals));
+}
+
+// This is display math only. Callers supply normalized integers and a positive unit.
+export function formatScoreDecimal(value, scoreUnit, displayDecimals) {
+  const unit = BigInt(scoreUnit);
+  const numerator = BigInt(value) * 10n ** BigInt(displayDecimals);
+  const scaled = numerator / unit - (numerator % unit < 0n ? 1n : 0n);
+  const digits = (scaled < 0n ? -scaled : scaled).toString().padStart(displayDecimals + 1, "0");
+  const text = displayDecimals
+    ? digits.slice(0, -displayDecimals) + "." + digits.slice(-displayDecimals)
+    : digits;
+  return scaled < 0n ? "-" + text : text;
+}
+
+// Animated meters are already in display units.
+export function createDisplayNumberFormatter(numberLocale, displayDecimals, useGrouping) {
+  const render = createDecimalRenderer(numberLocale, "latn", useGrouping);
+  return {
+    format(value) {
+      // Preserve the decimal value of a frame, including scientific notation.
+      const [mantissa, exponent = "0"] = String(value).split("e");
+      const [whole, fraction = ""] = mantissa.split(".");
+      const shift = Number(exponent) - fraction.length;
+      const digits = BigInt(whole + fraction);
+      const numerator = shift > 0 ? digits * 10n ** BigInt(shift) : digits;
+      const unit = shift < 0 ? 10n ** BigInt(-shift) : 1n;
+      return render(formatScoreDecimal(numerator, unit, displayDecimals));
+    },
+  };
+}
+
+export function createDecimalRenderer(locale, numberingSystem, useGrouping) {
+  const whole = new Intl.NumberFormat(locale, {
+    numberingSystem, useGrouping, maximumFractionDigits: 0,
+  });
+  const decimal = new Intl.NumberFormat(locale, {
+    numberingSystem, minimumFractionDigits: 1,
+  }).formatToParts(1.1).find(part => part.type === "decimal")?.value ?? ".";
+  const digits = whole.resolvedOptions().numberingSystem === "latn"
+    ? null
+    : Array.from({ length: 10 }, (_, digit) => whole.format(digit));
+  return text => {
+    const negative = text.startsWith("-");
+    const [integer, fraction] = (negative ? text.slice(1) : text).split(".");
+    const result = (negative ? "-" : "") + whole.format(BigInt(integer));
+    if (!fraction) return result;
+    return result + decimal + (digits ? fraction.replace(/\d/g, d => digits[Number(d)]) : fraction);
+  };
+}
+
+// Stake tables use null for an unavailable selection.
+export function formatStake(amount, scoreUnit, displayDecimals = 2, numberLocale) {
+  return amount == null
+    ? "—"
+    : createScoreFormatter({ scoreUnit, displayDecimals, numberLocale })(amount);
+}
+
 export function createNativeSlotMoneyFormatter(options) {
   if (
     !isPlainRecord(options)
@@ -70,22 +167,7 @@ export function createNativeSlotMoneyFormatter(options) {
     numberLocale: options.numberLocale,
   });
   const unit = BigInt(presentation.scoreUnit);
-  const integerFormatter = new Intl.NumberFormat(presentation.numberLocale, {
-    useGrouping: true,
-    maximumFractionDigits: 0,
-  });
-  const digitFormatter = new Intl.NumberFormat(presentation.numberLocale, {
-    useGrouping: false,
-    maximumFractionDigits: 0,
-  });
-  const digits = Array.from({ length: 10 }, (_, digit) =>
-    digitFormatter.format(digit),
-  );
-  const decimal = new Intl.NumberFormat(presentation.numberLocale, {
-    minimumFractionDigits: 1,
-  })
-    .formatToParts(1.1)
-    .find((part) => part.type === "decimal")?.value ?? ".";
+  const render = createDecimalRenderer(presentation.numberLocale, undefined, true);
   const symbol = presentation.walletCurrency === "IDR"
     ? "Rp"
     : presentation.walletCurrency;
@@ -94,23 +176,9 @@ export function createNativeSlotMoneyFormatter(options) {
     if (typeof value !== "string" || !/^-?(?:0|[1-9][0-9]*)$/.test(value))
       throw sdkError("INVALID_ARGUMENT", "存储分数格式无效");
     const stored = BigInt(value);
-    if (stored < -MAX_STORED_SCORE || stored > MAX_STORED_SCORE)
+    if (stored < -MAX_STORED_SCORE - 1n || stored > MAX_STORED_SCORE)
       throw sdkError("INVALID_ARGUMENT", "存储分数超出范围");
-    const negative = stored < 0n;
-    const absolute = negative ? -stored : stored;
-    const whole = absolute / unit;
-    let remainder = absolute % unit;
-    let fraction = "";
-    for (let index = 0; index < presentation.displayDecimals; index++) {
-      remainder *= 10n;
-      fraction += String(remainder / unit);
-      remainder %= unit;
-    }
-    const localizedFraction = fraction.replace(
-      /\d/g,
-      (digit) => digits[Number(digit)],
-    );
-    return `${negative && absolute !== 0n ? "−" : ""}${integerFormatter.format(whole)}${fraction ? decimal + localizedFraction : ""}`;
+    return render(formatScoreDecimal(stored, unit, presentation.displayDecimals)).replace(/^-/, "−");
   }
 
   return Object.freeze({
